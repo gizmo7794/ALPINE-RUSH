@@ -88,6 +88,12 @@ html,body{touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-col
 #touch,#touch *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #finish{touch-action:pan-y}
 #touch{display:none}
+#demoBar{display:none;position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);transform:translateX(-50%);z-index:30;align-items:center;gap:6px;padding:6px;border-radius:8px;background:rgba(10,14,20,.78);box-shadow:0 2px 12px rgba(0,0,0,.4);color:#fff;font-weight:700;white-space:nowrap;pointer-events:auto}
+body.demo #demoBar{display:flex}body.demo #touch,body.demo #countTip,body.demo #coach,body.demo #dGauge{display:none!important}
+#demoTxt{padding:0 8px;font-size:14px;color:#ffe3b0;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
+#demoBar button{height:40px;min-width:44px;padding:0 10px;border:1.5px solid #3a4652;border-radius:5px;background:#1f272f;color:#fff;font:inherit;font-size:14px;cursor:pointer;touch-action:manipulation}
+#demoBar button[aria-pressed=true]{border-color:#ffb02e;color:#ffb02e}#demoStop{background:#ffb02e!important;border-color:#ffb02e!important;color:#1c1300!important}
+@media (max-width:560px){#demoTxt{display:none}}
 body.touch #touch{display:block}
 #tSteer{position:absolute;left:max(10px,env(safe-area-inset-left));bottom:12px;width:min(290px,31vw);height:min(190px,42vh);pointer-events:auto;touch-action:none;display:flex;gap:8px}
 #tSteer .half{flex:1;display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px}
@@ -164,7 +170,7 @@ body.touch #countTip{font-size:12px;top:56%}
 #menu,.page{position:fixed;top:0;left:0;width:100%;height:100vh;height:100dvh;display:none;background:var(--coal);color:var(--snow);overflow:hidden;word-break:keep-all}
 :where(#menu,.page) button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #menu :focus-visible,.page :focus-visible,.page input:focus-visible+*{outline:3px solid var(--snow);outline-offset:3px}
-:root{--ver:"v3.3"} /* 업데이트 번호: 새 버전마다 여기만 바꿈 (버전 보관 폴더, 업데이트 기록.md와 같은 번호) */
+:root{--ver:"v3.5"} /* 업데이트 번호: 새 버전마다 여기만 바꿈 (버전 보관 폴더, 업데이트 기록.md와 같은 번호) */
 .ver::after{content:var(--ver)}.ver{font-size:14px;font-weight:700;letter-spacing:.03em;color:#fff;opacity:.6;text-shadow:0 1px 3px rgba(0,0,0,.8);pointer-events:none}
 #mTop .ver{margin-left:auto;align-self:flex-start;height:48px;line-height:48px;padding-right:10px}#pause .ver{margin-top:22px;text-align:center}
 #menu.on{display:grid;grid-template:"top" auto "car" minmax(0,1fr) "act" auto/minmax(0,1fr)}
@@ -203,7 +209,9 @@ body.touch #countTip{font-size:12px;top:56%}
 #goBtn kbd{position:relative;margin-left:12px;border-color:rgba(28,19,0,.5);font-size:13px;font-weight:700;letter-spacing:0;vertical-align:middle}
 body.touch #goBtn kbd,#goBtn:disabled kbd{display:none}
 #mRow{display:flex;gap:8px;margin-top:clamp(6px,1.2vh,12px)}#mRow button{flex:1 1 0;min-width:0}
-#rankBtn{flex:0 0 auto!important;display:flex;align-items:center;justify-content:center;gap:6px;height:48px;padding:0 16px;border:1.5px solid var(--line);border-radius:5px;background:rgba(18,23,29,.5);font-size:16px;font-weight:700}
+#demoBtn{flex:0 0 auto!important;display:flex;align-items:center;justify-content:center;gap:5px;height:48px;padding:0 13px;border:1.5px solid var(--line);border-radius:5px;background:rgba(18,23,29,.5);font-size:16px;font-weight:700}
+#demoBtn svg{width:16px;height:16px;fill:var(--amber)}
+#rankBtn{flex:0 0 auto!important;display:flex;align-items:center;justify-content:center;gap:6px;height:48px;padding:0 13px;border:1.5px solid var(--line);border-radius:5px;background:rgba(18,23,29,.5);font-size:16px;font-weight:700}
 #rankBtn svg{width:20px;height:20px;fill:none;stroke:var(--amber);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .rSeg{display:flex;gap:6px;margin-top:14px}
 .rSeg button{flex:1 1 0;min-width:0;min-height:46px;border:0;border-radius:5px;background:var(--slate);font-size:14px;font-weight:700;padding:4px 6px;line-height:1.25}
@@ -351,7 +359,7 @@ body.touch #goBtn kbd,#goBtn:disabled kbd{display:none}
     <div id="mName">DEFENDER OCTA</div>
     <p id="mSum">설산 고갯길 · 타임어택</p>
     <button id="goBtn" disabled><i id="goFill"></i><span id="goTxt" aria-live="polite">게임 불러오는 중</span><kbd>Enter</kbd></button>
-    <div id="mRow"><button id="setupBtn">레이스 설정</button><button id="rankBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 20h8"/></svg>랭킹</button></div>
+    <div id="mRow"><button id="setupBtn">레이스 설정</button><button id="demoBtn" aria-label="시범 주행 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>시범</button><button id="rankBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 20h8"/></svg>랭킹</button></div>
   </div>
 </div>
 <script>
@@ -476,6 +484,7 @@ body.touch #goBtn kbd,#goBtn:disabled kbd{display:none}
   <div id="toast"></div><div id="toast2"></div>
   <div id="count"></div>
   <div id="countTip"></div>
+  <div id="demoBar" role="toolbar" aria-label="시범 주행"><span id="demoTxt">시범 주행</span><button data-f="1" aria-pressed="true">×1</button><button data-f="2">×2</button><button data-f="4">×4</button><button id="demoView">시점</button><button id="demoStop">그만 보기</button></div>
   <div id="touch">
     <div id="tSteer"><div class="half" id="tL"><svg viewBox="0 0 80 80"><path d="M52 12 22 40 52 68"/></svg></div><div class="half" id="tR"><svg viewBox="0 0 80 80"><path d="M28 12 58 40 28 68"/></svg></div></div>
     <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="pdS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".45" stop-color="#a9b0b8"/><stop offset="1" stop-color="#5d646d"/></linearGradient><linearGradient id="pdA" x1="0" x2="1"><stop offset="0" stop-color="#3a4048"/><stop offset=".5" stop-color="#8b939c"/><stop offset="1" stop-color="#2d3239"/></linearGradient></defs></svg>
@@ -2438,7 +2447,8 @@ const TIP_AT=0.54; // about 31 deg of side tilt: beyond this the car falls over
 /* Course 3 drive limits (m/s) and the one roll-over state.
    c.risk = side tilt now or about to come, as a share of TIP_AT. Ground slope, bumps, speed and steering all end up in it.
    The warning text, the tilt gauge, the tyre sound and the fall itself all read c.risk, nothing else. */
-const HAND={build:5.6,back:9,min:.2}; // how fast the wheel turns in / returns (1/s), and what a first touch gives at once
+const HAND={build:3.4,back:9,min:.06},STEER_CURVE=1.45,shapeSteer=s=>Math.sign(s)*Math.pow(Math.abs(s),STEER_CURVE); // curve: half input gives a third of the turn
+const CRAWL_STEER={build:2.3,back:6,speed:14}; // course 3: wheel speed in / back (1/s); turning fades with speed (at this m/s it is halved) // how fast the wheel turns in / returns (1/s), and what a first touch gives at once
 const CC_V={top:11,creep:2.2,rough:6}; // top: good ground, creep: automatic throttle without the pedal, rough: where the wheels work hard
 const TRAIL0={mud:1,top:1,rough:1,tip:1,clear:CLEAR,susp:1,steer:1,pull:1},trailOf=d=>d.trail6||(d.trail6={...TRAIL0,...d.phys.trail});
 const RISK={warn:.6,danger:.85,hold:.32,now:1.3}; // warning / strong warning / seconds at 1 or more before it falls / falls at once
@@ -2451,7 +2461,7 @@ function stepCrawl(c,inp,dt,ev){
     const i=c.idx,nx=Math.cos(T.H[i]),nz=-Math.sin(T.H[i]);c.x-=nx*c.flipDir*.5*dt;c.z-=nz*c.flipDir*.5*dt;c.idx=nearestIdx(c.x,c.z,c.idx);c.y+=(groundY(c.x,c.z,c.idx)-c.y)*Math.min(1,dt*6);
     if(c.flipT>1.6)ev&&ev('flipEnd',0);return;}
   const Q=trailOf(c.def),TIP=TIP_AT*Q.tip,VT=CC_V.top*Q.top,WB=baseOf(c),wet=inRange(CC_STREAM,c.idx),mud=wet?0:wetAt(c.x,c.z,c.idx)[0],mu=wet?.7:.88-.36*mud*Q.mud;
-  c.steer+=(inp.steer-c.steer)*Math.min(1,dt*(Math.abs(inp.steer)>Math.abs(c.steer)?4.5:7));
+  c.steer+=(inp.steer-c.steer)*Math.min(1,dt*(Math.abs(inp.steer)>Math.abs(c.steer)?CRAWL_STEER.build:CRAWL_STEER.back));
   // low range: the pedal sets a speed, gravity and grip decide whether the car can keep it
   let v=c.v||0,tv=0,rate=5;c.thr=0;c.brk=0;const rev=inp.drift||(inp.brake&&!inp.noReverse&&v<.15);
   if(rev){tv=-1.7;rate=3;c.thr=1;}
@@ -2468,7 +2478,7 @@ function stepCrawl(c,inp,dt,ev){
   // trial move; undo it if a wheel meets a wall of rock or the belly lands on a tall one
   const oh=c.h,ox=c.x,oz=c.z,op=c.p;
   // tyres can only turn the car so hard: past that the front pushes wide
-  const want=Math.tan(c.steer*.66*Q.steer)/WB,lim=mu*.84*G/Math.max(1,v*v),kap=clamp(want,-lim,lim),side=v*v*kap/G;
+  const want=Math.tan(shapeSteer(c.steer)*.66*Q.steer/(1+Math.abs(v)/CRAWL_STEER.speed))/WB,lim=mu*.84*G/Math.max(1,v*v),kap=clamp(want,-lim,lim),side=v*v*kap/G;
   c.spin=c.thr&&!rev?clamp((rate*.5+Math.max(0,gs))/grip-.2+mud*.35,0,1)*clamp(1.3-Math.abs(v)/CC_V.top,.3,1):0;
   c.slide=Math.max(clamp((Math.abs(want)/lim-1)*.8,0,1),c.brk&&Math.abs(v)>1.5?clamp(8/grip-.9,0,.7):0);
   c.h+=v*kap*dt;c.x+=Math.sin(c.h)*v*dt;c.z+=Math.cos(c.h)*v*dt;c.idx=nearestIdx(c.x,c.z,c.idx);
@@ -2549,7 +2559,7 @@ function stepCar(c,inp,dt,ev){
   const sp=Math.max(speed,3);
   const gripYaw=g*G*nose/sp;
   let target;
-  if(db<0.5){const us=sk==='paved'?1.08:0.98;const most=gripYaw*us;target=inp.hand?c.steer*Math.min(most,Math.abs(vF*Math.tan(P.steerMax)/(P.wb||2.85)))*Math.sign(vF||1):clamp(geom,-most,most);}
+  if(db<0.5){const us=sk==='paved'?1.08:0.98;const most=gripYaw*us;target=inp.hand?shapeSteer(c.steer)*Math.min(most,Math.abs(vF*Math.tan(P.steerMax)/(P.wb||2.85)))*Math.sign(vF||1):clamp(geom,-most,most);}
   else{const lim2=Math.min(Math.abs(vF*Math.tan(P.steerMax)/(P.wb||2.85)),gripYaw*2.5+0.7);target=c.steer*lim2;}
   const align=((2.6*g+0.4)*(1-db)+(0.7+3.2*Math.max(0,ab-0.38))*db)*(P.catch||1); // spin guard: pulls back harder as the angle grows
   target+=-beta*align*(vF>0?1:0);
@@ -2640,7 +2650,7 @@ const CARS=CAR_LIST.map(id=>CAR_DEFS[id]),isCar=id=>CAR_LIST.includes(id);
 const rivalOf=(carId,want)=>want!==carId&&isCar(want)?want:carId==='g63'?'defender':'g63';
 const S={state:'menu',mode:'ta',carId:'defender',diff:'normal',rivalId:'g63',paused:false,pSec:1,coach:true,autoGas:true};
 try{const p=JSON.parse(localStorage.getItem('alpinerush.sel')||'{}');if(['ta','rival','practice'].includes(p.mode))S.mode=p.mode;if(isCar(p.carId))S.carId=p.carId;S.rivalId=rivalOf(S.carId,p.rivalId);if(['easy','normal','hard'].includes(p.diff))S.diff=p.diff;if(p.pSec!=null)S.pSec=clamp(p.pSec|0,0,4);if(p.coach===false)S.coach=false;if(p.autoGas===false)S.autoGas=false;}catch(e){}
-const saveSel=()=>{try{localStorage.setItem('alpinerush.sel',JSON.stringify({mode:S.mode,carId:S.carId,diff:S.diff,rivalId:S.rivalId,pSec:S.pSec,coach:S.coach,autoGas:S.autoGas}));}catch(e){}};
+const saveSel=()=>{if(typeof DEMO!=='undefined'&&DEMO.on)return;try{localStorage.setItem('alpinerush.sel',JSON.stringify({mode:S.mode,carId:S.carId,diff:S.diff,rivalId:S.rivalId,pSec:S.pSec,coach:S.coach,autoGas:S.autoGas}));}catch(e){}};
 let pStart=4,pEnd=0,pStats=null;
 let car=null,carModel=null,bot=null,botModel=null,ghostModel=null,ghost=null,best=null;
 let raceT=0,countT=0,rec=[],recAcc=0,playerTimes=null,splits=[],lastCP=0,penalty=0,sectorIdx=0,leadState=0,overtakes=[];
@@ -2736,9 +2746,9 @@ function startRace(){
   pStats={n:0,good:0,perfect:0,fail:{short:0,long:0,shallow:0,deep:0,align:0},angSum:0,crash:0,scrape:0};
   car=newCar(def);placeCarAt(car,pStart);car.maxIdx=pStart;car.vx=car.vz=0;car.grip=SURF[SURF_KEYS[T.S[pStart]]].grip;
   carModel=makeCarModel(def);closeSeam(carModel.userData.body||carModel,def);addCockpit(carModel,def);scene.add(carModel);
-  best=PR?null:loadBest(S.carId);
+  best=PR||DEMO.on?null:loadBest(S.carId);
   ghost=null;bot=null;
-  if(S.mode==='ta'&&best&&best.ghost){ghost=best.ghost;ghostModel=makeCarModel(def,true);scene.add(ghostModel);}
+  if(S.mode==='ta'&&!DEMO.on&&best&&best.ghost){ghost=best.ghost;ghostModel=makeCarModel(def,true);scene.add(ghostModel);}
   if(S.mode==='rival'){S.rivalId=rivalOf(S.carId,S.rivalId);const rd=CAR_DEFS[S.rivalId];bot=makeBot(rd,S.diff);bot.s=4;
     // grid: bot starts beside player
     botModel=makeCarModel(rd);scene.add(botModel);}
@@ -3020,6 +3030,7 @@ function updateGauge(dt){
 addEventListener('keydown',e=>{
   keys[e.code]=true;initAudio();if(AUD.ctx&&AUD.ctx.state==='suspended')AUD.ctx.resume();
   if(S.state==='menu'){menuKey(e);return;}
+  if(DEMO.on||S.state==='demoEnd'){if(e.code==='Escape'||e.code==='Backspace')toMenu();else if(e.code==='Digit1'||e.code==='Digit2'||e.code==='Digit4')setDemoFast(+e.code.slice(5));else if(e.code==='KeyV'&&!e.repeat)nextView();return;}
   if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','Backspace'].includes(e.code))e.preventDefault();
   if(e.code==='KeyV'&&!e.repeat)nextView();
   if(e.code==='KeyM'){AUD.on=!AUD.on;}
@@ -3094,8 +3105,17 @@ function unlockAudio(){initAudio();if(AUD.ctx&&AUD.ctx.state==='suspended')AUD.c
 function goFullscreen(){if(!IS_TOUCH||document.fullscreenElement)return;const d=document.documentElement;
   const p=d.requestFullscreen?d.requestFullscreen({navigationUI:'hide'}):d.webkitRequestFullscreen?d.webkitRequestFullscreen():null;
   Promise.resolve(p).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{});}
+const DEMO={on:false,prev:null,fast:1,crawlV:3,timer:0}; // crawlV: course 3 demo speed (m/s); faster gets stuck on rocks
+function setDemoFast(f){DEMO.fast=f;for(const b of document.querySelectorAll('#demoBar [data-f]'))b.setAttribute('aria-pressed',+b.dataset.f===f);}
+function startDemo(){clearTimeout(DEMO.timer);DEMO.prev=S.mode;DEMO.on=true;S.mode='ta';setDemoFast(1);document.body.classList.add('demo');
+  ui('demoTxt').textContent=`시범 주행 · ${COURSES[COURSE_ID].name} · ${CAR_DEFS[S.carId].short}`;goFullscreen();startRace();}
+function stopDemo(){if(!DEMO.on)return;DEMO.on=false;S.mode=DEMO.prev;document.body.classList.remove('demo');clearTimeout(DEMO.timer);}
+function endDemo(){updateHUD();S.state='demoEnd';toast('시범 주행 끝',`${fmt(raceT)} · 이제 직접 달려 보세요!`,'#ffb02e');DEMO.timer=setTimeout(()=>{if(S.state==='demoEnd')toMenu();},2600);}
+ui('demoBtn').onclick=startDemo;
+for(const b of document.querySelectorAll('#demoBar [data-f]'))b.onclick=()=>setDemoFast(+b.dataset.f);
+ui('demoView').onclick=()=>nextView();ui('demoStop').onclick=()=>toMenu();
 function readInput(){
-  if(window.__AR.autopilot)return autopilot();
+  if(window.__AR.autopilot||DEMO.on)return autopilot();
   const kSteer=(keys.ArrowLeft||keys.KeyA?1:0)-(keys.ArrowRight||keys.KeyD?1:0);
   const brake=!!(keys.ArrowDown||keys.KeyS||TS.brake);
   const push=!!(keys.ArrowUp||keys.KeyW||TS.gas),auto=IS_TOUCH&&S.autoGas&&!brake;
@@ -3104,7 +3124,7 @@ function readInput(){
 // autopilot (testing): follows centerline with the car's own speed profile, normal steering only
 let apProf=null,apFor=null;
 function autopilot(){
-  if(CRAWL){const v=window.__AR.apV||2.2,o=window.__AR.apOff||0,la=Math.min(T.N-2,car.idx+3);const tx=T.X[la]+Math.cos(T.H[la])*(LINE[la]*(o?0:1)+o),tz=T.Z[la]-Math.sin(T.H[la])*(LINE[la]*(o?0:1)+o);let dh=((Math.atan2(tx-car.x,tz-car.z)-car.h+Math.PI*3)%(Math.PI*2))-Math.PI;
+  if(CRAWL){const v=window.__AR.apV||(DEMO.on?DEMO.crawlV:2.2),o=window.__AR.apOff||0,la=Math.min(T.N-2,car.idx+3);const tx=T.X[la]+Math.cos(T.H[la])*(LINE[la]*(o?0:1)+o),tz=T.Z[la]-Math.sin(T.H[la])*(LINE[la]*(o?0:1)+o);let dh=((Math.atan2(tx-car.x,tz-car.z)-car.h+Math.PI*3)%(Math.PI*2))-Math.PI;
     return{throttle:car.v<v,brake:car.v>v*1.1+.1,noReverse:true,steer:clamp(dh*2.2,-1,1),drift:false};}
   if(apFor!==car.def.id){apProf=speedProfile(car.def,0.9,false);apFor=car.def.id;}
   const sp=Math.hypot(car.vx,car.vz);const la=Math.min(T.N-1,car.idx+Math.round(6+sp*0.5));
@@ -3250,7 +3270,7 @@ ui('optGas').onclick=()=>{S.autoGas=!S.autoGas;refreshMenu();};
 ui('optCoach').onclick=()=>{S.coach=!S.coach;refreshMenu();};
 // back to the main screen after a race: give the phone its portrait orientation back
 function toMenu(){
-  cleanupRace();S.state='menu';S.paused=false;ui('hud').classList.remove('on');showScreen('menu');refreshMenu();
+  stopDemo();cleanupRace();S.state='menu';S.paused=false;ui('hud').classList.remove('on');showScreen('menu');refreshMenu();
   try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock();}catch(e){}
   if(IS_TOUCH&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});
 }
@@ -3345,7 +3365,7 @@ function updateHUD(){
     else{const bi=Math.floor(bot.s);gap=playerTimes[bi]>=0?-(raceT-playerTimes[bi]):0;}
     txt=bot.def.short+' '+fmtD(gap);cls=gap<=0?'neg':'pos';
   }else if(best&&best.timeAt){const k=Math.floor(car.maxIdx/10);const bt=best.timeAt[k];if(bt!=null){const d=playerTimes[k*10]>=0?playerTimes[k*10]-bt:raceT-bt;txt='BEST '+fmtD(d);cls=d<=0?'neg':'pos';}}
-  else txt=best?'':'첫 기록 도전';
+  else txt=DEMO.on?'시범 주행':best?'':'첫 기록 도전';
   dEl.textContent=txt;dEl.className=cls;
   let info=`최고 기록 ${best?fmt(best.total):'—'}`;if(penalty)info+=`<br>페널티 +${penalty}초`;
   if(splits.length)info+=`<br>`+splits.map((s,k)=>`S${k+1} ${s.toFixed(2)}`).join(' · ');
@@ -3393,7 +3413,7 @@ function simStep(dt){
       if(lead===1){overtakes.push(`구간 ${T.SEC[car.idx]+1} ${sec}`);toast('추월!',`구간 ${T.SEC[car.idx]+1} · ${sec}`,'#5dff8f');}
       else toast(`${bot.def.short}에게 추월당함`,`구간 ${T.SEC[car.idx]+1} · ${sec}`,'#ff8a65');}
     if(raceT>1.5||lead!==0)leadState=lead;}
-  if(car.maxIdx>=T.finishIdx)finishRace();
+  if(car.maxIdx>=T.finishIdx){if(DEMO.on)endDemo();else finishRace();}
 }
 // wheels move up and down under the body (long-travel suspension). off = [front left, front right, rear left, rear right]
 function setWheels(m,off,k){for(const w of m.userData.wheels){if(w.y0==null)w.y0=w.pivot.position.y;const o=clamp(off[(w.front?0:2)+(w.pivot.position.x>0?0:1)],-.24,.26);w.pivot.position.y+=(w.y0+o-w.pivot.position.y)*k;}}
@@ -3450,7 +3470,7 @@ function frame(now){
   let dt=Math.min(0.05,(now-last)/1000);last=now;
   if(S.state==='menu'){if(warm>0){warm--;menuCamera(menuT);renderer.render(scene,camera);}return;} // hidden behind the menu: only warm up the shaders, then rest
   if(!S.paused){
-    acc+=dt;while(acc>=DT){simStep(DT);acc-=DT;}
+    acc+=dt*(DEMO.on&&S.state==='race'?DEMO.fast:1);while(acc>=DT){simStep(DT);acc-=DT;}
     updateVisuals(dt);
     if(S.state==='countdown'){const n=Math.ceil(countT-0.2);const el=ui('count');const txt=n>0?String(n):'GO!';if(el.textContent!==txt){el.textContent=txt;beep(n>0?440:880,n>0?0.15:0.4);}el.style.opacity=1;}
     else if(S.state==='race'){const el=ui('count');if(raceT<0.8){el.textContent='GO!';el.style.opacity=1-raceT/0.8;}else el.textContent='';}
@@ -3466,7 +3486,7 @@ function frame(now){
 requestAnimationFrame(frame);
 
 /* ---------- debug / test API ---------- */
-window.__AR={THREE,COURSES_:COURSES,makeCarModel,makeCockpit,codeParts,speedProfile,makeBot,trailOf,botStep:stepBot,rankAfterFinish,showScreen,RANK,playerId,hitSound,beep,duck,updateAudio,stepCar,HAND,MUSIC,musicChain,AUD,REC,ENGINES,EngineSound,RecEngine,loadEngineRec,oneShot,CAR_DEFS,MARK,FLY,renderer,scene,S,T,CPS,ROCKS,ZONES,LEDGES,LINE,pose,placeCarAt,camera,ENGINES,AUD,initAudio,get carModel(){return carModel},get ghostModel(){return ghostModel},get car(){return car},get bot(){return bot},get raceT(){return raceT},get splits(){return splits},wetAt,trailXZ,WET,CC_MUD,CC_STREAM,get CC_V(){return CC_V},RISK,groundY,autopilot:false,apDrift:false,view,setView,TOP,CHASE,SEATS,TOP_HIDE,visuals:updateVisuals,
+window.__AR={THREE,COURSES_:COURSES,makeCarModel,makeCockpit,codeParts,speedProfile,makeBot,trailOf,botStep:stepBot,rankAfterFinish,showScreen,DEMO,startDemo,RANK,playerId,hitSound,beep,duck,updateAudio,stepCar,HAND,MUSIC,musicChain,AUD,REC,ENGINES,EngineSound,RecEngine,loadEngineRec,oneShot,CAR_DEFS,MARK,FLY,renderer,scene,S,T,CPS,ROCKS,ZONES,LEDGES,LINE,pose,placeCarAt,camera,ENGINES,AUD,initAudio,get carModel(){return carModel},get ghostModel(){return ghostModel},get car(){return car},get bot(){return bot},get raceT(){return raceT},get splits(){return splits},wetAt,trailXZ,WET,CC_MUD,CC_STREAM,get CC_V(){return CC_V},RISK,groundY,autopilot:false,apDrift:false,view,setView,TOP,CHASE,SEATS,TOP_HIDE,visuals:updateVisuals,
   start(mode='ta',carId='defender',diff='normal',rival='g63'){S.mode=mode;S.carId=carId;S.diff=diff;S.rivalId=rivalOf(carId,rival);startRace();},
   // fast-forward simulation (no rendering)
   sim(sec){const n=Math.round(sec/DT);for(let k=0;k<n&&S.state!=='finish'&&S.state!=='menu';k++)simStep(DT);return {state:S.state,t:raceT,idx:car?.maxIdx,fin:T.finishIdx};},
