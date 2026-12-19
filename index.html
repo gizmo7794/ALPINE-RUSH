@@ -164,7 +164,7 @@ body.touch #countTip{font-size:12px;top:56%}
 #menu,.page{position:fixed;top:0;left:0;width:100%;height:100vh;height:100dvh;display:none;background:var(--coal);color:var(--snow);overflow:hidden;word-break:keep-all}
 :where(#menu,.page) button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #menu :focus-visible,.page :focus-visible,.page input:focus-visible+*{outline:3px solid var(--snow);outline-offset:3px}
-:root{--ver:"v3.0"} /* 업데이트 번호: 새 버전마다 여기만 바꿈 (버전 보관 폴더, 업데이트 기록.md와 같은 번호) */
+:root{--ver:"v3.3"} /* 업데이트 번호: 새 버전마다 여기만 바꿈 (버전 보관 폴더, 업데이트 기록.md와 같은 번호) */
 .ver::after{content:var(--ver)}.ver{font-size:14px;font-weight:700;letter-spacing:.03em;color:#fff;opacity:.6;text-shadow:0 1px 3px rgba(0,0,0,.8);pointer-events:none}
 #mTop .ver{margin-left:auto;align-self:flex-start;height:48px;line-height:48px;padding-right:10px}#pause .ver{margin-top:22px;text-align:center}
 #menu.on{display:grid;grid-template:"top" auto "car" minmax(0,1fr) "act" auto/minmax(0,1fr)}
@@ -202,7 +202,37 @@ body.touch #countTip{font-size:12px;top:56%}
 #goBtn span{position:relative}#goBtn:disabled span{font-size:17px;letter-spacing:0}
 #goBtn kbd{position:relative;margin-left:12px;border-color:rgba(28,19,0,.5);font-size:13px;font-weight:700;letter-spacing:0;vertical-align:middle}
 body.touch #goBtn kbd,#goBtn:disabled kbd{display:none}
-#setupBtn{display:block;width:100%;height:48px;margin-top:clamp(6px,1.2vh,12px);border:1.5px solid var(--line);border-radius:5px;background:rgba(18,23,29,.5);font-size:16px;font-weight:700}
+#mRow{display:flex;gap:8px;margin-top:clamp(6px,1.2vh,12px)}#mRow button{flex:1 1 0;min-width:0}
+#rankBtn{flex:0 0 auto!important;display:flex;align-items:center;justify-content:center;gap:6px;height:48px;padding:0 16px;border:1.5px solid var(--line);border-radius:5px;background:rgba(18,23,29,.5);font-size:16px;font-weight:700}
+#rankBtn svg{width:20px;height:20px;fill:none;stroke:var(--amber);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rSeg{display:flex;gap:6px;margin-top:14px}
+.rSeg button{flex:1 1 0;min-width:0;min-height:46px;border:0;border-radius:5px;background:var(--slate);font-size:14px;font-weight:700;padding:4px 6px;line-height:1.25}
+.rSeg button[aria-pressed=true]{background:#3a2f1a;box-shadow:inset 0 0 0 2px var(--amber)}
+.rChips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none;touch-action:pan-x}.rChips::-webkit-scrollbar{display:none}
+.rChips button{flex:none;height:36px;padding:0 13px;border-radius:18px;border:1.5px solid var(--line);background:none;font-size:13px;font-weight:700}
+.rChips button[aria-pressed=true]{border-color:var(--amber);color:var(--amber)}
+#rState{color:var(--ice);font-size:14px;line-height:1.5;margin:10px 0 4px}#rState:empty{display:none}
+#rList{list-style:none;margin:6px 0 0;padding:0}
+#rList li{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto 5.2em;gap:10px;align-items:center;min-height:46px;padding:0 10px;border-bottom:1px solid #26303a;font-size:15px}
+#rList b{font-family:var(--cond);font-size:19px;font-weight:800;text-align:right;color:var(--ice)}
+#rList li.top b{color:var(--amber)}
+#rList .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+#rList .c{font-size:12px;color:var(--ice)}
+#rList .t{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+#rList li.me{background:#3a2f1a;border-radius:5px;border-color:transparent;box-shadow:inset 0 0 0 1.5px var(--amber)}
+#rList li.gap{display:block;min-height:0;padding:4px 0;text-align:center;color:var(--ice);border:0}
+#rNick{display:flex;gap:8px;align-items:center;max-width:760px;margin:0 auto}
+#rNick label{flex:none;font-weight:800;font-size:15px}
+#rNick input{flex:1;min-width:0;height:44px;border-radius:5px;border:1.5px solid var(--line);background:var(--slate);color:var(--snow);font:inherit;font-size:16px;padding:0 12px}
+#rNick button{flex:none;height:44px;padding:0 18px;border:0;border-radius:5px;background:var(--amber);color:var(--ink);font-weight:800;font-size:15px}
+#rNickMsg{max-width:760px;margin:6px auto 0;font-size:13px;line-height:1.4;color:#ffb39a}#rNickMsg:empty{display:none}#rNickMsg.ok{color:var(--ice)}
+#fRank{margin:2px 12px 12px;font-size:15px;line-height:1.55;text-align:center;color:#ffe3b0}#fRank:empty{display:none}
+#fRank.err{color:#ffb39a}#fRank.wait{color:#b7c9d8}#fRank strong{color:#ffb02e;font-size:18px}
+#fRank .ask{display:flex;gap:8px;justify-content:center;margin-top:8px}
+#fRank input{width:min(52vw,220px);height:42px;border-radius:5px;border:1.5px solid #3a4652;background:#1f272f;color:#fff;font:inherit;font-size:16px;padding:0 10px}
+#fRank button{height:42px;padding:0 14px;border:0;border-radius:5px;background:#ffb02e;color:#1c1300;font:inherit;font-weight:800;cursor:pointer}
+#fRank button.link{height:auto;padding:2px 4px;background:none;color:#ffb02e;text-decoration:underline;font-weight:700}
+#setupBtn{display:block;width:100%;height:48px;margin-top:0;border:1.5px solid var(--line);border-radius:5px;background:rgba(18,23,29,.5);font-size:16px;font-weight:700}
 @media (orientation:landscape){
   #menu.on{grid-template:"top top" auto "car act" minmax(0,1fr)/minmax(0,1.75fr) minmax(250px,1fr)}
   #mBg::before{inset:0;width:auto;aspect-ratio:auto;background:url(assets/night_wide.webp) 40% 30%/cover no-repeat}
@@ -242,13 +272,14 @@ body.touch #goBtn kbd,#goBtn:disabled kbd{display:none}
 .cRow>span:last-child{display:flex;align-items:center;gap:4px;font-size:15px;font-weight:700}.cRow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:389px){.cRow{grid-template-columns:78px minmax(0,1fr) auto;gap:8px;padding-right:10px}.cRow img{width:78px}.cRow b{font-size:18px}}
 @media (max-width:350px){.cRow{grid-template-columns:66px minmax(0,1fr) auto;gap:8px;padding-right:8px}.cRow img{width:66px}.cRow b{font-size:16px}.cRow>span:last-child{font-size:14px;gap:2px}}
+@media (max-width:430px){.cRow b.long{font-size:16px;line-height:24px}}@media (max-width:350px){.cRow b.long{font-size:14px}}
 /* ---------- car selection: picture on top, two lines, strip of cars, confirm. Only the two middle parts give way on small screens ---------- */
 #cars.on{display:grid;grid-template:"head" auto "pic" minmax(0,1fr) "txt" auto "strip" auto "foot" auto/minmax(0,1fr)}
 #cars header{grid-area:head}
 #cPic{grid-area:pic;position:relative;container-type:size;min-height:0;overflow:hidden;background:var(--coal);touch-action:pan-y}
 /* the photo fills the frame, but on tall phones it stops growing before the car would be cut off */
 #cImg{--a:1.336;--x:50%;position:absolute;left:50%;top:54%;width:min(max(100cqw,var(--a)*104cqh),112cqw);height:auto;aspect-ratio:var(--a);transform:translate(calc(-1*var(--x)),-50%);-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
-#cImg[data-car=defender],#cImg[data-car=g63]{--a:1.777;width:min(max(100cqw,var(--a)*104cqh),138cqw)}#cImg[data-car=raptor]{--a:1.777}
+#cImg[data-car=defender],#cImg[data-car=g63],#cImg[data-car=raptor]{--a:1.777;width:min(max(100cqw,var(--a)*104cqh),138cqw)}
 #cImg.wait{opacity:0}#cImg{transition:opacity .16s}
 #cPic::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;background:linear-gradient(0deg,var(--coal),rgba(18,23,29,0))}
 #cTxt{grid-area:txt;padding:2px calc(var(--pr) + 20px) 10px calc(var(--pl) + 20px);min-width:0}
@@ -320,13 +351,13 @@ body.touch #goBtn kbd,#goBtn:disabled kbd{display:none}
     <div id="mName">DEFENDER OCTA</div>
     <p id="mSum">설산 고갯길 · 타임어택</p>
     <button id="goBtn" disabled><i id="goFill"></i><span id="goTxt" aria-live="polite">게임 불러오는 중</span><kbd>Enter</kbd></button>
-    <button id="setupBtn">레이스 설정</button>
+    <div id="mRow"><button id="setupBtn">레이스 설정</button><button id="rankBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 20h8"/></svg>랭킹</button></div>
   </div>
 </div>
 <script>
 // show the chosen car at once, before the game module has finished loading
-(function(){var N={defender:'DEFENDER OCTA',g63:'AMG G 63',dune:'DUNE SABER',azure:'AZURE LYNX',ridge:'RIDGE BEAR',ember:'EMBER SCORPION',nord:'NORD WOLF',pixie:'PIXIE HOPPER',raptor:'FORD RANGER RAPTOR'},c='defender';try{var k=JSON.parse(localStorage.getItem('alpinerush.sel')||'{}').carId;if(N.hasOwnProperty(k)&&k!=='raptor')c=k;}catch(e){} // the car list itself comes further down
-  var i=document.getElementById('mImg');i.onerror=function(){var k=i.dataset.car,f='assets/'+(k==='raptor'?'ranger_raptor_card.png':k+'_front.webp');if(i.src.indexOf(f)<0)i.src=f;};i.dataset.car=c;i.src='assets/'+c+'_night.webp';
+(function(){var N={defender:'DEFENDER OCTA',g63:'AMG G 63',dune:'DUNE SABER',azure:'AZURE LYNX',ridge:'RIDGE BEAR',ember:'EMBER SCORPION',nord:'NORD WOLF',pixie:'PIXIE HOPPER',raptor:'FORD RANGER RAPTOR'},c='defender';try{var k=JSON.parse(localStorage.getItem('alpinerush.sel')||'{}').carId;if(N.hasOwnProperty(k))c=k;}catch(e){} // the car list itself comes further down
+  var i=document.getElementById('mImg');i.onerror=function(){var k=i.dataset.car,f='assets/'+k+'_front.webp';if(i.src.indexOf(f)<0)i.src=f;};i.dataset.car=c;i.src='assets/'+c+'_night.webp';
   document.getElementById('mName').dataset.car=c;document.getElementById('mName').textContent=N[c];
   setTimeout(function(){if(!window.__AR)document.getElementById('goTxt').textContent='인터넷 연결을 확인하고 새로고침하세요';},20000);})();
 </script>
@@ -366,6 +397,18 @@ body.touch #goBtn kbd,#goBtn:disabled kbd{display:none}
   </div></div>
 </div>
 
+<!-- ONLINE RANKING -->
+<div id="rank" class="page" role="dialog" aria-modal="true" aria-labelledby="rankH">
+  <header><button class="icon back" aria-label="뒤로가기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="rankH">랭킹</h2></header>
+  <div class="pBody"><div class="pIn">
+    <div id="rCourse" class="rSeg" role="group" aria-label="코스"></div>
+    <div id="rCars" class="rChips" role="group" aria-label="차"></div>
+    <p id="rState" aria-live="polite"></p>
+    <ol id="rList"></ol>
+  </div></div>
+  <footer><form id="rNick" autocomplete="off"><label for="rNickIn">닉네임</label><input id="rNickIn" maxlength="12" enterkeyhint="done" placeholder="2~12자"><button type="submit">저장</button></form><p id="rNickMsg" aria-live="polite"></p></footer>
+</div>
+
 <!-- DRIVING TIPS -->
 <div id="tips" class="page" role="dialog" aria-modal="true" aria-labelledby="tipsH">
   <header><button class="icon back" aria-label="뒤로가기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="tipsH">주행 팁</h2></header>
@@ -386,7 +429,7 @@ body.touch #goBtn kbd,#goBtn:disabled kbd{display:none}
         <li><kbd>Space</kbd>를 떼고 가속 → <em>GOOD EXIT</em> 보너스</li></ol></section>
       <section><h3>핵심 숫자 3가지</h3><ul>
         <li>각도는 <em>20° 안팎</em> (35° 넘으면 속도 급감)</li>
-        <li>길이는 <em>1.4초 이내</em> (그 뒤로 감속 커짐). 노르드 울프는 자갈에서 2.1초까지 흘릴 수 있습니다</li>
+        <li>길이는 <em>1.4초 이내</em> (그 뒤로 감속 커짐). 랩터와 노르드 울프는 자갈에서 2.1초까지 흘릴 수 있습니다</li>
         <li>떼고 <em>1.2초 안에 정렬</em>하면 보너스</li>
         <li>GOOD EXIT ★★ = 거의 이상적인 드리프트</li></ul></section>
       <section><h3>코너 종류별</h3><ul>
@@ -482,6 +525,7 @@ body.touch #goBtn kbd,#goBtn:disabled kbd{display:none}
   <h2 id="fTitle">FINISH</h2>
   <div id="fTime">0:00.00</div>
   <div id="fBadge"></div>
+  <div id="fRank" aria-live="polite"></div>
   <table id="fTable"></table>
   <div id="fExtra"></div>
   <div class="row">
@@ -634,9 +678,12 @@ window.CAR_DEFS = {
     bot:{ iceCaution:.88, exitAccel:1.1, flow:1, tight:1.05 }
   }
 };
-/* 고를 수 있는 차 8대와 그 순서. 랩터는 코드와 기록을 그대로 두고 목록에서만 뺐음: 'raptor'를 넣으면 다시 나타남 */
-window.CAR_LIST=['defender','g63','dune','azure','ridge','ember','nord','pixie'];
-Object.assign(CAR_DEFS.raptor,{photo:'assets/ranger_raptor_card.png',ko:'포드 레인저 랩터',role:'자갈 픽업',plus:'넓은 자갈 코너를 길게 흘리며 속도를 살림',minus:'좁은 헤어핀은 일찍 줄여야 함'});
+/* 고를 수 있는 차 9대와 그 순서. 여기서 빼면 코드와 기록은 남고 목록에서만 사라짐 (메뉴의 첫 이름표 N에서도 같이 뺄 것) */
+/* 새 6대: 사진→3D 모델(이 PC의 trellis.cpp로 변환). f·b·s는 모델에 구워진 바퀴 자리(길이를 1로 본 비율), tail은 브레이크등 빛. 실패하면 코드로 만든 모델(rally6)로 달림 */
+for(const [id,g] of Object.entries({"dune":{"f":0.308,"b":-0.278,"s":0.188,"tail":{"x":-0.48,"h":0.19,"side":0.17,"kind":"slim","w":0.32,"t":0.07}},"azure":{"f":0.291,"b":-0.292,"s":0.206,"tail":{"x":-0.485,"h":0.27,"side":0.18,"kind":"slim","w":0.26,"t":0.06}},"ridge":{"f":0.32,"b":-0.248,"s":0.185,"tail":{"x":-0.45,"h":0.29,"side":0.19,"kind":"slim","w":0.12,"t":0.3}},"ember":{"f":0.351,"b":-0.357,"s":0.266,"tail":{"x":-0.47,"h":0.25,"side":0.16,"kind":"slim","w":0.16,"t":0.06}},"nord":{"f":0.306,"b":-0.27,"s":0.192,"tail":{"x":-0.485,"h":0.215,"side":0.17,"kind":"slim","w":0.3,"t":0.07}},"pixie":{"f":0.303,"b":-0.289,"s":0.221,"tail":{"x":-0.48,"h":0.3,"side":0.2,"kind":"slim","w":0.2,"t":0.1}}})){const d=CAR_DEFS[id];d.build='glb';d.fallback='rally6';
+  Object.assign(d.model,{url:'assets/'+id+'.glb',forward:'+x',mirrorZ:!!g.mirror,tail:g.tail});Object.assign(d.model.wheels,{front:g.f,rear:g.b,side:g.s});}
+window.CAR_LIST=['defender','g63','raptor','dune','azure','ridge','ember','nord','pixie'];
+Object.assign(CAR_DEFS.raptor,{photo:'assets/raptor_front.webp',ko:'포드 레인저 랩터',role:'자갈 픽업',plus:'넓은 자갈 코너에서 속도를 살림',minus:'좁은 헤어핀은 일찍 줄여야 함'});
 Object.assign(CAR_DEFS.defender,{photo:'assets/defender_front.webp',ko:'디펜더 OCTA',role:'안정형 SUV',plus:'자갈과 눈길에서 자세가 안정적',minus:'한 구간만 보면 더 빠른 차가 있음'});
 Object.assign(CAR_DEFS.g63,{photo:'assets/g63_front.webp',ko:'AMG G 63',role:'고출력 SUV',plus:'코너 출구와 오르막 가속이 강함',minus:'빙판에서는 일찍 감속해야 함'});
 </script>
@@ -1907,19 +1954,19 @@ MODEL_BUILDERS.glb=function(look,def){
   // lift so baked tires sit on the ground; slight raise hides baked wheels behind new ones
   for(const m of meshes){const o=new THREE.Mesh(m.g,m.mat);o.castShadow=true;o.receiveShadow=true;holder.add(o);}
   const W=md.wheels;
-  addWheels(car,{frontZ:W.front*fs*L,rearZ:W.rear*fs*L,sideX:W.side*L,r:W.r,w:W.w,spokes:def.id==='g63'?10:5,caliper:def.id==='g63'},L);
+  addWheels(car,{frontZ:W.front*fs*L,rearZ:W.rear*fs*L,sideX:W.side*L,r:W.r,w:W.w,spokes:W.spokes||(def.id==='g63'?10:5),lug:W.lug,caliper:def.id==='g63',...(W.spokes?{roll:.37/(W.r*L)}:{})},L);
   // brake glow at tail lamps
   const glow=new THREE.MeshBasicMaterial({color:0xff2020,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});
   const T_=md.tail,zz=T_.x*fs*L-0.02*fs*Math.sign(T_.x);
-  for(const sx of[1,-1]){const geo=T_.kind==='vertical'?new THREE.PlaneGeometry(0.2,0.55):new THREE.PlaneGeometry(0.34,0.14);
-    const q=new THREE.Mesh(geo,glow);q.position.set(sx*T_.side*L,(0.5*0.474+T_.y)*L*0.98,zz);q.rotation.y=Math.PI;body.add(q);}
+  for(const sx of[1,-1]){const geo=T_.kind==='vertical'?new THREE.PlaneGeometry(0.2,0.55):T_.w?new THREE.PlaneGeometry(T_.w,T_.t||0.1):new THREE.PlaneGeometry(0.34,0.14);
+    const q=new THREE.Mesh(geo,glow);q.position.set(sx*T_.side*L,(T_.h!=null?T_.h:(0.5*0.474+T_.y)*0.98)*L,zz);q.rotation.y=Math.PI;body.add(q);}
   car.userData.brakeMat={set emissiveIntensity(v){glow.opacity=v>2?0.85:0;}};
   car.userData.body=body;
   return car;
 };
 function makeCarModel(def,ghost=false){
   const m=MODEL_BUILDERS[def.build](def.look,def);
-  if(!ghost&&!CRAWL){const b=new THREE.Mesh(BLOB.g,BLOB.m);b.position.y=.05;b.scale.z=(def.model?.length||4.2)/4.2;if(def.build==='rally6')b.scale.x=def.look.width/1.8;b.renderOrder=1;(m.userData.body||m).add(b);m.traverse(o=>{if(o.isMesh&&o.material.isMeshStandardMaterial)o.material.envMapIntensity=o.material.userData.env??CAR_ENV;});}
+  if(!ghost&&!CRAWL){const b=new THREE.Mesh(BLOB.g,BLOB.m);b.position.y=.05;b.scale.z=(def.model?.length||4.2)/4.2;if(def.build==='rally6'||def.fallback==='rally6')b.scale.x=def.look.width/1.8;b.renderOrder=1;(m.userData.body||m).add(b);m.traverse(o=>{if(o.isMesh&&o.material.isMeshStandardMaterial)o.material.envMapIntensity=o.material.userData.env??CAR_ENV;});}
   if(ghost){m.traverse(o=>{if(o.isMesh&&o.material.blending===THREE.AdditiveBlending){o.visible=false;return;}if(o.isMesh){o.material=o.material.clone();o.material.transparent=true;o.material.opacity=0.32;o.material.depthWrite=false;o.castShadow=false;}});}
   return m;
 }
@@ -2083,7 +2130,7 @@ function makeCockpit(def){
   }
   W.into(wheel);tilt.add(wheel);
   // --- bonnet: the real one of the car model
-  const hood=new THREE.Group(),fs=def.model&&def.model.forward==='+x'?1:-1,cutG=def.model?hoodOf(def,q.cut):[],own=!cutG.length&&(def.fallback==='raptorPickup'||def.build==='rally6');hood.rotation.y=fs>0?-Math.PI/2:Math.PI/2;
+  const hood=new THREE.Group(),fs=def.model&&def.model.forward==='+x'?1:-1,cutG=def.model?hoodOf(def,q.cut):[],own=!cutG.length&&(def.fallback==='raptorPickup'||def.build==='rally6'||def.fallback==='rally6');hood.rotation.y=fs>0?-Math.PI/2:Math.PI/2;
   if(cutG.length){hood.scale.setScalar(def.model.length);for(const m of cutG){const o=new THREE.Mesh(m.g,m.mat);o.receiveShadow=true;hood.add(o);}g.add(hood);}
   if(own){const o=new THREE.Mesh(codeParts(def).hood,codeParts(def).bonnet);o.receiveShadow=true;g.add(o);}
   if(!cutG.length&&!own)g.add(oneMesh([[new THREE.BoxGeometry(1.6,.3,1.0),'#'+def.look.body.toString(16).padStart(6,'0'),0,ey-.56,ez+1.35]],DASH));
@@ -2742,9 +2789,89 @@ function finishRace(){
   if(penalty>0)extra+=`복귀 페널티 +${penalty.toFixed(0)}초 포함<br>`;
   if(bot)extra+=`${bot.def.short} 기록 ${fmt(botT)} · 차이 ${fmtD(total-botT)}초`+(overtakes.length?`<br>추월 지점: ${overtakes.map(o=>o).join(', ')}`:'');
   ui('fExtra').innerHTML=extra;ui('nextBtn').style.display='none';
-  ui('hud').classList.remove('on');showScreen('finish');
+  ui('hud').classList.remove('on');showScreen('finish');rankAfterFinish(total,splits);
 }
-function showScreen(id){for(const s of ['menu','finish','pause'])ui(s).classList.toggle('on',s===id);}
+/* ---------- online ranking (Supabase) ----------
+   The game can only call the server's functions submit_record, get_ranking, set_nickname and delete_my_records
+   (see "랭킹 서버 SQL.sql"); the key below is the public one, meant to be in the page. */
+const RANK={url:'https://qqryeezkmoftbtqiqucn.supabase.co/rest/v1/rpc/',key:'sb_publishable_pjcG3h3cM4j_HAqwxtBDMA_CwU9lv6B',course:null,car:'',busy:false,pending:null,req:0};
+const LSK=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}return null;};
+function playerId(){let id=LSK('alpinerush.player');if(!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(id||'')){const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');id=h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);LSK('alpinerush.player',id);}return id;}
+const nickName=()=>LSK('alpinerush.nick')||'';
+const NICK_OK=s=>/^[가-힣A-Za-z0-9_. -]{2,12}$/.test(s)&&!/(시발|씨발|씨빨|ㅅㅂ|병신|ㅂㅅ|좆|존나|개새|새끼|미친놈|fuck|shit|bitch|admin|운영자)/i.test(s.replace(/ /g,''));
+const NICK_HELP='한글·영문·숫자 2~12자로 정해 주세요. 욕설은 쓸 수 없습니다.';
+async function rpc(fn,body){const r=await fetch(RANK.url+fn,{method:'POST',headers:{apikey:RANK.key,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>null);if(!r.ok){const e=new Error((j&&j.message)||('http '+r.status));e.server=r.status<500;throw e;}return j;}
+const gameVer=()=>getComputedStyle(document.documentElement).getPropertyValue('--ver').replace(/["']/g,'').trim();
+const rankQ=()=>{try{const q=JSON.parse(LSK('alpinerush.rankq')||'[]');return Array.isArray(q)?q:[];}catch(e){return [];}};
+const rankQSave=q=>LSK('alpinerush.rankq',JSON.stringify(q.slice(-40)));
+const sendRecord=x=>rpc('submit_record',{p_player:playerId(),p_nick:nickName(),p_course:x.course,p_car:x.car,p_total:+(+x.total).toFixed(2),p_splits:x.splits.map(v=>+(+v).toFixed(2)),p_ver:gameVer()});
+async function flushRank(){ // records that could not be sent yet (no internet, or set before the nickname)
+  if(!nickName()||RANK.busy)return;RANK.busy=true;const keep=[];
+  for(const x of rankQ()){try{await sendRecord(x);}catch(e){if(!e.server)keep.push(x);}}
+  rankQSave(keep);RANK.busy=false;}
+function queueLocalBests(){ // once: the best times already on this phone go up too
+  if(LSK('alpinerush.ranksync')==='1')return;const q=rankQ();
+  for(const c of ['1','2','3'])for(const id of window.CAR_LIST||[]){let b=null;try{b=JSON.parse(LSK(REC_KEY(id,c))||'null');}catch(e){}
+    if(b&&b.total>0&&Array.isArray(b.splits)&&b.splits.length>=3)q.push({course:c,car:id,total:b.total,splits:b.splits});}
+  rankQSave(q);LSK('alpinerush.ranksync','1');}
+async function saveNick(v,msg){v=(v||'').trim();if(!NICK_OK(v)){msg(NICK_HELP,false);return false;}
+  const had=nickName();if(had===v){msg('지금 쓰는 닉네임입니다.',true);return true;}
+  if(had){try{await rpc('set_nickname',{p_player:playerId(),p_nick:v});}catch(e){msg(e.server?'쓸 수 없는 닉네임입니다. 다른 이름을 정해 주세요.':'인터넷에 연결된 뒤 다시 바꿔 주세요.',false);return false;}}
+  LSK('alpinerush.nick',v);queueLocalBests();msg(had?'닉네임을 바꿨습니다.':'저장했습니다. 이제 기록이 랭킹에 자동으로 올라갑니다.',true);return true;}
+const isTop=v=>v!=null&&v>0;
+function rankAfterFinish(total,splits){
+  const box=ui('fRank');box.className='';box.textContent='';RANK.pending=null;
+  if(S.mode==='practice'||(window.__AR&&window.__AR.autopilot)||!splits||splits.length<3)return; // practice and automatic driving stay off the board
+  const x={course:COURSE_ID,car:S.carId,total,splits:[...splits]};
+  if(!nickName()){RANK.pending=x;askNick();return;}
+  submitShow(x);}
+function askNick(){const box=ui('fRank');box.className='';box.innerHTML='';
+  const p=document.createElement('div');p.textContent='닉네임을 정하면 이 기록이 온라인 랭킹에 올라갑니다';
+  const f=document.createElement('form');f.className='ask';f.autocomplete='off';
+  const i=document.createElement('input');i.maxLength=12;i.placeholder='닉네임 2~12자';i.setAttribute('aria-label','닉네임');i.enterKeyHint='done';
+  const b=document.createElement('button');b.type='submit';b.textContent='랭킹 등록';
+  const m=document.createElement('div');m.className='err';
+  i.addEventListener('keydown',e=>e.stopPropagation());i.addEventListener('keyup',e=>e.stopPropagation());
+  f.onsubmit=async e=>{e.preventDefault();b.disabled=true;const ok=await saveNick(i.value,(t,good)=>{m.textContent=good?'':t;});b.disabled=false;
+    if(ok&&RANK.pending){const x=RANK.pending;RANK.pending=null;await submitShow(x);flushRank();}};
+  f.append(i,b);box.append(p,f,m);}
+async function submitShow(x){const box=ui('fRank');box.className='wait';box.textContent='온라인 랭킹에 올리는 중…';
+  try{const j=await sendRecord(x);if(S.state!=='finish')return;showRankResult(j,x);flushRank();}
+  catch(e){if(S.state!=='finish'&&!e.server){const q=rankQ();q.push(x);rankQSave(q);return;}
+    box.className='err';
+    if(!e.server){const q=rankQ();q.push(x);rankQSave(q);box.textContent='인터넷 연결이 없어, 연결되면 랭킹에 올립니다';}
+    else box.textContent=/bad time|bad splits/.test(e.message)?'이 기록은 랭킹에 올릴 수 없습니다':/too fast/.test(e.message)?'방금 올린 기록이 있어 이번 기록은 건너뜁니다':/nickname/.test(e.message)?'닉네임을 쓸 수 없습니다. 랭킹 화면에서 바꿔 주세요':'랭킹 등록에 실패했습니다';}}
+function showRankResult(j,x){const box=ui('fRank');box.className='ok';box.innerHTML='';
+  const a=document.createElement('div'),s=document.createElement('strong');s.textContent=`코스 전체 ${j.rank}위`;
+  a.append(s,document.createTextNode(` / ${j.players}명`+(j.rank===1?' · 이 코스 1위!':j.ahead!=null?` · ${j.rank-1}위까지 ${(j.course_best-j.ahead).toFixed(2)}초`:'')));
+  const c=document.createElement('div');c.textContent=`${CAR_DEFS[x.car].short} 중 ${j.rank_car}위`+(j.saved?' · 랭킹 기록 갱신':` · 랭킹 기록 ${fmt(j.best)}보다 느림`);
+  const l=document.createElement('button');l.type='button';l.className='link';l.textContent='랭킹 보기';
+  l.onclick=()=>{const c0=x.course;toMenu();RANK.course=c0;RANK.car='';openPage('rank');};
+  box.append(a,c,l);}
+function buildRank(){
+  if(!RANK.course)RANK.course=COURSE_ID;
+  const seg=ui('rCourse');seg.innerHTML='';
+  for(const c of ['1','2','3']){const b=document.createElement('button');b.type='button';b.textContent=(COURSES[c]&&COURSES[c].name)||('코스 '+c);b.setAttribute('aria-pressed',c===RANK.course);b.onclick=()=>{RANK.course=c;buildRank();};seg.append(b);}
+  const ch=ui('rCars');ch.innerHTML='';
+  for(const id of ['',...(window.CAR_LIST||[])]){const b=document.createElement('button');b.type='button';b.textContent=id?CAR_DEFS[id].short:'전체 차';b.setAttribute('aria-pressed',id===RANK.car);b.onclick=()=>{RANK.car=id;buildRank();};ch.append(b);}
+  const inp=ui('rNickIn');if(document.activeElement!==inp)inp.value=nickName();
+  loadRank();flushRank();}
+async function loadRank(){const n=++RANK.req,list=ui('rList'),st=ui('rState');st.textContent='불러오는 중…';list.innerHTML='';
+  try{const rows=await rpc('get_ranking',{p_course:RANK.course,p_car:RANK.car||null,p_player:playerId(),p_limit:50});if(n!==RANK.req)return;
+    st.textContent=rows.length?'':(RANK.car?CAR_DEFS[RANK.car].short+'로 세운 기록이 아직 없습니다. 첫 기록의 주인공이 되어 보세요!':'아직 기록이 없습니다. 첫 기록의 주인공이 되어 보세요!');
+    let prev=0;for(const w of rows){
+      if(w.rank>prev+1&&prev>=50){const g=document.createElement('li');g.className='gap';g.textContent='⋯';list.append(g);}
+      const li=document.createElement('li');if(w.is_me)li.classList.add('me');if(w.rank<=3)li.classList.add('top');
+      const b=document.createElement('b'),nm=document.createElement('span'),c=document.createElement('span'),t=document.createElement('span');
+      b.textContent=w.rank;nm.className='n';nm.textContent=w.nickname+(w.is_me?' (나)':'');c.className='c';c.textContent=(CAR_DEFS[w.car]||{}).short||w.car;t.className='t';t.textContent=fmt(+w.total);
+      li.append(b,nm,c,t);list.append(li);prev=w.rank;}
+    if(!nickName())st.textContent=(st.textContent?st.textContent+' ':'')+'아래에 닉네임을 정하면 내 기록도 올라갑니다.';
+  }catch(e){if(n!==RANK.req)return;st.textContent='랭킹을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.';}}
+ui('rNick').onsubmit=async e=>{e.preventDefault();const m=ui('rNickMsg');const ok=await saveNick(ui('rNickIn').value,(t,good)=>{m.textContent=t;m.className=good?'ok':'';});if(ok){flushRank();setTimeout(loadRank,600);}};
+ui('rNickIn').addEventListener('keydown',e=>e.stopPropagation());ui('rNickIn').addEventListener('keyup',e=>e.stopPropagation());
+if(nickName()){queueLocalBests();setTimeout(flushRank,4000);}
+function showScreen(id){if(id!=='finish'){const b=ui('fRank');if(b){b.className='';b.textContent='';}}for(const s of ['menu','finish','pause'])ui(s).classList.toggle('on',s===id);}
 let toastT=0;
 const touchText=s=>IS_TOUCH&&!CRAWL?s.replace(/Space(를|는|가)?/g,(_,p)=>'DRIFT 버튼'+({를:'을',는:'은',가:'이'}[p]||'')):s; // a phone has no space bar
 function toast(a,b='',col='#fff'){a=touchText(a);b=touchText(b);ui('toast').textContent=a;ui('toast').style.color=col;ui('toast2').textContent=b;ui('toast').style.opacity=1;ui('toast2').style.opacity=b?1:0;toastT=1.6;}
@@ -3028,7 +3155,7 @@ function buildSetup(){
   drawSetup();
 }
 function carRow(id,car){const d=CAR_DEFS[car],b=loadRec(REC_KEY(car,D.course));
-  ui(id).innerHTML=`<img src="assets/${car}_thumb.webp" width="224" height="160" alt=""><span><b>${d.name}</b><small>${id==='rivalRow'?d.role:b?'최고 '+fmt(b.total):'이 코스 기록 없음'}</small></span><span>변경<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>`;
+  ui(id).innerHTML=`<img src="assets/${car}_thumb.webp" width="224" height="160" alt=""><span><b${d.name.length>15?' class="long"':''}>${d.name}</b><small>${id==='rivalRow'?d.role:b?'최고 '+fmt(b.total):'이 코스 기록 없음'}</small></span><span>변경<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>`;
   ui(id).setAttribute('aria-label',(id==='rivalRow'?'상대 차량 ':'내 차량 ')+d.name+', 변경');}
 // the parts that depend on other choices: mode names, conditional groups, records
 function drawSetup(){
@@ -3059,7 +3186,7 @@ let C=null,cWant='car';
 /* Bars. Top speed and grip come from the driving numbers. Braking, acceleration and steering depend on several of them at once,
    so these are measured in the game itself: metres from 120 to 0 km/h, seconds from 0 to 100 km/h (both paved), seconds to turn 34 degrees at 32 km/h.
    Measure again after changing phys. */
-const MEASURED={defender:[45.4,3.6,.733],g63:[44.5,3.07,.733],dune:[40.8,2.88,.708],azure:[46.2,3.62,.767],ridge:[49,4.04,.808],ember:[49.5,3.09,.742],nord:[43.7,3.36,.717],pixie:[43.3,3.55,.625]};
+const MEASURED={defender:[45.4,3.6,.733],g63:[44.5,3.07,.733],raptor:[48.7,3.73,.842],dune:[40.8,2.88,.708],azure:[46.2,3.62,.767],ridge:[49,4.04,.808],ember:[49.5,3.09,.742],nord:[43.7,3.36,.717],pixie:[43.3,3.55,.625]};
 const meas=k=>(p,d)=>-(MEASURED[d.id]||MEASURED.defender)[k];
 const SPECS=[['최고속',p=>p.vmax],['가속',meas(1)],['제동',meas(0)],['조향 반응',meas(2)],['포장',p=>p.gripMul.paved],['자갈',p=>p.gripMul.gravel-.05*((p.slide?.gravel??1)-1)],['눈·빙판',p=>(p.gripMul.snow+p.gripMul.ice)/2+.12*((p.catch||1)-1)],['험로',(p,d)=>{const t=trailOf(d);return t.rough*.5+(2-t.mud)*.2+t.susp*.2+t.clear*.5;}]];
 const SPEC_R=SPECS.map(([,f])=>{const v=CARS.map(d=>f(d.phys,d));return [Math.min(...v),Math.max(...v)];});
@@ -3076,7 +3203,7 @@ function drawCar(){
   const d=CAR_DEFS[C.id],im=ui('cImg');if(im.dataset.car!==d.id){im.dataset.car=d.id;im.classList.add('wait');im.src=d.photo;}
   im.alt=d.name;ui('cName').textContent=d.name;ui('cKo').textContent=d.ko===d.name?d.role:d.ko+' · '+d.role;ui('cPlus').textContent=d.plus;ui('cMinus').textContent=d.minus;
   const a=specOf(d),b=C.id===C.now?null:specOf(CAR_DEFS[C.now]);
-  ui('cSpec').innerHTML='<dl>'+a.map(([n,v],k)=>`<dt>${n}</dt><dd class="${!b||Math.abs(v-b[k][1])<3?'':v>b[k][1]?'up':'dn'}" role="img" aria-label="${v}점"><u style="width:${v}%"></u>${b?`<s style="left:${b[k][1]}%"></s>`:''}</dd>`).join('')+`</dl><p>${b?'흰 선은 지금 차 '+CAR_DEFS[C.now].short+'의 성능':'게임 안에서 잰 값으로 8대를 비교한 막대'}</p>`;
+  ui('cSpec').innerHTML='<dl>'+a.map(([n,v],k)=>`<dt>${n}</dt><dd class="${!b||Math.abs(v-b[k][1])<3?'':v>b[k][1]?'up':'dn'}" role="img" aria-label="${v}점"><u style="width:${v}%"></u>${b?`<s style="left:${b[k][1]}%"></s>`:''}</dd>`).join('')+`</dl><p>${b?'흰 선은 지금 차 '+CAR_DEFS[C.now].short+'의 성능':'게임 안에서 잰 값으로 9대를 비교한 막대'}</p>`;
   ui('cStrip').querySelectorAll('.cT').forEach(e=>{const on=e.dataset.id===C.id;e.setAttribute('aria-checked',on);e.tabIndex=on?0:-1;});
 }
 function showCar(id,focus){if(!C||id===C.id)return;C.id=id;drawCar();const t=ui('cStrip').querySelector(`[data-id=${id}]`),s=ui('cStrip'),x=t.offsetLeft,w=t.offsetWidth;
@@ -3091,13 +3218,14 @@ ui('cStrip').onkeydown=e=>{const n={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowU
 ui('cMore').onclick=()=>{const on=ui('cars').classList.toggle('more');ui('cMore').setAttribute('aria-expanded',on);};
 ui('carOk').onclick=okCar;ui('carBtn').onclick=()=>openCars('car');ui('carRow').onclick=()=>openCars('car');ui('rivalRow').onclick=()=>openCars('rival');
 {let x0=null,y0=0;const p=ui('cPic');p.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY;});p.addEventListener('pointerup',e=>{if(x0===null||!C)return;const dx=e.clientX-x0;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(e.clientY-y0)*1.4)stepShown(dx<0?1:-1);x0=null;});p.addEventListener('pointercancel',()=>x0=null);}
-const PAGES=['setup','cars','settings','tips'];let page=null,leaving=false;const opener={};
+const PAGES=['setup','cars','settings','tips','rank'];let page=null,leaving=false;const opener={};
 function showPage(id){
   const from=page;page=id;
   for(const p of PAGES)ui(p).classList.toggle('on',p===id);
   ui('menu').classList.toggle('on',!id&&S.state==='menu');
   if(id==='setup'){if(!D)D={course:COURSE_ID,mode:S.mode,carId:S.carId,diff:S.diff,rivalId:S.rivalId,pSec:S.pSec};buildSetup();}else if(id!=='cars')D=null;
   if(id==='cars'){if(!C||from!=='cars')buildCars();}else C=null;
+  if(id==='rank')buildRank();
   if(id){
     if(from&&opener[from]&&ui(id).contains(opener[from])){opener[from].focus({preventScroll:true});return;}
     const b=ui(id).querySelector('.pBody');if(b)b.scrollTop=0;ui(id).querySelector('.back').focus({preventScroll:true});
@@ -3117,7 +3245,7 @@ function closePage(){
 addEventListener('popstate',e=>{leaving=false;if(S.state!=='menu')return;let id=e.state&&e.state.ar;if(id==='cars'&&cWant==='rival'&&!D)id=null;showPage(PAGES.includes(id)&&!nextCourse?id:null);if(nextCourse)location.reload();});
 try{if(history.state&&history.state.ar)history.replaceState(null,'');}catch(e){} // reloaded while a page was open: start at the main screen
 document.querySelectorAll('.page .back').forEach(b=>b.onclick=closePage);
-ui('setBtn').onclick=()=>openPage('settings');ui('setupBtn').onclick=()=>openPage('setup');ui('tipsBtn').onclick=()=>openPage('tips');ui('applyBtn').onclick=applySetup;
+ui('setBtn').onclick=()=>openPage('settings');ui('rankBtn').onclick=()=>{RANK.course=COURSE_ID;RANK.car='';openPage('rank');};ui('setupBtn').onclick=()=>openPage('setup');ui('tipsBtn').onclick=()=>openPage('tips');ui('applyBtn').onclick=applySetup;
 ui('optGas').onclick=()=>{S.autoGas=!S.autoGas;refreshMenu();};
 ui('optCoach').onclick=()=>{S.coach=!S.coach;refreshMenu();};
 // back to the main screen after a race: give the phone its portrait orientation back
@@ -3138,7 +3266,7 @@ let rotatePaused=false; // paused during the countdown only because the phone wa
 ui('portraitBtn').onclick=()=>{document.body.classList.add('portraitOk');rotatePaused=false;S.paused=false;showScreen(null);};
 refreshMenu();
 function goState(txt,p){const b=ui('goBtn');b.disabled=p<1;ui('goTxt').textContent=txt;ui('goFill').style.width=p*100+'%';}
-const goWait=n=>goState(`차량 준비 중 ${n}/2`,.15+n*.4);goWait(0);
+const GLB_N=Object.values(CAR_DEFS).filter(d=>d.model&&d.model.url).length,goWait=n=>goState(`차량 준비 중 ${n}/${GLB_N}`,.15+n/GLB_N*.8);goWait(0);
 const modelsReady=loadModels(goWait).then(()=>{if(!nextCourse)goState('출발',1);});
 
 /* ---------- HUD ---------- */
@@ -3338,7 +3466,7 @@ function frame(now){
 requestAnimationFrame(frame);
 
 /* ---------- debug / test API ---------- */
-window.__AR={THREE,COURSES_:COURSES,makeCarModel,makeCockpit,codeParts,speedProfile,makeBot,trailOf,botStep:stepBot,hitSound,beep,duck,updateAudio,stepCar,HAND,MUSIC,musicChain,AUD,REC,ENGINES,EngineSound,RecEngine,loadEngineRec,oneShot,CAR_DEFS,MARK,FLY,renderer,scene,S,T,CPS,ROCKS,ZONES,LEDGES,LINE,pose,placeCarAt,camera,ENGINES,AUD,initAudio,get carModel(){return carModel},get ghostModel(){return ghostModel},get car(){return car},get bot(){return bot},get raceT(){return raceT},get splits(){return splits},wetAt,trailXZ,WET,CC_MUD,CC_STREAM,get CC_V(){return CC_V},RISK,groundY,autopilot:false,apDrift:false,view,setView,TOP,CHASE,SEATS,TOP_HIDE,visuals:updateVisuals,
+window.__AR={THREE,COURSES_:COURSES,makeCarModel,makeCockpit,codeParts,speedProfile,makeBot,trailOf,botStep:stepBot,rankAfterFinish,showScreen,RANK,playerId,hitSound,beep,duck,updateAudio,stepCar,HAND,MUSIC,musicChain,AUD,REC,ENGINES,EngineSound,RecEngine,loadEngineRec,oneShot,CAR_DEFS,MARK,FLY,renderer,scene,S,T,CPS,ROCKS,ZONES,LEDGES,LINE,pose,placeCarAt,camera,ENGINES,AUD,initAudio,get carModel(){return carModel},get ghostModel(){return ghostModel},get car(){return car},get bot(){return bot},get raceT(){return raceT},get splits(){return splits},wetAt,trailXZ,WET,CC_MUD,CC_STREAM,get CC_V(){return CC_V},RISK,groundY,autopilot:false,apDrift:false,view,setView,TOP,CHASE,SEATS,TOP_HIDE,visuals:updateVisuals,
   start(mode='ta',carId='defender',diff='normal',rival='g63'){S.mode=mode;S.carId=carId;S.diff=diff;S.rivalId=rivalOf(carId,rival);startRace();},
   // fast-forward simulation (no rendering)
   sim(sec){const n=Math.round(sec/DT);for(let k=0;k<n&&S.state!=='finish'&&S.state!=='menu';k++)simStep(DT);return {state:S.state,t:raceT,idx:car?.maxIdx,fin:T.finishIdx};},
