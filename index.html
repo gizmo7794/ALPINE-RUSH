@@ -88,12 +88,6 @@ html,body{touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-col
 #touch,#touch *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #finish{touch-action:pan-y}
 #touch{display:none}
-#demoBar{display:none;position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);transform:translateX(-50%);z-index:30;align-items:center;gap:6px;padding:6px;border-radius:8px;background:rgba(10,14,20,.78);box-shadow:0 2px 12px rgba(0,0,0,.4);color:#fff;font-weight:700;white-space:nowrap;pointer-events:auto}
-body.demo #demoBar{display:flex}body.demo #touch,body.demo #countTip,body.demo #coach,body.demo #dGauge{display:none!important}
-#demoTxt{padding:0 8px;font-size:14px;color:#ffe3b0;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
-#demoBar button{height:40px;min-width:44px;padding:0 10px;border:1.5px solid #3a4652;border-radius:5px;background:#1f272f;color:#fff;font:inherit;font-size:14px;cursor:pointer;touch-action:manipulation}
-#demoBar button[aria-pressed=true]{border-color:#ffb02e;color:#ffb02e}#demoStop{background:#ffb02e!important;border-color:#ffb02e!important;color:#1c1300!important}
-@media (max-width:560px){#demoTxt{display:none}}
 body.touch #touch{display:block}
 #tSteer{position:absolute;left:max(10px,env(safe-area-inset-left));bottom:12px;width:min(290px,31vw);height:min(190px,42vh);pointer-events:auto;touch-action:none;display:flex;gap:8px}
 #tSteer .half{flex:1;display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px}
@@ -170,7 +164,7 @@ body.touch #countTip{font-size:12px;top:56%}
 #menu,.page{position:fixed;top:0;left:0;width:100%;height:100vh;height:100dvh;display:none;background:var(--coal);color:var(--snow);overflow:hidden;word-break:keep-all}
 :where(#menu,.page) button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #menu :focus-visible,.page :focus-visible,.page input:focus-visible+*{outline:3px solid var(--snow);outline-offset:3px}
-:root{--ver:"v3.6"} /* 업데이트 번호: 새 버전마다 여기만 바꿈 (버전 보관 폴더, 업데이트 기록.md와 같은 번호) */
+:root{--ver:"v3.8"} /* 업데이트 번호: 새 버전마다 여기만 바꿈 (버전 보관 폴더, 업데이트 기록.md와 같은 번호) */
 .ver::after{content:var(--ver)}.ver{font-size:14px;font-weight:700;letter-spacing:.03em;color:#fff;opacity:.6;text-shadow:0 1px 3px rgba(0,0,0,.8);pointer-events:none}
 #mTop .ver{margin-left:auto;align-self:flex-start;height:48px;line-height:48px;padding-right:10px}#pause .ver{margin-top:22px;text-align:center}
 #menu.on{display:grid;grid-template:"top" auto "car" minmax(0,1fr) "act" auto/minmax(0,1fr)}
@@ -196,6 +190,13 @@ body.touch #countTip{font-size:12px;top:56%}
 #carBtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}#carBtn:active span{background:#3a2f1a;box-shadow:inset 0 0 0 1.5px var(--amber)}
 #menu #carBtn:focus-visible{outline-offset:-4px}
 @media (orientation:landscape){#carBtn span{right:auto;left:calc(var(--pl) + clamp(16px,3vw,44px));top:auto;bottom:calc(var(--pb) + clamp(12px,5vh,50px))}}
+#settings .seg{display:block;padding:12px 0 14px;border-bottom:1px solid var(--line)}
+#settings .seg>b{display:block;font-size:17px;font-weight:800}#settings .seg>small{display:block;margin-top:2px;font-size:13px;line-height:1.5;color:var(--ice)}
+#settings .seg>div{display:flex;gap:8px;margin-top:10px}
+#settings .seg button{flex:1;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:rgba(18,23,29,.5);color:inherit;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+#settings .seg button[aria-checked="true"]{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+#settings .seg button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#settings .credit{margin:22px 4px 6px;font-size:12px;line-height:1.55;color:var(--ice)}#settings .credit a{color:var(--ice);text-decoration:underline}
 #mName{height:1.12em}#mName[data-car=raptor]{font-size:min(8.5vw,6.4vh,40px)}@media (orientation:landscape){#mName[data-car=raptor]{font-size:min(3.1vw,8.5vh,36px)}}
 #mAct{grid-area:act;position:relative;z-index:2;padding:0 calc(var(--pr) + 20px) calc(var(--pb) + clamp(8px,2.2vh,20px)) calc(var(--pl) + 20px)}
 #mName{font-family:var(--cond);font-size:clamp(27px,min(10.4vw,6.4vh),46px);font-weight:800;font-stretch:condensed;letter-spacing:-.01em;line-height:1.05;white-space:nowrap}
@@ -209,9 +210,32 @@ body.touch #countTip{font-size:12px;top:56%}
 #goBtn kbd{position:relative;margin-left:12px;border-color:rgba(28,19,0,.5);font-size:13px;font-weight:700;letter-spacing:0;vertical-align:middle}
 body.touch #goBtn kbd,#goBtn:disabled kbd{display:none}
 #mRow{display:flex;gap:8px;margin-top:clamp(6px,1.2vh,12px)}#mRow button{flex:1 1 0;min-width:0}
-#demoBtn{flex:0 0 auto!important;display:flex;align-items:center;justify-content:center;gap:5px;height:48px;padding:0 13px;border:1.5px solid var(--line);border-radius:5px;background:rgba(18,23,29,.5);font-size:16px;font-weight:700}
-#demoBtn svg{width:16px;height:16px;fill:var(--amber)}
-#rankBtn{flex:0 0 auto!important;display:flex;align-items:center;justify-content:center;gap:6px;height:48px;padding:0 13px;border:1.5px solid var(--line);border-radius:5px;background:rgba(18,23,29,.5);font-size:16px;font-weight:700}
+#techBtn{flex:0 0 auto!important;display:flex;align-items:center;justify-content:center;gap:5px;height:48px;padding:0 13px;border:1.5px solid var(--line);border-radius:5px;background:rgba(18,23,29,.5);font-size:16px;font-weight:700;white-space:nowrap}
+#techBtn svg{width:16px;height:16px;fill:var(--amber)}
+#tech .tIntro{font-size:14px;line-height:1.6;color:var(--ice);margin:14px 0 4px}
+#tech .go:disabled{opacity:.55;cursor:default}#tech .go:disabled svg{display:none}
+#tutCap{display:none;position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 92px);transform:translateX(-50%);max-width:min(92vw,620px);padding:9px 16px;border-left:3px solid var(--amber);border-radius:4px;background:rgba(8,12,18,.8);color:#fff;font-size:clamp(15px,2.3vw,19px);font-weight:700;line-height:1.4;text-align:center;z-index:25}
+body.tut #tutCap{display:block}
+#techBar{display:none;position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);transform:translateX(-50%);z-index:30;align-items:center;gap:6px;padding:6px;border-radius:8px;background:rgba(10,14,20,.8);pointer-events:auto;white-space:nowrap}
+body.tutDemo #techBar{display:flex}
+#techName{padding:0 8px;font-size:14px;color:#ffe3b0;overflow:hidden;text-overflow:ellipsis;max-width:30vw}
+#techBar button{height:42px;min-width:44px;padding:0 11px;border:1.5px solid #3a4652;border-radius:5px;background:#1f272f;color:#fff;font:inherit;font-size:14px;cursor:pointer;touch-action:manipulation}
+#tbExit{background:#ffb02e!important;border-color:#ffb02e!important;color:#1c1300!important}
+body.tutDemo #touch{display:block;pointer-events:none}body.tutDemo #touch *{pointer-events:none!important}
+body.tutDemo #coach,body.tutDemo #countTip{display:none!important}
+body.tutDemo:not(.touch) #touch{display:none}
+#tKeys{display:none;gap:4px;margin-right:4px}body.tutDemo:not(.touch) #tKeys{display:flex}
+#tKeys i{font-style:normal;padding:0 8px;height:34px;line-height:31px;border:1.5px solid #3a4652;border-radius:5px;color:#8b98a5;font-size:13px;white-space:nowrap}
+#tKeys i.act{border-color:var(--amber);background:var(--amber);color:var(--ink)}
+body.tutDemo #dGauge{bottom:calc(env(safe-area-inset-bottom,0px) + 74px)!important}
+body.touch.tutDemo #dGauge{bottom:calc(env(safe-area-inset-bottom,0px) + 66px)!important}
+@media (max-width:560px){#techName{display:none}}
+#techEnd{display:none;position:fixed;inset:0;z-index:60;align-items:center;justify-content:center;padding:20px;background:rgba(6,10,14,.6)}
+#techEnd.on{display:flex}
+#techEnd .card{width:min(520px,100%);padding:22px 22px 18px;border:1px solid var(--line);border-radius:8px;background:var(--coal,#151b22);text-align:center}
+#techEnd h3{font-size:20px;font-weight:800}#techEnd p{margin:10px 0 18px;font-size:15px;line-height:1.6;color:#dbe5ed}
+#techEnd .teRow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#techEnd .btn{padding:12px 22px;font-size:16px;letter-spacing:0}
+#rankBtn{flex:0 0 auto!important;display:flex;align-items:center;justify-content:center;gap:6px;height:48px;padding:0 16px;border:1.5px solid var(--line);border-radius:5px;background:rgba(18,23,29,.5);font-size:16px;font-weight:700}
 #rankBtn svg{width:20px;height:20px;fill:none;stroke:var(--amber);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .rSeg{display:flex;gap:6px;margin-top:14px}
 .rSeg button{flex:1 1 0;min-width:0;min-height:46px;border:0;border-radius:5px;background:var(--slate);font-size:14px;font-weight:700;padding:4px 6px;line-height:1.25}
@@ -359,13 +383,13 @@ body.touch #goBtn kbd,#goBtn:disabled kbd{display:none}
     <div id="mName">DEFENDER OCTA</div>
     <p id="mSum">설산 고갯길 · 타임어택</p>
     <button id="goBtn" disabled><i id="goFill"></i><span id="goTxt" aria-live="polite">게임 불러오는 중</span><kbd>Enter</kbd></button>
-    <div id="mRow"><button id="setupBtn">레이스 설정</button><button id="demoBtn" aria-label="시범 주행 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>시범</button><button id="rankBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 20h8"/></svg>랭킹</button></div>
+    <div id="mRow"><button id="setupBtn">레이스 설정</button><button id="techBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>주행 기술</button><button id="rankBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 20h8"/></svg>랭킹</button></div>
   </div>
 </div>
 <script>
 // show the chosen car at once, before the game module has finished loading
-(function(){var N={defender:'DEFENDER OCTA',g63:'AMG G 63',dune:'DUNE SABER',azure:'AZURE LYNX',ridge:'RIDGE BEAR',ember:'EMBER SCORPION',nord:'NORD WOLF',pixie:'PIXIE HOPPER',raptor:'FORD RANGER RAPTOR'},c='defender';try{var k=JSON.parse(localStorage.getItem('alpinerush.sel')||'{}').carId;if(N.hasOwnProperty(k))c=k;}catch(e){} // the car list itself comes further down
-  var i=document.getElementById('mImg');i.onerror=function(){var k=i.dataset.car,f='assets/'+k+'_front.webp';if(i.src.indexOf(f)<0)i.src=f;};i.dataset.car=c;i.src='assets/'+c+'_night.webp';
+(function(){var N={defender:'DEFENDER OCTA',g63:'AMG G 63',dune:'DUNE SABER',azure:'AZURE LYNX',ember:'EMBER SCORPION',raptor:'FORD RANGER RAPTOR'},c='defender';try{var k=JSON.parse(localStorage.getItem('alpinerush.sel')||'{}').carId;if(N.hasOwnProperty(k))c=k;}catch(e){} // the car list itself comes further down
+  var i=document.getElementById('mImg');i.onerror=function(){var k=i.dataset.car,f='assets/'+k+'_thumb.webp';if(i.src.indexOf(f)<0)i.src=f;};i.dataset.car=c;i.src='assets/'+c+'_front_night.webp';
   document.getElementById('mName').dataset.car=c;document.getElementById('mName').textContent=N[c];
   setTimeout(function(){if(!window.__AR)document.getElementById('goTxt').textContent='인터넷 연결을 확인하고 새로고침하세요';},20000);})();
 </script>
@@ -396,12 +420,22 @@ body.touch #goBtn kbd,#goBtn:disabled kbd{display:none}
 </div>
 
 <!-- SETTINGS -->
+<div id="tech" class="page" role="dialog" aria-modal="true" aria-labelledby="techH">
+  <header><button class="icon back" aria-label="뒤로가기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="techH">주행 기술</h2></header>
+  <div class="pBody"><div class="pIn">
+    <p class="tIntro">지금 고른 차로 이 코스의 실제 코너를 15~25초 동안 보여 줍니다. 본 다음 같은 자리에서 직접 해 볼 수 있고, 기록은 남지 않습니다.</p>
+    <div id="techList"></div>
+  </div></div>
+</div>
 <div id="settings" class="page" role="dialog" aria-modal="true" aria-labelledby="settingsH">
   <header><button class="icon back" aria-label="뒤로가기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="settingsH">환경설정</h2></header>
   <div class="pBody"><div class="pIn">
     <button class="sw" id="optGas" role="switch"><span><b>자동 가속</b><small>페달을 밟지 않아도 달립니다. 코스 1·2에서는 가속 페달 자리에 드리프트 버튼이 놓입니다. 터치 조작에만 적용됩니다.</small></span><i></i></button>
     <button class="sw" id="optCoach" role="switch"><span><b>코칭</b><small>주행 중 코너 안내와 게이지를 보여줍니다.</small></span><i></i></button>
-    <button class="go" id="tipsBtn"><span><b>주행 팁</b><small>터치·키보드 조작법, 드리프트와 험로 요령</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="seg" id="optGfx" role="radiogroup" aria-labelledby="gfxT"><b id="gfxT">화질</b><small>저사양은 그림자를 끄고 화면을 덜 세밀하게 그립니다. 주행과 기록은 그대로입니다.</small><div><button type="button" role="radio" data-q="low">저사양</button><button type="button" role="radio" data-q="mid">기본</button><button type="button" role="radio" data-q="high">고품질</button></div></div>
+<div class="seg" id="optFps" role="radiogroup" aria-labelledby="fpsT"><b id="fpsT">화면 속도</b><small>초당 30장은 배터리와 발열을 줄입니다.</small><div><button type="button" role="radio" data-fps="30">30</button><button type="button" role="radio" data-fps="60">60</button></div></div>
+<button class="go" id="tipsBtn"><span><b>주행 팁</b><small>터치·키보드 조작법, 드리프트와 험로 요령</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <p class="credit">메인 화면 랩터 사진: Ethan Llamas, <a href="https://commons.wikimedia.org/wiki/File:Ford_Ranger_Raptor_P703_2.0_Bi-Turbo_Code_Orange_01.jpg" target="_blank" rel="noopener">위키미디어 공용</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko" target="_blank" rel="noopener">CC BY-SA 4.0</a>. 차만 오려 내고 밤 색감을 입혀 고쳤으며, 고친 그림도 같은 조건으로 씁니다.</p>
   </div></div>
 </div>
 
@@ -482,9 +516,10 @@ body.touch #goBtn kbd,#goBtn:disabled kbd{display:none}
   <div id="edge"></div><div id="hz"></div>
   <div id="vTag" role="status"></div>
   <div id="toast"></div><div id="toast2"></div>
+  <div id="tutCap" role="status" aria-live="polite"></div>
+  <div id="techBar" role="toolbar" aria-label="주행 기술 시범"><span id="techName"></span><span id="tKeys" aria-hidden="true"><i data-k="l">←</i><i data-k="r">→</i><i data-k="gas">↑ 가속</i><i data-k="brake">↓ 브레이크</i><i data-k="drift">Space 드리프트</i></span><button id="tbPause">일시정지</button><button id="tbReplay">다시 보기</button><button id="tbView">시점</button><button id="tbExit">나가기</button></div>
   <div id="count"></div>
   <div id="countTip"></div>
-  <div id="demoBar" role="toolbar" aria-label="시범 주행"><span id="demoTxt">시범 주행</span><button data-f="1" aria-pressed="true">×1</button><button data-f="2">×2</button><button data-f="4">×4</button><button id="demoView">시점</button><button id="demoStop">그만 보기</button></div>
   <div id="touch">
     <div id="tSteer"><div class="half" id="tL"><svg viewBox="0 0 80 80"><path d="M52 12 22 40 52 68"/></svg></div><div class="half" id="tR"><svg viewBox="0 0 80 80"><path d="M28 12 58 40 28 68"/></svg></div></div>
     <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="pdS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".45" stop-color="#a9b0b8"/><stop offset="1" stop-color="#5d646d"/></linearGradient><linearGradient id="pdA" x1="0" x2="1"><stop offset="0" stop-color="#3a4048"/><stop offset=".5" stop-color="#8b939c"/><stop offset="1" stop-color="#2d3239"/></linearGradient></defs></svg>
@@ -518,9 +553,14 @@ body.touch #goBtn kbd,#goBtn:disabled kbd{display:none}
 
 <div id="rotate"><div class="ph">📱</div>휴대폰을 가로로 돌려주세요<small style="font-weight:400;opacity:.7;font-size:13px">가로로 돌리면 이어서 달릴 수 있습니다</small><button id="portraitBtn">세로 화면으로 계속</button></div>
 
+<div id="techEnd" role="dialog" aria-modal="true" aria-labelledby="teName"><div class="card">
+  <h3 id="teName"></h3><p id="teLine"></p>
+  <div class="teRow"><button class="btn" id="teTry">직접 해보기</button><button class="btn ghost" id="teWatch">다시 보기</button><button class="btn ghost" id="teList">기술 목록</button></div>
+</div></div>
 <!-- PAUSE -->
 <div id="pause" class="screen">
   <div class="logo" style="font-size:48px">PAUSED</div>
+  <p id="pauseWhy" style="margin:10px auto 0;max-width:30em;font-size:14px;line-height:1.5;color:#cfe3f2"></p>
   <div class="row" style="margin-top:24px">
     <button class="btn" id="resumeBtn">계속 (Esc)</button>
     <button class="btn ghost" id="pRestart">재시작 (T)</button>
@@ -554,7 +594,7 @@ body.touch #goBtn kbd,#goBtn:disabled kbd{display:none}
 window.CAR_DEFS = {
   defender: {
     id:'defender', name:'DEFENDER OCTA', short:'OCTA', tag:'PLAYER',
-    image:'assets/defender_card.png', hero:'assets/defender_night.webp',
+    image:'assets/defender_card.png', photo:'assets/defender_front.webp', hero:'assets/defender_front_night.webp',
     desc:'샌드 베이지 차체 · 블랙 루프. 자갈 위에서 자세를 잡기 쉬운 안정형.',
     build:'glb',   // 3D 모델 (실패 시 fallback 사용)
     fallback:'boxyRearSpare',
@@ -573,7 +613,7 @@ window.CAR_DEFS = {
   },
   g63: {
     id:'g63', name:'AMG G 63', short:'G 63', tag:'RIVAL',
-    image:'assets/g63_card.png', hero:'assets/g63_night.webp',
+    image:'assets/g63_card.png', photo:'assets/g63_front.webp', hero:'assets/g63_front_night.webp',
     desc:'무광 차콜 · 각진 차체와 원형 스페어 커버. 빙판에선 일찍 감속하고 출구·오르막에서 강하게 가속.',
     build:'glb',
     fallback:'boxyRearSpare',
@@ -592,7 +632,7 @@ window.CAR_DEFS = {
   },
   raptor: {
     id:'raptor', name:'FORD RANGER RAPTOR', short:'RAPTOR', tag:'RIVAL',
-    image:'assets/ranger_raptor_card.png', hero:'assets/raptor_night.webp',
+    image:'assets/ranger_raptor_card.png', photo:'assets/raptor_front_night.webp', hero:'assets/raptor_front_night.webp',
     desc:'코드 오렌지 4도어 픽업. 넓은 자갈 코너에서 길게 흘리며 속도를 살리고, 좁은 헤어핀은 일찍 감속해 차체를 펴야 빠름.',
     build:'glb',
     fallback:'raptorPickup', // 코드로 만든 픽업 모델. GLB가 없거나 로딩에 실패하면 이 모델로 달림
@@ -616,7 +656,7 @@ window.CAR_DEFS = {
      phys.trail 코스 3 전용: mud 진흙 저항(작을수록 잘 빠져나옴), top·rough 좋은 길·요철 속도, tip 버티는 기울기, clear 바닥 높이(m), susp 충격 흡수, steer 꺾이는 정도, pull 힘 */
   dune: {
     id:'dune', name:'DUNE SABER', ko:'듄 세이버', short:'DUNE', tag:'RALLY',
-    image:'assets/dune_front.webp', photo:'assets/dune_front.webp', hero:'assets/dune_night.webp',
+    image:'assets/dune_front.webp', photo:'assets/dune_front.webp', hero:'assets/dune_front_night.webp',
     role:'고속 쿠페', plus:'포장 직선과 완만한 코너가 빠름', minus:'자갈과 진흙에서 쉽게 미끄러짐',
     build:'rally6', // 사진을 보고 코드로 만든 모델 (BODY6·DETAIL6)
     model:{ length:4.4, wheels:{ front:0.3091, rear:-0.3091, side:0.1886, r:0.0886, w:0.0636, spokes:10 }, base:2.72 },
@@ -628,7 +668,7 @@ window.CAR_DEFS = {
   },
   azure: {
     id:'azure', name:'AZURE LYNX', ko:'아주르 링크스', short:'AZURE', tag:'RALLY',
-    image:'assets/azure_front.webp', photo:'assets/azure_front.webp', hero:'assets/azure_night.webp',
+    image:'assets/azure_front.webp', photo:'assets/azure_front.webp', hero:'assets/azure_front_night.webp',
     role:'설원 크로스오버', plus:'눈길과 빙판에서 잘 붙음', minus:'포장 직선에서 가속이 느린 편',
     build:'rally6', // 사진을 보고 코드로 만든 모델 (BODY6·DETAIL6)
     model:{ length:4.14, wheels:{ front:0.3092, rear:-0.3092, side:0.1932, r:0.0930, w:0.0604, spokes:10 }, base:2.56 },
@@ -640,7 +680,7 @@ window.CAR_DEFS = {
   },
   ridge: {
     id:'ridge', name:'RIDGE BEAR', ko:'리지 베어', short:'RIDGE', tag:'RALLY',
-    image:'assets/ridge_front.webp', photo:'assets/ridge_front.webp', hero:'assets/ridge_night.webp',
+    image:'assets/ridge_front.webp', photo:'assets/ridge_front.webp', hero:'assets/ridge_front_night.webp',
     role:'험로 탐험차', plus:'진흙과 젖은 흙길을 힘 있게 통과', minus:'포장길에서 가속과 제동이 느림',
     build:'rally6', // 사진을 보고 코드로 만든 모델 (BODY6·DETAIL6)
     model:{ length:4.5, wheels:{ front:0.3111, rear:-0.3022, side:0.1889, r:0.1000, w:0.0667, spokes:10, lug:1.5 }, base:2.76 },
@@ -652,7 +692,7 @@ window.CAR_DEFS = {
   },
   ember: {
     id:'ember', name:'EMBER SCORPION', ko:'엠버 스콜피온', short:'EMBER', tag:'RALLY',
-    image:'assets/ember_front.webp', photo:'assets/ember_front.webp', hero:'assets/ember_night.webp',
+    image:'assets/ember_front.webp', photo:'assets/ember_front.webp', hero:'assets/ember_front_night.webp',
     role:'사막 버기', plus:'바위와 큰 요철을 빠르게 넘음', minus:'포장 코너와 제동, 빙판에 약함',
     build:'rally6', // 사진을 보고 코드로 만든 모델 (BODY6·DETAIL6)
     model:{ length:3.9, wheels:{ front:0.3333, rear:-0.3487, side:0.2487, r:0.1282, w:0.0923, spokes:8, lug:1.7 }, base:2.66 },
@@ -664,7 +704,7 @@ window.CAR_DEFS = {
   },
   nord: {
     id:'nord', name:'NORD WOLF', ko:'노르드 울프', short:'NORD', tag:'RALLY',
-    image:'assets/nord_front.webp', photo:'assets/nord_front.webp', hero:'assets/nord_night.webp',
+    image:'assets/nord_front.webp', photo:'assets/nord_front.webp', hero:'assets/nord_front_night.webp',
     role:'랠리 세단', plus:'자갈 코너를 흘려도 속도가 남음', minus:'빙판에서는 일찍 감속해야 함',
     build:'rally6', // 사진을 보고 코드로 만든 모델 (BODY6·DETAIL6)
     model:{ length:4.42, wheels:{ front:0.3032, rear:-0.2986, side:0.1810, r:0.0826, w:0.0566, spokes:10 }, base:2.66 },
@@ -676,7 +716,7 @@ window.CAR_DEFS = {
   },
   pixie: {
     id:'pixie', name:'PIXIE HOPPER', ko:'픽시 호퍼', short:'PIXIE', tag:'RALLY',
-    image:'assets/pixie_front.webp', photo:'assets/pixie_front.webp', hero:'assets/pixie_night.webp',
+    image:'assets/pixie_front.webp', photo:'assets/pixie_front.webp', hero:'assets/pixie_front_night.webp',
     role:'경량 해치백', plus:'S자와 헤어핀에서 가장 민첩함', minus:'최고속이 낮아 직선에서 잡힘',
     build:'rally6', // 사진을 보고 코드로 만든 모델 (BODY6·DETAIL6)
     model:{ length:3.55, wheels:{ front:0.3211, rear:-0.3155, side:0.2085, r:0.1014, w:0.0620, spokes:10 }, base:2.26 },
@@ -687,23 +727,21 @@ window.CAR_DEFS = {
     bot:{ iceCaution:.88, exitAccel:1.1, flow:1, tight:1.05 }
   }
 };
-/* 고를 수 있는 차 9대와 그 순서. 여기서 빼면 코드와 기록은 남고 목록에서만 사라짐 (메뉴의 첫 이름표 N에서도 같이 뺄 것) */
+/* 고를 수 있는 차 6대와 그 순서. 여기서 빼면 코드와 기록은 남고 목록에서만 사라짐 (메뉴의 첫 이름표 N에서도 같이 뺄 것) */
 /* 새 6대: 사진→3D 모델(이 PC의 trellis.cpp로 변환). f·b·s는 모델에 구워진 바퀴 자리(길이를 1로 본 비율), tail은 브레이크등 빛. 실패하면 코드로 만든 모델(rally6)로 달림 */
 for(const [id,g] of Object.entries({"dune":{"f":0.308,"b":-0.278,"s":0.188,"tail":{"x":-0.48,"h":0.19,"side":0.17,"kind":"slim","w":0.32,"t":0.07}},"azure":{"f":0.291,"b":-0.292,"s":0.206,"tail":{"x":-0.485,"h":0.27,"side":0.18,"kind":"slim","w":0.26,"t":0.06}},"ridge":{"f":0.32,"b":-0.248,"s":0.185,"tail":{"x":-0.45,"h":0.29,"side":0.19,"kind":"slim","w":0.12,"t":0.3}},"ember":{"f":0.351,"b":-0.357,"s":0.266,"tail":{"x":-0.47,"h":0.25,"side":0.16,"kind":"slim","w":0.16,"t":0.06}},"nord":{"f":0.306,"b":-0.27,"s":0.192,"tail":{"x":-0.485,"h":0.215,"side":0.17,"kind":"slim","w":0.3,"t":0.07}},"pixie":{"f":0.303,"b":-0.289,"s":0.221,"tail":{"x":-0.48,"h":0.3,"side":0.2,"kind":"slim","w":0.2,"t":0.1}}})){const d=CAR_DEFS[id];d.build='glb';d.fallback='rally6';
   Object.assign(d.model,{url:'assets/'+id+'.glb',forward:'+x',mirrorZ:!!g.mirror,tail:g.tail});Object.assign(d.model.wheels,{front:g.f,rear:g.b,side:g.s});}
-window.CAR_LIST=['defender','g63','raptor','dune','azure','ridge','ember','nord','pixie'];
-Object.assign(CAR_DEFS.raptor,{photo:'assets/raptor_front.webp',ko:'포드 레인저 랩터',role:'자갈 픽업',plus:'넓은 자갈 코너에서 속도를 살림',minus:'좁은 헤어핀은 일찍 줄여야 함'});
+window.CAR_LIST=['defender','g63','raptor','dune','azure','ember'];
+Object.assign(CAR_DEFS.raptor,{photo:'assets/raptor_front_night.webp',ko:'포드 레인저 랩터',role:'자갈 픽업',plus:'넓은 자갈 코너에서 속도를 살림',minus:'좁은 헤어핀은 일찍 줄여야 함'});
 Object.assign(CAR_DEFS.defender,{photo:'assets/defender_front.webp',ko:'디펜더 OCTA',role:'안정형 SUV',plus:'자갈과 눈길에서 자세가 안정적',minus:'한 구간만 보면 더 빠른 차가 있음'});
 Object.assign(CAR_DEFS.g63,{photo:'assets/g63_front.webp',ko:'AMG G 63',role:'고출력 SUV',plus:'코너 출구와 오르막 가속이 강함',minus:'빙판에서는 일찍 감속해야 함'});
 </script>
 
-<script src="assets/models.js"></script>
 <script src="assets/bgm.js"></script>
 <script src="assets/engine.js"></script>
-<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script src="assets/three.r160.js"></script>
 <script type="module">
-import * as THREE from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const THREE=window.THREE,{GLTFLoader}=window.THREE_ADDONS;
 
 /* =====================================================================
    SURFACES
@@ -723,10 +761,10 @@ const G=9.81;
    S:straight  A:arc(r, deg +left/-right)
    ===================================================================== */
 const COURSES={
- '1':{name:'설산 고갯길',en:'SNOW PASS SPRINT',level:'★★☆',desc:'포장·자갈·압설·빙판을 고루 달리는 약 90초 스프린트',
+ '1':{name:'설산 고갯길',en:'SNOW PASS SPRINT',level:'★★☆☆☆',desc:'포장·자갈·압설·빙판을 고루 달리는 약 90초 스프린트',
   sectors:['포장도로 · 터널','능선 자갈 S자','압설 내리막 · 자갈 헤어핀','빙판 헤어핀','포장 내리막 · 결승'],segs:null,
   env:{fog:[0xb3c0cc,120,1250],top:[.47,.545,.62],haze:[.36,.6,.78],sun:0xfff4e4,sunI:1.55,hemi:1.2,snow:false,exposure:1.08}},
- '2':{name:'눈보라 능선',en:'BLIZZARD RIDGE',level:'★★★',desc:'좁은 도로 · 3연속 자갈 헤어핀 · 빙판 터널 · 시케인 뒤 빙판 헤어핀. 눈보라로 시야가 짧다',
+ '2':{name:'눈보라 능선',en:'BLIZZARD RIDGE',level:'★★★★★',desc:'좁은 도로 · 3연속 자갈 헤어핀 · 빙판 터널 · 시케인 뒤 빙판 헤어핀. 눈보라로 시야가 짧다',
   sectors:['압설 S자 · 자갈 진입','3연속 스위치백 헤어핀','빙판 터널 · 빙판 커브','급경사 시케인 · 빙판 헤어핀','자갈·포장 크랭크 · 결승'],
   segs:[
    {t:'S',len:60,s:'snow',w:11,sec:0,gr:0},
@@ -762,7 +800,7 @@ const COURSES={
    {t:'S',len:90,s:'paved',w:11,sec:5,gr:0},
   ],
   env:{fog:[0xa2afbb,60,600],top:[.42,.485,.555],haze:[.62,.82,.92],sun:0xf3f4ff,sunI:1.15,hemi:1.15,snow:true,exposure:0.98}},
- '3':{name:'오지 크로스컨트리',en:'CROSS COUNTRY',level:'★★★',desc:'험로 주행 0.65km. 바위는 천천히 밟아 넘고 고른 흙길에서는 속도를 살리기. 빠른 채로 급히 꺾으면 전복',
+ '3':{name:'오지 크로스컨트리',en:'CROSS COUNTRY',level:'★★★★☆',desc:'험로 주행 0.65km. 바위는 천천히 밟아 넘고 고른 흙길에서는 속도를 살리기. 빠른 채로 급히 꺾으면 전복',
   sectors:['숲길 진입 · 요철','바위밭','옆 비탈 · 급내리막','개울 · 진흙 · 쓰러진 나무','바위 계단 · 결승'],
   segs:[
    {t:'S',len:36,s:'dirt',w:10,sec:0,gr:0.02},
@@ -788,6 +826,70 @@ const COURSES={
   ],
   crawl:true,
   env:{theme:'earth',fog:[0xb7c0b4,90,700],top:[.36,.48,.60],sun:0xffe6bf,sunI:2.1,hemi:0.9,snow:false,exposure:1.0}},
+ '4':{name:'아스팔트 다운힐',en:'ASPHALT DESCENT',level:'★★★☆☆',desc:'포장도로만 이어지는 긴 내리막. 속도가 계속 붙으니 헤어핀 앞에서 일찍 브레이크',
+  sectors:['정상 고속 S자','연속 헤어핀','터널 내리막','급경사 시케인','골짜기 직선 · 결승'],
+  segs:[
+   {t:'S',len:70,s:'paved',w:12,sec:0,gr:0},
+   {t:'S',len:120,s:'paved',w:11,sec:0,gr:-0.04},
+   {t:'A',r:90,a:40,s:'paved',w:11,sec:0,gr:-0.05},
+   {t:'A',r:90,a:-50,s:'paved',w:11,sec:0,gr:-0.05},
+   {t:'S',len:100,s:'paved',w:11,sec:0,gr:-0.06},
+   {t:'S',len:40,s:'paved',w:12,sec:1,gr:-0.05},
+   {t:'A',r:20,a:-175,s:'paved',w:14,sec:1,gr:-0.03},
+   {t:'S',len:90,s:'paved',w:11,sec:1,gr:-0.06},
+   {t:'A',r:20,a:175,s:'paved',w:14,sec:1,gr:-0.03},
+   {t:'S',len:90,s:'paved',w:11,sec:1,gr:-0.06},
+   {t:'A',r:22,a:-170,s:'paved',w:14,sec:1,gr:-0.03},
+   {t:'S',len:60,s:'paved',w:11,sec:1,gr:-0.05},
+   {t:'S',len:50,s:'paved',w:11,sec:2,gr:-0.05},
+   {t:'S',len:160,s:'paved',w:11,sec:2,gr:-0.06,tunnel:true},
+   {t:'A',r:120,a:45,s:'paved',w:11,sec:2,gr:-0.05},
+   {t:'S',len:120,s:'paved',w:11,sec:2,gr:-0.07},
+   {t:'A',r:35,a:70,s:'paved',w:11,sec:3,gr:-0.06},
+   {t:'A',r:35,a:-80,s:'paved',w:11,sec:3,gr:-0.06},
+   {t:'S',len:50,s:'paved',w:11,sec:3,gr:-0.07,shade:true},
+   {t:'A',r:30,a:60,s:'paved',w:11,sec:3,gr:-0.05,shade:true},
+   {t:'A',r:45,a:-50,s:'paved',w:11,sec:3,gr:-0.04},
+   {t:'S',len:80,s:'paved',w:11,sec:3,gr:-0.05},
+   {t:'A',r:150,a:-40,s:'paved',w:12,sec:4,gr:-0.04},
+   {t:'S',len:260,s:'paved',w:12,sec:4,gr:-0.03},
+   {t:'A',r:200,a:30,s:'paved',w:12,sec:4,gr:-0.02},
+   {t:'S',len:180,s:'paved',w:12,sec:4,gr:-0.01},
+   {t:'S',len:90,s:'paved',w:12,sec:5,gr:0},
+  ],
+  env:{fog:[0xc4b8b0,140,1300],top:[.44,.5,.62],haze:[.72,.62,.58],sun:0xffd9b0,sunI:1.7,hemi:1.1,snow:false,exposure:1.06}},
+ '5':{name:'자갈 계곡 다운힐',en:'GRAVEL CANYON',level:'★★★☆☆',desc:'자갈길만 이어지는 내리막. 미끄러지는 차를 드리프트로 돌려 세우고 탈출 가속을 살리기',
+  sectors:['숲길 자갈 진입','넓은 자갈 헤어핀','계곡 S자 연속','급내리막 크랭크','자갈 직선 · 결승'],
+  segs:[
+   {t:'S',len:70,s:'gravel',w:12,sec:0,gr:0},
+   {t:'S',len:110,s:'gravel',w:12,sec:0,gr:-0.03},
+   {t:'A',r:60,a:50,s:'gravel',w:12,sec:0,gr:-0.04},
+   {t:'A',r:60,a:-60,s:'gravel',w:12,sec:0,gr:-0.04},
+   {t:'S',len:80,s:'gravel',w:12,sec:0,gr:-0.05},
+   {t:'S',len:30,s:'gravel',w:14,sec:1,gr:-0.04},
+   {t:'A',r:24,a:-178,s:'gravel',w:16,sec:1,gr:-0.02},
+   {t:'S',len:100,s:'gravel',w:12,sec:1,gr:-0.05},
+   {t:'A',r:25,a:178,s:'gravel',w:16,sec:1,gr:-0.02},
+   {t:'S',len:80,s:'gravel',w:12,sec:1,gr:-0.05},
+   {t:'A',r:45,a:70,s:'gravel',w:12,sec:2,gr:-0.04},
+   {t:'S',len:30,s:'gravel',w:12,sec:2,gr:-0.04},
+   {t:'A',r:42,a:-90,s:'gravel',w:12,sec:2,gr:-0.04},
+   {t:'S',len:30,s:'gravel',w:12,sec:2,gr:-0.04},
+   {t:'A',r:48,a:80,s:'gravel',w:12,sec:2,gr:-0.04},
+   {t:'S',len:40,s:'gravel',w:12,sec:2,gr:-0.04},
+   {t:'A',r:50,a:-60,s:'gravel',w:12,sec:2,gr:-0.04},
+   {t:'S',len:90,s:'gravel',w:12,sec:2,gr:-0.05},
+   {t:'S',len:80,s:'gravel',w:12,sec:3,gr:-0.08},
+   {t:'A',r:28,a:-90,s:'gravel',w:13,sec:3,gr:-0.05},
+   {t:'S',len:40,s:'gravel',w:12,sec:3,gr:-0.07},
+   {t:'A',r:28,a:95,s:'gravel',w:13,sec:3,gr:-0.05},
+   {t:'S',len:60,s:'gravel',w:12,sec:3,gr:-0.06},
+   {t:'A',r:160,a:-35,s:'gravel',w:12,sec:4,gr:-0.04},
+   {t:'S',len:280,s:'gravel',w:12,sec:4,gr:-0.03},
+   {t:'S',len:150,s:'gravel',w:12,sec:4,gr:-0.01},
+   {t:'S',len:90,s:'gravel',w:12,sec:5,gr:0},
+  ],
+  env:{fog:[0xb9bdb6,110,1100],top:[.45,.53,.6],haze:[.58,.66,.7],sun:0xfff0d8,sunI:1.6,hemi:1.15,snow:false,exposure:1.04}},
 };
 const COURSE_ID=(()=>{try{const c=localStorage.getItem('alpinerush.course');return COURSES[c]?c:'1';}catch(e){return '1';}})();
 const COURSE=COURSES[COURSE_ID];
@@ -1938,23 +2040,31 @@ function prepareGLB(def,gltf){
     let g=md.mirrorZ?mirrorHalfZ(p.g):p.g;g.computeVertexNormals();
     const mat=p.mat.clone();mat.side=THREE.FrontSide;if('envMapIntensity'in mat)mat.envMapIntensity=0.9;
     if(mat.metalness!==undefined){mat.metalness=Math.min(mat.metalness,0.35);mat.roughness=Math.max(mat.roughness??0.6,0.45);}
-    meshes.push({g,mat});}
+    g.userData.shared=true;mat.userData.shared=true;meshes.push({g,mat});}
   GLB[def.id]=meshes;
 }
-function loadModels(onProgress=()=>{}){let ready=0;
-  const loader=new GLTFLoader();
-  const one=d=>new Promise(ok=>{const res=()=>{onProgress(++ready);ok();};
-    const done=g=>{try{prepareGLB(d,g);}catch(e){console.warn('GLB prepare failed',d.id,e);}res();};
-    const fail=e=>{console.warn('GLB load failed → fallback model',d.id,e);res();};
-    const b64=window.CAR_GLB_DATA&&window.CAR_GLB_DATA[d.id];
-    if(b64){ // embedded (works with double-click / file://)
-      try{const bin=atob(b64);const buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);loader.parse(buf.buffer,'',done,fail);}catch(e){fail(e);}
-    }else loader.load(d.model.url,done,undefined,fail);
-  });
-  const all=Promise.all(Object.values(CAR_DEFS).filter(d=>d.model&&d.model.url).map(one));
-  const timeout=new Promise(res=>setTimeout(()=>{console.warn('model load timeout → fallback');res();},25000));
-  return Promise.race([all,timeout]);
+const CAR_P={},CAR_OK=new Set(),CAR_MS={};var goSeq=0;
+function loadCar(id){
+  if(CAR_P[id])return CAR_P[id];const d=CAR_DEFS[id];
+  if(!d||!d.model||!d.model.url){CAR_OK.add(id);return CAR_P[id]=Promise.resolve();}
+  const t0=performance.now();
+  return CAR_P[id]=new Promise(ok=>{let open=true;
+    const end=why=>{if(!open)return;open=false;clearTimeout(timer);CAR_OK.add(id);CAR_MS[id]=Math.round(performance.now()-t0);if(why)console.warn('car model → fallback',id,why);ok();};
+    const timer=setTimeout(()=>end('timeout 25 s'),25000);
+    const parse=()=>{const b64=window.CAR_GLB_DATA&&window.CAR_GLB_DATA[id];if(!b64)return end('no data');
+      try{const bin=atob(b64);const buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);
+        new GLTFLoader().parse(buf.buffer,'',g=>{if(!GLB[id])try{prepareGLB(d,g);}catch(e){console.warn('GLB prepare failed',id,e);}delete window.CAR_GLB_DATA[id];end();},e=>end(e));
+      }catch(e){end(e);}};
+    if(window.CAR_GLB_DATA&&window.CAR_GLB_DATA[id])return parse();
+    const s=document.createElement('script');s.src='assets/cars/'+id+'.js';s.onload=parse;s.onerror=()=>end('file missing');document.head.appendChild(s);});
 }
+const needCars=()=>{const a=[S.carId];if(S.mode==='rival')a.push(rivalOf(S.carId,S.rivalId));return a;};
+// start button: open once the cars this race needs are settled
+function syncGo(){if(typeof nextCourse!=='undefined'&&nextCourse||S.state!=='menu')return;
+  const ids=needCars(),left=ids.filter(id=>!CAR_OK.has(id));
+  if(!left.length){goState('출발',1);return;}
+  const n=ids.length-left.length;goState(`차량 준비 중 ${n}/${ids.length}`,.15+n/ids.length*.8);const my=++goSeq;
+  Promise.all(left.map(loadCar)).then(()=>{if(my===goSeq)syncGo();});}
 MODEL_BUILDERS.glb=function(look,def){
   const meshes=GLB[def.id];if(!meshes)return MODEL_BUILDERS[def.fallback](look,def);
   const md=def.model,L=md.length,fs=md.forward==='+x'?1:-1;
@@ -2240,6 +2350,20 @@ let SNOW=null;
 if(ENV.snow){const n=IS_TOUCH?1800:4000,pos=new Float32Array(n*3);for(let i=0;i<n*3;i++)pos[i]=(Math.random()-.5)*80;
   const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(pos,3));
   SNOW=new THREE.Points(g,new THREE.PointsMaterial({map:puffTex,size:0.35,transparent:true,opacity:0.85,depthWrite:false,color:0xffffff}));SNOW.frustumCulled=false;scene.add(SNOW);}
+const GFX=(()=>{const d={q:'mid',fps:60};try{const p=JSON.parse(localStorage.getItem('alpinerush.gfx')||'{}');if(['low','mid','high'].includes(p.q))d.q=p.q;if(p.fps===30||p.fps===60)d.fps=p.fps;}catch(e){}return d;})();
+var lastDraw=0;
+function applyGfx(){const q=GFX.q;
+  renderer.setPixelRatio(Math.min(devicePixelRatio,q==='low'?1:q==='high'?2:(IS_TOUCH?1.3:1.75)));renderer.setSize(innerWidth,innerHeight);
+  sun.castShadow=q!=='low';
+  const ms=q==='high'?(IS_TOUCH?2048:4096):(IS_TOUCH?1024:2048);
+  if(sun.shadow.mapSize.x!==ms){sun.shadow.mapSize.set(ms,ms);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}}
+  if(SNOW)SNOW.geometry.setDrawRange(0,Math.floor(SNOW.geometry.attributes.position.count*(q==='low'?.35:1)));
+  try{localStorage.setItem('alpinerush.gfx',JSON.stringify(GFX));}catch(e){}
+  for(const b of document.querySelectorAll('#optGfx [data-q]'))b.setAttribute('aria-checked',b.dataset.q===q);
+  for(const b of document.querySelectorAll('#optFps [data-fps]'))b.setAttribute('aria-checked',+b.dataset.fps===GFX.fps);}
+applyGfx();
+for(const b of document.querySelectorAll('#optGfx [data-q]'))b.onclick=()=>{GFX.q=b.dataset.q;applyGfx();};
+for(const b of document.querySelectorAll('#optFps [data-fps]'))b.onclick=()=>{GFX.fps=+b.dataset.fps;applyGfx();};
 function updateSnow(dt){if(!SNOW)return;const p=SNOW.geometry.attributes.position,a=p.array,c=camera.position,t=performance.now()*0.001;
   const vx=car?car.vx:0,vz=car?car.vz:0,seat=view.mode==='cockpit';
   for(let i=0;i<a.length;i+=3){a[i]+=(-vx*0.15+Math.sin(t+i)*1.5+4)*dt;a[i+1]-=(5+(i%7))*dt;a[i+2]+=(-vz*0.15+Math.cos(t*0.7+i)*1.5)*dt;
@@ -2534,7 +2658,7 @@ function stepCar(c,inp,dt,ev){
   if(inp.throttle&&vF>-1){ax+=Math.min(P.accel*(1-Math.pow(Math.max(vF,0)/P.vmax,2)),maxTrac);}
   if(inp.brake){if(vF>0.5){ax-=Math.min(P.brake*S.brakeMul,maxTrac*1.05);c.brk=1;}else if(inp.noReverse)c.brk=1;else if(vF>-9)ax-=4;}
   if(!inp.throttle&&!inp.brake&&vF>-1&&vF<0.4&&speed<0.6){vF=0;}
-  ax-=db*1.2;
+  ax-=db*0.85;
   ax-=Math.sign(vF)*(S.roll+0.0011*vF*vF);
   ax-=G*T.GR[c.idx]*0.9;
   if(c.boostT>0){ax+=c.boost;c.boostT-=dt;}
@@ -2550,8 +2674,8 @@ function stepCar(c,inp,dt,ev){
   const beta=Math.atan2(vL,Math.max(Math.abs(vF),1));c.beta=beta;
   const ab=Math.abs(beta);
   const hold=1.4*(P.hold?.[sk]||1);c.hold=hold; // how long this car can slide on this surface before it bogs down
-  let scrub=S.scrub*(P.slide?.[sk]||1)*(10.5*ab*ab+(ab>0.62?14*(ab-0.62):0));
-  if(c.drifting&&c.driftT>hold)scrub+=2.0*(c.driftT-hold);
+  let scrub=S.scrub*(P.slide?.[sk]||1)*(10.5*ab*ab*(1-.22*db)+(ab>0.62?8*(ab-0.62):0));
+  if(c.drifting&&c.driftT>hold)scrub+=Math.min(2.4,1.1*(c.driftT-hold));
   if(vF>0)vF=Math.max(0,vF-scrub*dt);
   // --- yaw
   const steerAng=c.steer*P.steerMax;
@@ -2650,7 +2774,7 @@ const CARS=CAR_LIST.map(id=>CAR_DEFS[id]),isCar=id=>CAR_LIST.includes(id);
 const rivalOf=(carId,want)=>want!==carId&&isCar(want)?want:carId==='g63'?'defender':'g63';
 const S={state:'menu',mode:'ta',carId:'defender',diff:'normal',rivalId:'g63',paused:false,pSec:1,coach:true,autoGas:true};
 try{const p=JSON.parse(localStorage.getItem('alpinerush.sel')||'{}');if(['ta','rival','practice'].includes(p.mode))S.mode=p.mode;if(isCar(p.carId))S.carId=p.carId;S.rivalId=rivalOf(S.carId,p.rivalId);if(['easy','normal','hard'].includes(p.diff))S.diff=p.diff;if(p.pSec!=null)S.pSec=clamp(p.pSec|0,0,4);if(p.coach===false)S.coach=false;if(p.autoGas===false)S.autoGas=false;}catch(e){}
-const saveSel=()=>{if(typeof DEMO!=='undefined'&&DEMO.on)return;try{localStorage.setItem('alpinerush.sel',JSON.stringify({mode:S.mode,carId:S.carId,diff:S.diff,rivalId:S.rivalId,pSec:S.pSec,coach:S.coach,autoGas:S.autoGas}));}catch(e){}};
+const saveSel=()=>{if(S.mode==='tech')return;try{localStorage.setItem('alpinerush.sel',JSON.stringify({mode:S.mode,carId:S.carId,diff:S.diff,rivalId:S.rivalId,pSec:S.pSec,coach:S.coach,autoGas:S.autoGas}));}catch(e){}};
 let pStart=4,pEnd=0,pStats=null;
 let car=null,carModel=null,bot=null,botModel=null,ghostModel=null,ghost=null,best=null;
 let raceT=0,countT=0,rec=[],recAcc=0,playerTimes=null,splits=[],lastCP=0,penalty=0,sectorIdx=0,leadState=0,overtakes=[];
@@ -2736,7 +2860,9 @@ function updateCamera(dt,sp,sk){
   if(view.tagT>0){view.tagT-=dt;if(view.tagT<=0)ui('vTag').classList.remove('on');}
 }
 
-function cleanupRace(){stopEngines();for(const m of [carModel,botModel,ghostModel])if(m)scene.remove(m);carModel=botModel=ghostModel=null;}
+function disposeModel(m){m.traverse(o=>{if(o.geometry&&!o.geometry.userData.shared)o.geometry.dispose();
+  for(const x of Array.isArray(o.material)?o.material:o.material?[o.material]:[]){if(x.userData.shared)continue;for(const k of ['map','emissiveMap'])if(x[k]&&x[k].isCanvasTexture)x[k].dispose();x.dispose();}});}
+function cleanupRace(){stopEngines();for(const m of [carModel,botModel,ghostModel])if(m){scene.remove(m);disposeModel(m);}carModel=botModel=ghostModel=null;}
 function startRace(){
   initAudio();clearTS();
   cleanupRace();
@@ -2746,9 +2872,9 @@ function startRace(){
   pStats={n:0,good:0,perfect:0,fail:{short:0,long:0,shallow:0,deep:0,align:0},angSum:0,crash:0,scrape:0};
   car=newCar(def);placeCarAt(car,pStart);car.maxIdx=pStart;car.vx=car.vz=0;car.grip=SURF[SURF_KEYS[T.S[pStart]]].grip;
   carModel=makeCarModel(def);closeSeam(carModel.userData.body||carModel,def);addCockpit(carModel,def);scene.add(carModel);
-  best=PR||DEMO.on?null:loadBest(S.carId);
+  best=PR||S.mode==='tech'?null:loadBest(S.carId);
   ghost=null;bot=null;
-  if(S.mode==='ta'&&!DEMO.on&&best&&best.ghost){ghost=best.ghost;ghostModel=makeCarModel(def,true);scene.add(ghostModel);}
+  if(S.mode==='ta'&&best&&best.ghost){ghost=best.ghost;ghostModel=makeCarModel(def,true);scene.add(ghostModel);}
   if(S.mode==='rival'){S.rivalId=rivalOf(S.carId,S.rivalId);const rd=CAR_DEFS[S.rivalId];bot=makeBot(rd,S.diff);bot.s=4;
     // grid: bot starts beside player
     botModel=makeCarModel(rd);scene.add(botModel);}
@@ -2762,7 +2888,7 @@ function startRace(){
   coachIdx=-2;gMsgT=0;ui('gMsg').textContent='';
 }
 function resetToCP(manual){
-  if(S.state!=='race')return;
+  if(S.state!=='race')return;if(S.mode==='tech'){techCrash(manual);return;}
   const i=CPS.filter(k=>k<=car.maxIdx).pop()||4;
   if(S.mode==='practice'){placeCarAt(car,Math.max(pStart,i));if(!manual)pStats.crash++;toast('복귀',manual?'연습 모드 · 페널티 없음':'충돌 · 연습 모드라 페널티 없음','#ff8a65');return;}
   placeCarAt(car,Math.max(4,i));penalty+=3;raceT+=3;
@@ -2815,14 +2941,18 @@ async function rpc(fn,body){const r=await fetch(RANK.url+fn,{method:'POST',heade
 const gameVer=()=>getComputedStyle(document.documentElement).getPropertyValue('--ver').replace(/["']/g,'').trim();
 const rankQ=()=>{try{const q=JSON.parse(LSK('alpinerush.rankq')||'[]');return Array.isArray(q)?q:[];}catch(e){return [];}};
 const rankQSave=q=>LSK('alpinerush.rankq',JSON.stringify(q.slice(-40)));
+const rqId=x=>x.course+'|'+x.car+'|'+(+x.total).toFixed(2)+'|'+(x.at||'');
+const rankQAdd=x=>{x.at=x.at||Date.now();const q=rankQ();if(!q.some(y=>rqId(y)===rqId(x)))q.push(x);rankQSave(q);};
+const waitServer=e=>/bad course|check constraint|violates/i.test(e.message||''); // the server SQL is older than this game
 const sendRecord=x=>rpc('submit_record',{p_player:playerId(),p_nick:nickName(),p_course:x.course,p_car:x.car,p_total:+(+x.total).toFixed(2),p_splits:x.splits.map(v=>+(+v).toFixed(2)),p_ver:gameVer()});
 async function flushRank(){ // records that could not be sent yet (no internet, or set before the nickname)
-  if(!nickName()||RANK.busy)return;RANK.busy=true;const keep=[];
-  for(const x of rankQ()){try{await sendRecord(x);}catch(e){if(!e.server)keep.push(x);}}
-  rankQSave(keep);RANK.busy=false;}
+  if(!nickName()||RANK.busy)return;RANK.busy=true;const done=new Set();
+  try{for(const x of rankQ()){try{await sendRecord(x);done.add(rqId(x));}catch(e){if(e.server&&!waitServer(e))done.add(rqId(x));}}}
+  finally{if(done.size)rankQSave(rankQ().filter(x=>!done.has(rqId(x))));RANK.busy=false;}}
+addEventListener('online',()=>flushRank());setInterval(()=>{if(rankQ().length&&navigator.onLine!==false)flushRank();},60000);
 function queueLocalBests(){ // once: the best times already on this phone go up too
   if(LSK('alpinerush.ranksync')==='1')return;const q=rankQ();
-  for(const c of ['1','2','3'])for(const id of window.CAR_LIST||[]){let b=null;try{b=JSON.parse(LSK(REC_KEY(id,c))||'null');}catch(e){}
+  for(const c of Object.keys(COURSES))for(const id of window.CAR_LIST||[]){let b=null;try{b=JSON.parse(LSK(REC_KEY(id,c))||'null');}catch(e){}
     if(b&&b.total>0&&Array.isArray(b.splits)&&b.splits.length>=3)q.push({course:c,car:id,total:b.total,splits:b.splits});}
   rankQSave(q);LSK('alpinerush.ranksync','1');}
 async function saveNick(v,msg){v=(v||'').trim();if(!NICK_OK(v)){msg(NICK_HELP,false);return false;}
@@ -2848,9 +2978,10 @@ function askNick(){const box=ui('fRank');box.className='';box.innerHTML='';
   f.append(i,b);box.append(p,f,m);}
 async function submitShow(x){const box=ui('fRank');box.className='wait';box.textContent='온라인 랭킹에 올리는 중…';
   try{const j=await sendRecord(x);if(S.state!=='finish')return;showRankResult(j,x);flushRank();}
-  catch(e){if(S.state!=='finish'&&!e.server){const q=rankQ();q.push(x);rankQSave(q);return;}
+  catch(e){const later=!e.server||waitServer(e);if(later)rankQAdd(x);if(S.state!=='finish')return;
     box.className='err';
-    if(!e.server){const q=rankQ();q.push(x);rankQSave(q);box.textContent='인터넷 연결이 없어, 연결되면 랭킹에 올립니다';}
+    if(!e.server)box.textContent='인터넷 연결이 없어, 연결되면 랭킹에 올립니다';
+    else if(later)box.textContent='랭킹 서버가 아직 이 코스를 받지 않습니다. 기록은 보관했다가 나중에 올립니다';
     else box.textContent=/bad time|bad splits/.test(e.message)?'이 기록은 랭킹에 올릴 수 없습니다':/too fast/.test(e.message)?'방금 올린 기록이 있어 이번 기록은 건너뜁니다':/nickname/.test(e.message)?'닉네임을 쓸 수 없습니다. 랭킹 화면에서 바꿔 주세요':'랭킹 등록에 실패했습니다';}}
 function showRankResult(j,x){const box=ui('fRank');box.className='ok';box.innerHTML='';
   const a=document.createElement('div'),s=document.createElement('strong');s.textContent=`코스 전체 ${j.rank}위`;
@@ -2862,7 +2993,7 @@ function showRankResult(j,x){const box=ui('fRank');box.className='ok';box.innerH
 function buildRank(){
   if(!RANK.course)RANK.course=COURSE_ID;
   const seg=ui('rCourse');seg.innerHTML='';
-  for(const c of ['1','2','3']){const b=document.createElement('button');b.type='button';b.textContent=(COURSES[c]&&COURSES[c].name)||('코스 '+c);b.setAttribute('aria-pressed',c===RANK.course);b.onclick=()=>{RANK.course=c;buildRank();};seg.append(b);}
+  for(const c of Object.keys(COURSES)){const b=document.createElement('button');b.type='button';b.textContent=(COURSES[c]&&COURSES[c].name)||('코스 '+c);b.setAttribute('aria-pressed',c===RANK.course);b.onclick=()=>{RANK.course=c;buildRank();};seg.append(b);}
   const ch=ui('rCars');ch.innerHTML='';
   for(const id of ['',...(window.CAR_LIST||[])]){const b=document.createElement('button');b.type='button';b.textContent=id?CAR_DEFS[id].short:'전체 차';b.setAttribute('aria-pressed',id===RANK.car);b.onclick=()=>{RANK.car=id;buildRank();};ch.append(b);}
   const inp=ui('rNickIn');if(document.activeElement!==inp)inp.value=nickName();
@@ -2915,7 +3046,7 @@ const DRIFT_FAIL={
   align:['정렬 늦음','Space를 뗀 뒤 바로 반대로 조향해 차체 펴기'],
 };
 const PBEST_KEY=(sec,id)=>REC_KEY('p'+sec+'.'+id);
-function practiceEvent(type,v,d){
+function practiceEvent(type,v,d){if(TUT.on)techEv(type,v);
   if(type==='exit'){pStats.n++;pStats.good++;if(v>0.6)pStats.perfect++;pStats.angSum+=d.max;
     gMsgSet(`GOOD EXIT ${v>0.6?'★★':'★'} · ${Math.round(d.max*57.3)}° · ${d.t.toFixed(2)}s`,'#5dff8f');}
   else if(type==='drift'){pStats.n++;pStats.fail[v]++;pStats.angSum+=d.max;const f=DRIFT_FAIL[v];
@@ -3030,7 +3161,7 @@ function updateGauge(dt){
 addEventListener('keydown',e=>{
   keys[e.code]=true;initAudio();if(AUD.ctx&&AUD.ctx.state==='suspended')AUD.ctx.resume();
   if(S.state==='menu'){menuKey(e);return;}
-  if(DEMO.on||S.state==='demoEnd'){if(e.code==='Escape'||e.code==='Backspace')toMenu();else if(e.code==='Digit1'||e.code==='Digit2'||e.code==='Digit4')setDemoFast(+e.code.slice(5));else if(e.code==='KeyV'&&!e.repeat)nextView();return;}
+  if(S.state==='techEnd'){if(e.code==='Escape'||e.code==='Backspace')techExit(true);return;}
   if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','Backspace'].includes(e.code))e.preventDefault();
   if(e.code==='KeyV'&&!e.repeat)nextView();
   if(e.code==='KeyM'){AUD.on=!AUD.on;}
@@ -3039,9 +3170,9 @@ addEventListener('keydown',e=>{
   if(S.state==='finish'){if(e.code==='Enter'||e.code==='KeyT'||e.code==='Backspace')startRace();
     if(e.code==='ArrowRight'&&S.mode==='practice')nextSector();if(e.code==='Escape')toMenu();}
   else if(S.state==='race'||S.state==='countdown'){
-    if(e.code==='KeyT'||e.code==='Backspace')startRace();
-    if(e.code==='KeyR'&&!S.paused)resetToCP(true);
-    if(e.code==='Escape')togglePause();
+    if(e.code==='KeyT'||e.code==='Backspace')again();
+    if(e.code==='KeyR'&&!e.repeat&&!S.paused)resetToCP(true);
+    if(e.code==='Escape'&&!e.repeat)togglePause();
   }
 });
 // main screen and its pages. While a page is open, Enter only works the focused control there.
@@ -3052,13 +3183,16 @@ function menuKey(e){
   if(page){if(e.code==='Escape'||page==='tips'&&e.code==='KeyH'){e.preventDefault();closePage();}return;}
   if(e.code==='KeyH'){openPage('tips');return;}
   const f=document.activeElement;
-  if(e.code==='Enter'&&!e.repeat&&!ui('goBtn').disabled&&!(f&&f.tagName==='BUTTON'&&f!==ui('goBtn'))){e.preventDefault();startRace();}
+  if(e.code==='Enter'&&!e.repeat&&!ui('goBtn').disabled&&S.state==='menu'&&!(f&&f.tagName==='BUTTON'&&f!==ui('goBtn'))){e.preventDefault();startRace();}
 }
 addEventListener('keyup',e=>{keys[e.code]=false;});
 addEventListener('pointerdown',()=>{initAudio();if(AUD.ctx.state==='suspended')AUD.ctx.resume();});
 /* ---------- touch controls ---------- */
 const TS={steer:0,gas:false,brake:false,drift:false};
-function togglePause(){if(S.state!=='race'&&S.state!=='countdown')return;clearTS();S.paused=!S.paused;showScreen(S.paused?'pause':null);}
+function togglePause(){if(S.state!=='race'&&S.state!=='countdown')return;if(S.paused)resumeRace();else holdRace('');}
+function holdRace(why){if(S.paused||(S.state!=='race'&&S.state!=='countdown'))return;releaseInput();S.paused=true;acc=0;ui('pauseWhy').textContent=why||'';showScreen('pause');}
+function resumeRace(){if(!S.paused)return;releaseInput();S.paused=false;acc=0;last=performance.now();ui('pauseWhy').textContent='';showScreen(null);}
+function releaseInput(){for(const k in keys)keys[k]=false;clearTS();}
 // Touch: every touch event recomputes the whole control state from the fingers currently on screen,
 // so a button can never stay "pressed" after its finger is lifted (lost pointerup, iOS long-press, etc.).
 const HAS_TOUCH='ontouchstart' in window;
@@ -3090,7 +3224,9 @@ function onTouch(e){
   if(ours&&e.cancelable)e.preventDefault();
 }
 for(const t of ['touchstart','touchmove','touchend','touchcancel'])document.addEventListener(t,onTouch,{passive:false});
-addEventListener('blur',clearTS);document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTS();});
+addEventListener('blur',()=>releaseInput());addEventListener('pagehide',()=>{releaseInput();holdRace('');});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)return;releaseInput();holdRace('다른 화면으로 나가서 일시정지했습니다.');});
+addEventListener('orientationchange',()=>releaseInput());try{screen.orientation&&screen.orientation.addEventListener('change',()=>releaseInput());}catch(e){}
 // mouse fallback (PC testing of the on-screen buttons)
 const mouseOnly=e=>e.pointerType==='mouse';
 for(const c of CTRL)c.el.addEventListener('pointerdown',e=>{if(!mouseOnly(e))return;e.preventDefault();TS[c.k]=true;c.el.classList.add('act');unlockAudio();});
@@ -3105,18 +3241,193 @@ function unlockAudio(){initAudio();if(AUD.ctx&&AUD.ctx.state==='suspended')AUD.c
 function goFullscreen(){if(!IS_TOUCH||document.fullscreenElement)return;const d=document.documentElement;
   const p=d.requestFullscreen?d.requestFullscreen({navigationUI:'hide'}):d.webkitRequestFullscreen?d.webkitRequestFullscreen():null;
   Promise.resolve(p).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{});}
-const DEMO={on:false,prev:null,fast:1,crawlV:3,timer:0,f:2.4,drift:.9,cf:1,line:.6,tries:30,budget:2500,learned:null,cstart:1.6,ctries:16,cbudget:3500}; // f: speed against the normal autopilot, line: share of the rival's racing line, tries/budget(ms): practice laps before the demo // crawlV: course 3 demo speed (m/s); faster gets stuck on rocks
-function setDemoFast(f){DEMO.fast=f;for(const b of document.querySelectorAll('#demoBar [data-f]'))b.setAttribute('aria-pressed',+b.dataset.f===f);}
-function startDemo(){clearTimeout(DEMO.timer);DEMO.prev=S.mode;DEMO.on=true;S.mode='ta';setDemoFast(1);document.body.classList.add('demo');
-  ui('demoTxt').textContent=`시범 주행 · ${COURSES[COURSE_ID].name} · ${CAR_DEFS[S.carId].short}`;goFullscreen();startRace();learnDemo();}
-function stopDemo(){if(!DEMO.on)return;DEMO.on=false;S.mode=DEMO.prev;document.body.classList.remove('demo');clearTimeout(DEMO.timer);}
-function endDemo(){updateHUD();S.state='demoEnd';toast('시범 주행 끝',`${fmt(raceT)} · 이제 직접 달려 보세요!`,'#ffb02e');DEMO.timer=setTimeout(()=>{if(S.state==='demoEnd')toMenu();},2600);}
-ui('demoBtn').onclick=()=>{const b=ui('demoBtn');if(b.disabled)return;b.disabled=true;const old=b.innerHTML;b.lastChild.textContent='준비 중';
-  setTimeout(()=>{try{startDemo();}finally{b.innerHTML=old;b.disabled=false;}},40);};
-for(const b of document.querySelectorAll('#demoBar [data-f]'))b.onclick=()=>setDemoFast(+b.dataset.f);
-ui('demoView').onclick=()=>nextView();ui('demoStop').onclick=()=>toMenu();
+/* ---------- 주행 기술 (v3.7): a 15-25 s demo on a real corner of this course, then "try it yourself" from the same spot and speed ----------
+   The demo's input is made fresh every physics tick (tutInput) and shown on the on-screen buttons. Nothing here is saved: no record, ghost or ranking.
+   Leaving puts back the mode, view and input as they were. Car and course do not change (changing course reloads the page). */
+const TECHS={
+ ice:{name:'빙판길 요령',sub:'빙판 코너 앞에서 미리 줄이고, 드리프트는 아주 짧게',surf:['ice'],minK:1/45,lead:150,tail:110,F:1.8,drift:{ang:.2,t:.3,max:2,dh:.16},
+  goal:'빙판에 들어가기 전에 속도를 줄여 보세요',
+  cap:{run:'빙판 코너로 다가갑니다. 그늘진 길은 빙판입니다',brake:'빙판에 들어가기 전, 아직 미끄럽지 않을 때 브레이크',turn:'빙판 위에서는 핸들을 부드럽게, 드리프트는 톡 짧게',exit:'뒤가 흐르면 일찍 반대로 핸들을 풀어 줍니다',out:'빙판을 벗어난 뒤에 다시 가속'}},
+ gravel:{name:'자갈길 요령',sub:'자갈에서는 드리프트로 차를 돌려 세우기',surf:['gravel'],minK:1/50,pick:'first',lead:250,tail:200,maxLen:470,F:.97,drift:{ang:.36,t:.75,max:2},
+  goal:'코너 입구에서 드리프트로 차를 돌려 보세요',
+  cap:{run:'자갈 코너로 다가갑니다',brake:'코너 앞에서 살짝 감속',turn:'드리프트를 누르고 핸들을 안쪽으로. 자갈에서는 차가 잘 돕니다',exit:'차가 출구를 보면 드리프트를 놓고 차체를 폅니다',out:'펴지자마자 가속: 탈출 가속(GOOD EXIT)을 받습니다'}},
+ drift:{name:'드리프트 요령',sub:'짧게 누르고, 차가 돌면 바로 놓아 탈출 가속 받기',surf:['paved','gravel','snow'],minK:1/26,lead:250,tail:150,maxLen:470,F:.97,drift:{ang:.4,t:.65,max:1,power:true},
+  goal:'짧게 걸고 바로 놓아 GOOD EXIT를 받아 보세요',
+  cap:{run:'가장 급한 헤어핀으로 다가갑니다',brake:'코너 앞에서 충분히 감속',turn:'핸들을 꺾은 채 드리프트 버튼: 1초 안쪽으로 짧게',exit:'차가 출구를 보면 바로 놓기. 오래 누르면 속도를 잃습니다',out:'차체가 펴지면 탈출 가속'}}};
+var TUT={slow:1,on:false,demo:false,kind:null,spot:null,prof:null,profFor:'',inp:null,prev:null,phase:'',t:0,demoT:0,vIn:0,demoVin:0,drifts:0,exits:0,fail:null,crash:0,timeout:false,dr:0};
+// the corner to use: the tightest one on the technique's surface, with room to run in and out
+function techSpot(kind,TT=T){const q=TECHS[kind];if(CRAWL)return null;let best=null;const end=TT.finishIdx-70;
+  for(let i=150;i<end;i++){const k=Math.abs(TT.Ks[i]);if(k<q.minK||!q.surf.includes(SURF_KEYS[TT.S[i]]))continue;
+    let a=i;while(a>140&&Math.abs(TT.Ks[a-1])>1/90)a--;let j=i;while(j<end&&Math.abs(TT.Ks[j])>1/90)j++;
+    let peak=0;for(let m=a;m<j;m++)peak=Math.max(peak,Math.abs(TT.Ks[m]));
+    let a0=Math.max(8,a-(q.lead||120)),b0=Math.min(TT.finishIdx-4,j+(q.tail||55));const L=q.maxLen||1e9;
+    if(b0-a0>L){b0=Math.max(j+60,a0+L);if(b0-a0>L)a0=Math.max(8,Math.min(a-110,b0-L));} // keep it inside 25 s
+    const s={a:a0,cs:a,ce:j,b:b0,peak};if(q.pick==='first')return s;if(!best||peak>best.peak+1e-4)best=s;i=j+30;}
+  return best;}
+// which other courses have this kind of corner (to say where to find it)
+function techWhere(kind){const q=TECHS[kind];return Object.entries(COURSES).filter(([id,c])=>!c.crawl&&(c.segs||[]).some(g=>g.t==='A'&&q.surf.includes(g.s)&&Math.abs(1/g.r)>=q.minK*.98)).map(([id,c])=>c.name);}
+/* v3.8 주행 기술 시범: drives like a fast driver, not at a steady pace.
+   Line: out-in-out, pulled tight between the road edges (proLine). Speed: as fast as the grip allows along that line, braking late and hard (proProf).
+   Drift: starts at turn-in with a firm flick, released the moment the car points at the exit (GOOD EXIT).
+   Before a demo, practice runs on the same corner (copies of the car, nothing shown) pick the fastest run with no wall touch (proLearn). */
+let PRO_LINE=null;const PRO_PLANS={};
+function proLine(){if(PRO_LINE&&PRO_LINE.T===T)return PRO_LINE;
+  const N=T.N,off=new Float32Array(N),nx=new Float32Array(N),nz=new Float32Array(N),lim=new Float32Array(N);
+  for(let i=0;i<N;i++){nx[i]=Math.cos(T.H[i]);nz[i]=-Math.sin(T.H[i]);lim[i]=Math.max(0,T.W[i]/2-2.2);}
+  // least bending: each point moves to where its neighbours' bend is smallest (P = (-P[-2s] + 4P[-s] + 4P[+s] - P[+2s]) / 6), kept off the walls.
+  // Coarse to fine, so a hairpin is set up from far back: wide on the way in, the inside at the apex, wide again on the way out.
+  const px=i=>T.X[i]+nx[i]*off[i],pz=i=>T.Z[i]+nz[i]*off[i];
+  for(const s of [24,16,10,6,3])for(let it=0;it<260;it++)for(let i=2*s;i<N-2*s;i++){const a=i-s,b=i+s,a2=i-2*s,b2=i+2*s;
+    const mx=(4*(px(a)+px(b))-px(a2)-px(b2))/6,mz=(4*(pz(a)+pz(b))-pz(a2)-pz(b2))/6;
+    off[i]=clamp(off[i]+((mx-T.X[i])*nx[i]+(mz-T.Z[i])*nz[i]-off[i])*.8,-lim[i],lim[i]);}
+  const X=new Float32Array(N),Z=new Float32Array(N),K=new Float32Array(N),ds=new Float32Array(N);
+  for(let i=0;i<N;i++){X[i]=T.X[i]+nx[i]*off[i];Z[i]=T.Z[i]+nz[i]*off[i];}
+  for(let i=0;i<N-1;i++)ds[i]=Math.hypot(X[i+1]-X[i],Z[i+1]-Z[i]);
+  for(let i=3;i<N-3;i++){const ax=X[i]-X[i-3],az=Z[i]-Z[i-3],bx=X[i+3]-X[i],bz=Z[i+3]-Z[i],cx=X[i+3]-X[i-3],cz=Z[i+3]-Z[i-3];
+    K[i]=2*Math.abs(ax*bz-az*bx)/Math.max(1e-6,Math.hypot(ax,az)*Math.hypot(bx,bz)*Math.hypot(cx,cz));}
+  for(let p=0;p<2;p++)for(let i=1;i<N-1;i++)K[i]=(K[i-1]+K[i]+K[i+1])/3;
+  return PRO_LINE={T,off,X,Z,K,ds};}
+function proProf(def,F,Fb){const L=proLine(),N=T.N,v=new Float32Array(N),P=def.phys;
+  for(let i=0;i<N;i++){const sk=SURF_KEYS[T.S[i]],g=SURF[sk].grip*(P.gripMul[sk]||1);let k=0;for(let j=-3;j<=3;j++)k=Math.max(k,L.K[clamp(i+j,0,N-1)]);
+    v[i]=Math.min(P.vmax*.99,Math.sqrt(g*G*F/Math.max(k,1e-4)));if(P.nose)v[i]*=Math.sqrt(noseGrip(P,v[i]));}
+  for(let i=N-2;i>=0;i--){const sk=SURF_KEYS[T.S[i]],g=SURF[sk].grip*(P.gripMul[sk]||1),a=Math.min(P.brake*SURF[sk].brakeMul,g*G*1.1)*Fb;v[i]=Math.min(v[i],Math.sqrt(v[i+1]*v[i+1]+2*a*L.ds[i]));}
+  return v;}
+// one tick of the fast driver. st keeps what this run has done (drift used, released)
+function proInput(c,pl,st,spot){const L=proLine(),sp=Math.hypot(c.vx,c.vz),i=c.idx,N=T.N;
+  // pure pursuit on the line: the turn needed to reach a point ahead, turned into the wheel position this car needs for it
+  const Ld=3+sp*pl.look;let la=i,d=0;while(la<N-1&&d<Ld){d+=L.ds[la];la++;}
+  const dx=L.X[la]-c.x,dz=L.Z[la]-c.z,dist=Math.max(1,Math.hypot(dx,dz)),dh=wrapA(Math.atan2(dx,dz)-c.h);
+  const P=c.def.phys,sk=SURF_KEYS[T.S[i]],vF=c.vx*Math.sin(c.h)+c.vz*Math.cos(c.h);
+  const most=c.grip*G*noseGrip(P,sp)/Math.max(sp,3)*(sk==='paved'?1.08:.98),geo=Math.abs(Math.max(vF,1)*Math.tan(P.steerMax)/(P.wb||2.85));
+  const want=sp*2*Math.sin(dh)/dist,x=clamp(want/Math.max(.05,Math.min(most,geo))*pl.k,-1,1);
+  let mv=1e9;for(let k=i;k<Math.min(N,i+Math.round(sp*.2)+3);k++)mv=Math.min(mv,pl.prof[k]);
+  let steer=Math.sign(x)*Math.pow(Math.abs(x),1/STEER_CURVE),throttle=sp<mv,brake=sp>mv*1.015,drift=false;const D=pl.drift;
+  if(D&&!st.done&&sp>8){
+    if(!c.drifting&&i>=spot.cs+D.at&&i<spot.ce&&(!st.n||c.releaseT>.5)&&(st.n||0)<(D.n||1)){drift=true;st.n=(st.n||0)+1;st.t0=0;}
+    else if(c.drifting){const far=Math.min(N-1,i+Math.round(6+sp*D.look)),dF=wrapA(Math.atan2(L.X[far]-c.x,L.Z[far]-c.z)-c.h);
+      drift=c.driftT<D.hold&&!(c.driftT>(D.min||.2)&&Math.abs(dF)<D.rel);
+      if(drift){steer=c.driftT<D.flick?(Math.sign(dF)||1):clamp(dF*D.k,-1,1);throttle=true;brake=false;}
+      else if(st.n>=(D.n||1))st.done=true;}}
+  return{hand:true,throttle,brake,steer,drift};}
+// the start of the run: on the line, pointing along it, at the planned speed
+function proPlace(c,spot,v0){const L=proLine(),a=spot.a;placeCarAt(c,a);c.maxIdx=a;c.x=L.X[a];c.z=L.Z[a];c.h=Math.atan2(L.X[a+3]-L.X[a],L.Z[a+3]-L.Z[a]);
+  c.vx=Math.sin(c.h)*v0;c.vz=Math.cos(c.h)*v0;c.grip=SURF[SURF_KEYS[T.S[a]]].grip*(c.def.phys.gripMul[SURF_KEYS[T.S[a]]]||1);}
+function proRun(def,spot,pl){const c=newCar(def),v0=pl.prof[spot.a];proPlace(c,spot,v0);const st={};
+  let t=0,hit=0,ex=0,bad=0,crash=false,vin=0,vmin=1e9,dmax=0,dlen=0,q=0;
+  while(c.maxIdx<spot.b&&t<40){const inp=proInput(c,pl,st,spot);if(pl.trace&&Math.round(t*120)%12===0){const L=proLine(),i=c.idx;pl.trace.push([i,+((c.x-T.X[i])*Math.cos(T.H[i])-(c.z-T.Z[i])*Math.sin(T.H[i])).toFixed(1),+L.off[i].toFixed(1),+(T.W[i]/2).toFixed(1),Math.round(Math.hypot(c.vx,c.vz)*3.6),Math.round(pl.prof[i]*3.6),+inp.steer.toFixed(2),inp.throttle?'T':inp.brake?'B':'-',inp.drift?'D':'',+c.beta.toFixed(2),c.contact>.19?'HIT':''].join(' '));}stepCar(c,inp,DT,(ty,v,d)=>{if(ty==='crash')crash=true;else if(ty==='exit'){ex++;q=v;if(d){dmax=Math.max(dmax,d.max);dlen=Math.max(dlen,d.t);}}else if(ty==='drift')bad++;});
+    if(crash)break;if(c.contact>.199)hit++;t+=DT;const sp=Math.hypot(c.vx,c.vz);if(!vin&&c.idx>=spot.cs)vin=sp;if(c.idx>=spot.cs&&c.idx<spot.ce)vmin=Math.min(vmin,sp);}
+  return{t,hit,ex,bad,crash,done:c.maxIdx>=spot.b,drifts:st.n||0,vin,vmin,v0,dmax,dlen,q};}
+// practice runs: fastest clean run (no wall touch). Drift techniques must end in a GOOD EXIT, every drift clean.
+// Stage 1 finds the line and speed without a drift, stage 2 the drift timing around that speed. A run that would pass 23 s ends a little after the corner exit.
+function proLearn(kind,spot){const key=car.def.id+'/'+T.N+'/'+kind+'/'+spot.a;if(PRO_PLANS[key])return PRO_PLANS[key];
+  const def=car.def,t0=performance.now(),needExit=kind!=='ice',late=()=>performance.now()-t0>2600;let runs=0;
+  const profs={};const prof=(F,Fb)=>profs[F+'/'+Fb]||(profs[F+'/'+Fb]=proProf(def,F,Fb));
+  const clean=r=>r.done&&!r.crash&&!r.hit;
+  let base=null,best=null,loose=null;
+  const Fs=[1.3,1.2,1.12,1.05,.98,.92,.86,.8,.74,.68,.62,.56,.5];
+  const tap=kind==='ice'?[null,{at:-2,hold:.3,rel:.12,flick:.08,k:2.5,look:.5}]:[null];
+  for(const F of Fs){for(const Fb of [.92,.8])for(const look of [.3,.45])for(const D of tap){const pl={prof:prof(F,Fb),F,Fb,look,k:1,drift:D},r=proRun(def,spot,pl);runs++;
+      if(clean(r)&&(!base||r.t<base.r.t))base={pl,r};}
+    if(base&&F<base.pl.F-.13||late())break;}
+  if(!needExit)best=base;
+  else{const Fc=base?base.pl.F:.7,look=base?base.pl.look:.3,Fb=base?base.pl.Fb:.92;
+    // a drift worth watching: a real angle and a real slide, then the GOOD EXIT (fastest of those wins)
+    const want=kind==='drift'?{ang:.3,len:.45}:{ang:.26,len:.4};let plain=null;
+    for(const F of Fs.filter(F=>F<=Fc+.15&&F>=Fc-.34))for(const at of [-16,-10,-5,0,5,10])for(const min of [.45,.7])for(const flick of [.3,.5])for(const rel of [.15,.3]){
+      const pl={prof:prof(F,Fb),F,Fb,look,k:1,drift:{at,hold:1.3,min,rel,flick,k:2.6,look:.55}},r=proRun(def,spot,pl);runs++;
+      if(clean(r)&&r.drifts){const good=r.ex>=1&&!r.bad;
+        if(good&&r.dmax>=want.ang&&r.dlen>=want.len){if(!best||r.t<best.r.t)best={pl,r};}
+        else if(good){const sc=r.t-4*r.dmax;if(!plain||sc<plain.sc)plain={pl,r,sc};} // no run reaches the angle here: the widest clean slide, about 0.7 s traded for 10 degrees
+        else if(!loose||r.t<loose.r.t)loose={pl,r};}
+      if(late())break;}
+    best=best||plain;    best=best||loose||base;}
+  if(!best)return null;
+  const plan={...best.pl,res:best.r,runs,ms:Math.round(performance.now()-t0),b:spot.b};
+  if(best.r.t>23){const c=newCar(def);proPlace(c,spot,plan.prof[spot.a]);const st={};let t=0; // where the run is at 22 s: end there, at least 40 m past the corner
+    while(t<22&&c.maxIdx<spot.b){stepCar(c,proInput(c,plan,st,spot),DT,()=>{});t+=DT;}plan.b=Math.min(spot.b,Math.max(spot.ce+40,c.maxIdx));
+    plan.res=proRun(def,{...spot,b:plan.b},plan);}
+  PRO_PLANS[key]=plan;return plan;}
+function techProf(){const q=TECHS[TUT.kind],key=car.def.id+'/'+TUT.kind;if(TUT.profFor!==key){TUT.prof=speedProfile(car.def,q.F,false);TUT.profFor=key;}return TUT.prof;}
+function tutInput(){if(TUT.plan)return TUT.inp=proInput(car,TUT.plan,TUT.pst,TUT.spot);return tutInputOld();}
+function tutInputOld(){const q=TECHS[TUT.kind],s=TUT.spot,sp=Math.hypot(car.vx,car.vz),prof=techProf();
+  const la=Math.min(T.N-1,car.idx+Math.round(6+sp*.5));let dh=((Math.atan2(T.X[la]-car.x,T.Z[la]-car.z)-car.h+Math.PI*3)%(Math.PI*2))-Math.PI;
+  let mv=1e9;for(let k=car.idx;k<Math.min(T.N,car.idx+Math.round(sp*1.2)+5);k++)mv=Math.min(mv,prof[k]);
+  let drift=false;const D=q.drift;
+  if(car.idx>=s.cs-6&&car.idx<s.ce&&sp>8){if(car.drifting)drift=Math.abs(car.beta)<D.ang&&car.driftT<D.t;else drift=TUT.dr<D.max&&Math.abs(dh)>(D.dh||.22)&&car.releaseT>.35;}
+  if(drift&&!car.drifting)TUT.dr++;
+  let steer=clamp(dh*2.5,-1,1),throttle=sp<mv*.97,brake=sp>mv*1.04;
+  if(drift&&D.power&&car.driftT<.35){steer=Math.sign(dh)||steer;throttle=true;brake=false;} // a firm flick: full lock and power for the first moment of the slide
+  return TUT.inp={hand:true,throttle,brake,steer,drift};}
+const PHASES=['run','brake','turn','exit','out'];
+function techPhase(){const s=TUT.spot,i=car.idx,n=TUT.inp||{},mid=(s.cs+s.ce)/2;let p='run';
+  if(TUT.plan){const dr=TUT.kind!=='ice'&&TUT.plan.drift;
+    if((n.brake&&i>=s.cs-Math.hypot(car.vx,car.vz)*2.2)||i>=s.cs-25)p='brake'; // the braking that matters: the last 2 s or so before turn-in
+    if(car.drifting||(!dr&&i>=s.cs))p='turn';
+    if((TUT.pst&&TUT.pst.done)||(!dr&&i>=mid))p='exit';
+    if(car.boostT>0||i>=s.ce)p='out';}
+  else p=i<s.cs-55?'run':i<s.cs?'brake':i<mid?'turn':i<s.ce?'exit':'out';
+  return PHASES[Math.max(PHASES.indexOf(p),PHASES.indexOf(TUT.phase||'run'))];}
+// start (demo or try) — from the tech list, from "다시 보기" / "직접 해보기", or from the pause screen
+function techStart(kind,demo){
+  const spot=techSpot(kind);if(!spot)return;
+  if(!TUT.on)TUT.prev={mode:S.mode,view:view.mode};
+  ui('techEnd').classList.remove('on');releaseInput();
+  Object.assign(TUT,{on:true,demo,kind,spot,phase:'',t:0,vIn:0,drifts:0,exits:0,fail:null,crash:0,timeout:false,dr:0,inp:null});
+  if(!demo&&!TUT.demoT){TUT.demoT=0;}
+  S.mode='tech';startRace();
+  TUT.plan=proLearn(kind,spot);TUT.pst={};if(TUT.plan)TUT.spot={...spot,b:TUT.plan.b};
+  if(TUT.plan)proPlace(car,spot,TUT.plan.prof[spot.a]);
+  else{placeCarAt(car,spot.a);car.maxIdx=spot.a;const v0=Math.min(techProf()[spot.a],27);car.vx=Math.sin(car.h)*v0;car.vz=Math.cos(car.h)*v0;car.grip=SURF[SURF_KEYS[T.S[spot.a]]].grip;}
+  snapViews();S.state='race';raceT=0;countT=0;acc=0;last=performance.now();ui('count').textContent='';ui('countTip').style.display='none';
+  document.body.classList.add('tut');document.body.classList.toggle('tutDemo',demo);
+  ui('techName').textContent=(demo?'시범 · ':'직접 해보기 · ')+TECHS[kind].name;
+  ui('tutCap').textContent=demo?TECHS[kind].cap.run:TECHS[kind].goal;
+  goFullscreen();}
+function techTick(){const s=TUT.spot,sp=Math.hypot(car.vx,car.vz);
+  if(!TUT.vIn&&car.idx>=s.cs)TUT.vIn=sp;
+  if(car.idx>=s.b)techDone(false);else if(raceT>=(TUT.demo||!TUT.plan?25:Math.min(45,TUT.plan.res.t+15)))techDone(true);}
+function techEv(type,v){if(!TUT.on)return;TUT.drifts++;if(type==='exit')TUT.exits++;else TUT.fail=v;}
+function techCrash(manual){if(S.state!=='race')return;TUT.crash+=manual?0:1;const i=Math.max(TUT.spot.a,car.idx-30);placeCarAt(car,i);snapViews();
+  toast('복귀','주행 기술 · 기록에 남지 않습니다','#9fe0ff');}
+function techFrame(){if(!TUT.on||S.state!=='race')return;
+  if(TUT.demo){const p=techPhase();if(p!==TUT.phase){TUT.phase=p;ui('tutCap').textContent=TECHS[TUT.kind].cap[p];}
+    const n=TUT.inp||{};const st={gas:!!n.throttle,brake:!!n.brake,drift:!!n.drift};for(const c of CTRL)c.el.classList.toggle('act',st[c.k]);
+    ui('tL').classList.toggle('act',(n.steer||0)>.15);ui('tR').classList.toggle('act',(n.steer||0)<-.15);
+    const on={l:(n.steer||0)>.15,r:(n.steer||0)<-.15,...st};for(const i of document.querySelectorAll('#tKeys i'))i.classList.toggle('act',!!on[i.dataset.k]);}}
+const kmh=v=>Math.round(v*3.6);
+function techFeedback(){const dT=TUT.t-TUT.demoT;
+  if(TUT.timeout)return '제한 시간 안에 구간을 빠져나오지 못했어요. 코너 앞에서 속도를 더 줄여 보세요.';
+  if(TUT.crash)return `벽에 ${TUT.crash}번 부딪혔어요. 코너 앞에서 더 일찍 브레이크를 밟아 보세요.`;
+  if(TUT.kind==='ice'&&TUT.demoVin&&TUT.vIn>TUT.demoVin*1.12)return `빙판 진입 ${kmh(TUT.vIn)}km/h, 시범은 ${kmh(TUT.demoVin)}km/h. 압설 구간에서 더 일찍 줄이세요.`;
+  if(TUT.kind!=='ice'){if(!TUT.drifts)return '드리프트를 쓰지 않았어요. 코너 입구에서 드리프트 버튼을 눌러 보세요.';
+    if(!TUT.exits&&TUT.fail&&DRIFT_FAIL[TUT.fail])return `${DRIFT_FAIL[TUT.fail][0]}: ${touchText(DRIFT_FAIL[TUT.fail][1])}`;}
+  if(!TUT.demoT)return `${TUT.t.toFixed(2)}초에 빠져나왔어요. 시범을 보고 비교해 보세요.`;
+  return dT<=0?`시범보다 ${(-dT).toFixed(2)}초 빨랐어요! 같은 요령을 레이스에서도 써 보세요.`:`시범보다 ${dT.toFixed(2)}초 느렸어요. ${TUT.exits?'탈출 가속은 좋았어요. 진입을 조금 더 과감하게.':'차가 돌면 드리프트를 놓고 바로 가속해 보세요.'}`;}
+function techDone(timeout){TUT.slow=1;S.state='techEnd';TUT.t=raceT;TUT.timeout=timeout;releaseInput();updateHUD();
+  for(const c of CTRL)c.el.classList.remove('act');ui('tL').classList.remove('act');ui('tR').classList.remove('act');
+  const q=TECHS[TUT.kind];let line;
+  if(TUT.demo){TUT.demoT=timeout?0:TUT.t;TUT.demoVin=TUT.vIn;line=`시범 ${TUT.t.toFixed(2)}초 · 코너 진입 ${kmh(TUT.vIn)}km/h${TUT.exits?' · GOOD EXIT':''}. 이제 같은 자리, 같은 속도로 직접 해 보세요.`;}
+  else line=techFeedback();
+  ui('teName').textContent=q.name;ui('teLine').textContent=line;
+  ui('teTry').textContent=TUT.demo?'직접 해보기':'다시 해보기';ui('teWatch').textContent=TUT.demo?'다시 보기':'시범 다시 보기';
+  ui('techEnd').classList.add('on');ui('teTry').focus({preventScroll:true});}
+// leave: put back the mode and view, then the main screen (and the tech list when asked)
+function stopTech(){TUT.slow=1;if(!TUT.on)return;TUT.on=false;S.mode=TUT.prev.mode;try{if(car&&view.mode!==TUT.prev.view)setView(TUT.prev.view);}catch(e){}
+  document.body.classList.remove('tut','tutDemo');ui('techEnd').classList.remove('on');releaseInput();TUT.demoT=0;TUT.demoVin=0;}
+function techExit(toList){stopTech();toMenu();if(toList)openPage('tech');}
+const again=()=>{if(TUT.on)techStart(TUT.kind,TUT.demo);else startRace();};
+// the list page
+function buildTech(){const box=ui('techList');box.innerHTML='';
+  for(const [k,q] of Object.entries(TECHS)){const ok=!!techSpot(k);const b=document.createElement('button');b.type='button';b.className='go';b.disabled=!ok;
+    const where=techWhere(k);
+    b.innerHTML=`<span><b></b><small></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>`;
+    b.querySelector('b').textContent=q.name;b.querySelector('small').textContent=ok?q.sub:`이 코스에는 맞는 코너가 없어요. ${where.join('·')}에서 볼 수 있습니다.`;
+    b.onclick=()=>{if(b.dataset.busy)return;b.dataset.busy=1;b.querySelector('small').textContent='시범 주행 준비 중…';
+      setTimeout(()=>{delete b.dataset.busy;b.querySelector('small').textContent=q.sub;try{if(history.state&&history.state.ar)history.replaceState(null,'');}catch(e){}showPage(null);techStart(k,true);},30);};box.append(b);}}
+
 function readInput(){
-  if(window.__AR.autopilot||DEMO.on)return autopilot();
+  if(TUT.on&&TUT.demo)return tutInput();
+  if(window.__AR.autopilot)return autopilot();
   const kSteer=(keys.ArrowLeft||keys.KeyA?1:0)-(keys.ArrowRight||keys.KeyD?1:0);
   const brake=!!(keys.ArrowDown||keys.KeyS||TS.brake);
   const push=!!(keys.ArrowUp||keys.KeyW||TS.gas),auto=IS_TOUCH&&S.autoGas&&!brake;
@@ -3124,49 +3435,13 @@ function readInput(){
 }
 // autopilot (testing): follows centerline with the car's own speed profile, normal steering only
 let apProf=null,apFor=null;
-let apLineC=null;const racingLine=()=>{if(!apLineC||apLineC.id!==car.def.id)apLineC={id:car.def.id,off:makeBot(car.def,'hard').off};return apLineC.off;};
-let apCrawl=null,apRev=0,apWedge=0,apLearnT=-1,apWedges=0;
-function crawlPace(f){if(!apCrawl||apCrawl.id!==car.def.id){apCrawl={id:car.def.id,prof:makeBot(car.def,'hard').prof};}
-  let m=9;for(let k=car.idx;k<Math.min(T.N,car.idx+6);k++)m=Math.min(m,apCrawl.prof[k]);return Math.max(1.6,m/.85*f*(apCrawl.mul?apCrawl.mul[car.idx]:1));}
-function crawlFast(){ // wedged against a rock: back off a little, then try again
-  const now=apLearnT>=0?apLearnT:raceT;if(car.wall>0&&Math.abs(car.v)<.4){apWedge+=1/120;if(apWedge>.25){apRev=now+.7;apWedge=0;apWedges++;}}else apWedge=Math.max(0,apWedge-1/240);
-  if(now<apRev)return{throttle:false,brake:false,noReverse:false,steer:0,drift:true};
-  return null;}
-function learnCrawl(){ // course 3: start brisk, slow down where it rolled over or got wedged; keep the fastest lap without a roll-over
-  const def=car.def,me=car,t0=performance.now();crawlPace(1);const mul=apCrawl.mul=new Float32Array(T.N).fill(DEMO.cstart),mark=new Uint8Array(T.N);
-  let laps=0,bad=[],t=0,bestT=1e9,bestMul=null,log=[];
-  try{for(;laps<DEMO.ctries&&performance.now()-t0<DEMO.cbudget;laps++){
-    const c=newCar(def);placeCarAt(c,4);c.maxIdx=4;c.vx=c.vz=0;car=c;bad=[];t=0;apRev=0;apWedge=0;let was=false,w0=apWedges=0,flips=0;
-    while(c.maxIdx<T.finishIdx&&t<400&&flips<6){apLearnT=t;stepCar(c,autopilot(),DT,type=>{if(type==='flipEnd'){let i=Math.max(4,c.idx-7);placeCarAt(c,i);}});t+=DT;
-      const f=c.flipT>0;if(f&&!was){bad.push(c.idx);flips++;}was=f;if(apWedges>w0){bad.push(c.idx);w0=apWedges;}}
-    log.push(Math.round(t)+(flips?'f'+flips:'')+'w'+bad.length+'@'+bad.slice(0,4).join('/'));if(!flips&&t<bestT){bestT=t;bestMul=mul.slice();}
-    const failed=c.maxIdx<T.finishIdx;
-    for(const i of bad)for(let k=Math.max(0,i-30);k<=Math.min(T.N-1,i+4);k++){mul[k]=Math.max(.5,mul[k]*.86);mark[k]=1;}
-    // failed lap: a little slower everywhere else too; clean lap: try the trouble-free parts a little faster
-    if(failed)for(let k=0;k<T.N;k++){if(!mark[k])mul[k]*=.93;}else if(!bad.length)for(let k=0;k<T.N;k++){if(!mark[k])mul[k]*=1.05;}}
-  }finally{car=me;apLearnT=-1;apRev=0;apWedge=0;if(bestMul){apCrawl.mul=bestMul;t=bestT;}}
-  DEMO.learned={laps,hits:bad.length,lap:+t.toFixed(2),ms:Math.round(performance.now()-t0),log};}
-function learnDemo(){if(CRAWL)return learnCrawl();
-  const def=car.def,F=DEMO.f,prof=speedProfile(def,F,false),me=car,t0=performance.now();apProf=prof;apFor=def.id+'/'+F;
-  let laps=0,hits=[],t=0;
-  try{for(;laps<DEMO.tries&&performance.now()-t0<DEMO.budget;laps++){
-    const c=newCar(def);placeCarAt(c,4);c.maxIdx=4;c.vx=c.vz=0;c.grip=SURF[SURF_KEYS[T.S[4]]].grip;car=c;hits=[];t=0;let was=false,w0=apWedges=0,flips=0;
-    while(c.maxIdx<T.finishIdx&&t<600){let crash=false;stepCar(c,autopilot(),DT,type=>{if(type==='crash')crash=true;});t+=DT;
-      const w=(c.contact||0)>0||crash;if(w&&!was)hits.push(c.idx);was=w;
-      if(crash){placeCarAt(c,Math.max(4,CPS.filter(k=>k<=c.maxIdx).pop()||4));t+=3;}}
-    if(!hits.length)break;
-    for(const i of hits)for(let k=Math.max(0,i-70);k<=Math.min(T.N-1,i+6);k++)prof[k]*=k>i-30?.93:.965;}
-  }finally{car=me;}
-  DEMO.learned={laps,hits:hits.length,lap:+t.toFixed(2),ms:Math.round(performance.now()-t0)};}
 function autopilot(){
-  if(CRAWL){const fast=window.__AR.apCF||(DEMO.on?DEMO.cf:0);
-    if(fast&&!window.__AR.apV){const r=crawlFast(fast);if(r)return r;}
-    const v=window.__AR.apV||(fast?crawlPace(fast):2.2),o=window.__AR.apOff||0,la=Math.min(T.N-2,car.idx+3);const tx=T.X[la]+Math.cos(T.H[la])*(LINE[la]*(o?0:1)+o),tz=T.Z[la]-Math.sin(T.H[la])*(LINE[la]*(o?0:1)+o);let dh=((Math.atan2(tx-car.x,tz-car.z)-car.h+Math.PI*3)%(Math.PI*2))-Math.PI;
+  if(CRAWL){const v=window.__AR.apV||2.2,o=window.__AR.apOff||0,la=Math.min(T.N-2,car.idx+3);const tx=T.X[la]+Math.cos(T.H[la])*(LINE[la]*(o?0:1)+o),tz=T.Z[la]-Math.sin(T.H[la])*(LINE[la]*(o?0:1)+o);let dh=((Math.atan2(tx-car.x,tz-car.z)-car.h+Math.PI*3)%(Math.PI*2))-Math.PI;
     return{throttle:car.v<v,brake:car.v>v*1.1+.1,noReverse:true,steer:clamp(dh*2.2,-1,1),drift:false};}
-  {const F=window.__AR.apF||(DEMO.on?DEMO.f:0.9),key=car.def.id+'/'+F;if(apFor!==key){apProf=speedProfile(car.def,F,false);apFor=key;}}
+  if(apFor!==car.def.id){apProf=speedProfile(car.def,0.9,false);apFor=car.def.id;}
   const sp=Math.hypot(car.vx,car.vz);const la=Math.min(T.N-1,car.idx+Math.round(6+sp*0.5));
-  const LN=(window.__AR.apLine||(DEMO.on&&DEMO.line))?racingLine():null,lo=LN?LN[la]*(window.__AR.apLine||DEMO.line):0,tx=T.X[la]+Math.cos(T.H[la])*lo,tz=T.Z[la]-Math.sin(T.H[la])*lo;const ang=Math.atan2(tx-car.x,tz-car.z);let dh=((ang-car.h+Math.PI*3)%(Math.PI*2))-Math.PI;
-  const D=window.__AR.apDrift||(DEMO.on?DEMO.drift:0);
+  const tx=T.X[la],tz=T.Z[la];const ang=Math.atan2(tx-car.x,tz-car.z);let dh=((ang-car.h+Math.PI*3)%(Math.PI*2))-Math.PI;
+  const D=window.__AR.apDrift;
   let mv=1e9;for(let k=car.idx;k<Math.min(T.N,car.idx+Math.round(sp*1.2)+5);k++){let v=apProf[k];if(D&&Math.abs(T.K[k])>1/30)v*=D;mv=Math.min(mv,v);}
   // drift: in tight corners, hold drift while the car still needs to rotate; steering toward the target countersteers automatically
   let drift=false;
@@ -3192,7 +3467,8 @@ function refreshMenu(){
   if(im.dataset.car!==S.carId){im.dataset.car=S.carId;im.src=d.hero;}
   im.alt=d.name;ui('mName').textContent=d.name;ui('mName').dataset.car=d.id;
   const cid=nextCourse||COURSE_ID;
-  ui('mSum').textContent=`${COURSES[cid].name} · ${modeName(S.mode,cid)}${S.mode==='rival'?` ${DIFFS[S.diff]} · ${CAR_DEFS[rivalOf(S.carId,S.rivalId)].short.replace(' ',' ')}`:S.mode==='practice'?` ${S.pSec+1}구간`:''}`;
+  if(typeof goState==='function')syncGo();
+  ui('mSum').textContent=`${COURSES[cid].name} ${COURSES[cid].level} · ${modeName(S.mode,cid)}${S.mode==='rival'?` ${DIFFS[S.diff]} · ${CAR_DEFS[rivalOf(S.carId,S.rivalId)].short.replace(' ',' ')}`:S.mode==='practice'?` ${S.pSec+1}구간`:''}`;
 }
 /* race setup works on a draft (D); S changes only when it is applied */
 let D=null,nextCourse=null;
@@ -3206,7 +3482,7 @@ function courseMap(c){
   return `<svg viewBox="0 0 100 100" aria-hidden="true"><polyline points="${P.map(p=>(50+(p[0]-(a+b)/2)*s).toFixed(1)+','+(50+(p[1]-(e+f)/2)*s).toFixed(1)).join(' ')}"/></svg>`;
 }
 function buildSetup(){
-  ui('fCourse').innerHTML=Object.entries(COURSES).map(([id,c])=>pick('course',id,id===D.course,'cPick',`${courseMap(c)}<b>${c.name}</b><span class="lv" role="img" aria-label="난도 ${c.level.split('★').length-1}/3">${c.level}</span>`)).join('');
+  ui('fCourse').innerHTML=Object.entries(COURSES).map(([id,c])=>pick('course',id,id===D.course,'cPick',`${courseMap(c)}<b>${c.name}</b><span class="lv" role="img" aria-label="난도 ${c.level.split('★').length-1}/5">${c.level}</span>`)).join('');
   ui('fDiff').innerHTML=Object.entries(DIFFS).map(([k,v])=>pick('diff',k,k===D.diff,'',`<b>${v}</b>`)).join('');
   ui('fMode').innerHTML=MODES.map(m=>pick('mode',m,m===D.mode,'','<b></b>')).join('');
   drawSetup();
@@ -3269,13 +3545,13 @@ const stepShown=(n,focus)=>{const L=carList();showCar(L[(L.findIndex(d=>d.id===C
 function okCar(){if(!C||leaving)return;
   if(D){D[C.for==='rival'?'rivalId':'carId']=C.id;D.rivalId=rivalOf(D.carId,D.rivalId);}else{S.carId=C.id;S.rivalId=rivalOf(S.carId,S.rivalId);saveSel();}
   closePage();}
-ui('cImg').onload=()=>ui('cImg').classList.remove('wait');ui('cImg').onerror=()=>{const i=ui('cImg'),f='assets/'+i.dataset.car+'_night.webp';i.classList.remove('wait');if(i.src.indexOf(f)<0)i.src=f;};
+ui('cImg').onload=()=>ui('cImg').classList.remove('wait');ui('cImg').onerror=()=>{const i=ui('cImg'),f='assets/'+i.dataset.car+'_front_night.webp';i.classList.remove('wait');if(i.src.indexOf(f)<0)i.src=f;};
 ui('cStrip').onclick=e=>{const t=e.target.closest('.cT');if(t)showCar(t.dataset.id);};
 ui('cStrip').onkeydown=e=>{const n={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(n){e.preventDefault();stepShown(n,true);}};
 ui('cMore').onclick=()=>{const on=ui('cars').classList.toggle('more');ui('cMore').setAttribute('aria-expanded',on);};
 ui('carOk').onclick=okCar;ui('carBtn').onclick=()=>openCars('car');ui('carRow').onclick=()=>openCars('car');ui('rivalRow').onclick=()=>openCars('rival');
 {let x0=null,y0=0;const p=ui('cPic');p.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY;});p.addEventListener('pointerup',e=>{if(x0===null||!C)return;const dx=e.clientX-x0;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(e.clientY-y0)*1.4)stepShown(dx<0?1:-1);x0=null;});p.addEventListener('pointercancel',()=>x0=null);}
-const PAGES=['setup','cars','settings','tips','rank'];let page=null,leaving=false;const opener={};
+const PAGES=['setup','cars','settings','tips','rank','tech'];let page=null,leaving=false;const opener={};
 function showPage(id){
   const from=page;page=id;
   for(const p of PAGES)ui(p).classList.toggle('on',p===id);
@@ -3283,6 +3559,7 @@ function showPage(id){
   if(id==='setup'){if(!D)D={course:COURSE_ID,mode:S.mode,carId:S.carId,diff:S.diff,rivalId:S.rivalId,pSec:S.pSec};buildSetup();}else if(id!=='cars')D=null;
   if(id==='cars'){if(!C||from!=='cars')buildCars();}else C=null;
   if(id==='rank')buildRank();
+  if(id==='tech')buildTech();
   if(id){
     if(from&&opener[from]&&ui(id).contains(opener[from])){opener[from].focus({preventScroll:true});return;}
     const b=ui(id).querySelector('.pBody');if(b)b.scrollTop=0;ui(id).querySelector('.back').focus({preventScroll:true});
@@ -3302,29 +3579,34 @@ function closePage(){
 addEventListener('popstate',e=>{leaving=false;if(S.state!=='menu')return;let id=e.state&&e.state.ar;if(id==='cars'&&cWant==='rival'&&!D)id=null;showPage(PAGES.includes(id)&&!nextCourse?id:null);if(nextCourse)location.reload();});
 try{if(history.state&&history.state.ar)history.replaceState(null,'');}catch(e){} // reloaded while a page was open: start at the main screen
 document.querySelectorAll('.page .back').forEach(b=>b.onclick=closePage);
-ui('setBtn').onclick=()=>openPage('settings');ui('rankBtn').onclick=()=>{RANK.course=COURSE_ID;RANK.car='';openPage('rank');};ui('setupBtn').onclick=()=>openPage('setup');ui('tipsBtn').onclick=()=>openPage('tips');ui('applyBtn').onclick=applySetup;
+ui('techBtn').onclick=()=>openPage('tech');ui('setBtn').onclick=()=>openPage('settings');
+ui('tbPause').onclick=()=>togglePause();ui('tbReplay').onclick=()=>techStart(TUT.kind,true);ui('tbView').onclick=()=>nextView();ui('tbExit').onclick=()=>techExit(true);
+ui('teTry').onclick=()=>techStart(TUT.kind,false);ui('teWatch').onclick=()=>techStart(TUT.kind,true);ui('teList').onclick=()=>techExit(true);ui('rankBtn').onclick=()=>{RANK.course=COURSE_ID;RANK.car='';openPage('rank');};ui('setupBtn').onclick=()=>openPage('setup');ui('tipsBtn').onclick=()=>openPage('tips');ui('applyBtn').onclick=applySetup;
 ui('optGas').onclick=()=>{S.autoGas=!S.autoGas;refreshMenu();};
 ui('optCoach').onclick=()=>{S.coach=!S.coach;refreshMenu();};
 // back to the main screen after a race: give the phone its portrait orientation back
 function toMenu(){
-  stopDemo();cleanupRace();S.state='menu';S.paused=false;ui('hud').classList.remove('on');showScreen('menu');refreshMenu();
+  const fromTech=TUT.on;stopTech();
+  cleanupRace();S.state='menu';S.paused=false;ui('hud').classList.remove('on');showScreen('menu');refreshMenu();
   try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock();}catch(e){}
   if(IS_TOUCH&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  if(fromTech)openPage('tech');
 }
-ui('goBtn').onclick=()=>{goFullscreen();startRace();};ui('againBtn').onclick=startRace;
+ui('goBtn').onclick=()=>{if(ui('goBtn').disabled||S.state!=='menu')return;goFullscreen();startRace();};ui('againBtn').onclick=startRace;
 const nextSector=()=>{S.pSec=(S.pSec+1)%5;saveSel();startRace();};
 ui('nextBtn').onclick=nextSector;
 ui('menuBtn').onclick=toMenu;
-ui('resumeBtn').onclick=()=>{S.paused=false;showScreen(null);};
-ui('pRestart').onclick=startRace;
+ui('resumeBtn').onclick=resumeRace;
+ui('pRestart').onclick=()=>again();
 ui('pMenu').onclick=toMenu;
 // phones that cannot turn the screen can still drive in portrait
 let rotatePaused=false; // paused during the countdown only because the phone was upright
-ui('portraitBtn').onclick=()=>{document.body.classList.add('portraitOk');rotatePaused=false;S.paused=false;showScreen(null);};
+ui('portraitBtn').onclick=()=>{document.body.classList.add('portraitOk');rotatePaused=false;resumeRace();};
 refreshMenu();
 function goState(txt,p){const b=ui('goBtn');b.disabled=p<1;ui('goTxt').textContent=txt;ui('goFill').style.width=p*100+'%';}
-const GLB_N=Object.values(CAR_DEFS).filter(d=>d.model&&d.model.url).length,goWait=n=>goState(`차량 준비 중 ${n}/${GLB_N}`,.15+n/GLB_N*.8);goWait(0);
-const modelsReady=loadModels(goWait).then(()=>{if(!nextCourse)goState('출발',1);});
+syncGo();
+// the other cars: one at a time after the first ones, so the start screen is not slowed down
+Promise.all(needCars().map(loadCar)).then(async()=>{await new Promise(r=>setTimeout(r,800));for(const id of CAR_LIST)if(CAR_DEFS[id])await loadCar(id);});
 
 /* ---------- HUD ---------- */
 const mm=ui('mm').getContext('2d');
@@ -3402,9 +3684,9 @@ function updateHUD(){
     else{const bi=Math.floor(bot.s);gap=playerTimes[bi]>=0?-(raceT-playerTimes[bi]):0;}
     txt=bot.def.short+' '+fmtD(gap);cls=gap<=0?'neg':'pos';
   }else if(best&&best.timeAt){const k=Math.floor(car.maxIdx/10);const bt=best.timeAt[k];if(bt!=null){const d=playerTimes[k*10]>=0?playerTimes[k*10]-bt:raceT-bt;txt='BEST '+fmtD(d);cls=d<=0?'neg':'pos';}}
-  else txt=DEMO.on?'시범 주행':best?'':'첫 기록 도전';
+  else txt=S.mode==='tech'?'주행 기술 · 기록 없음':best?'':'첫 기록 도전';
   dEl.textContent=txt;dEl.className=cls;
-  let info=`최고 기록 ${best?fmt(best.total):'—'}`;if(penalty)info+=`<br>페널티 +${penalty}초`;
+  let info=S.mode==='tech'?'':`최고 기록 ${best?fmt(best.total):'—'}`;if(penalty)info+=`<br>페널티 +${penalty}초`;
   if(splits.length)info+=`<br>`+splits.map((s,k)=>`S${k+1} ${s.toFixed(2)}`).join(' · ');
   ui('info').innerHTML=info;
   drawMinimap();
@@ -3413,7 +3695,7 @@ function updateHUD(){
 /* =====================================================================
    MAIN LOOP
    ===================================================================== */
-const DT=1/120;let acc=0,last=performance.now();
+const DT=1/120,STALL=0.5;let acc=0,last=performance.now();
 function simStep(dt){
   if(S.state==='countdown'){
     const prev=countT;countT-=dt;
@@ -3433,6 +3715,7 @@ function simStep(dt){
     else if(type==='exit'){toast('GOOD EXIT',`드리프트 탈출 가속 ${v>0.6?'★★':'★'}`,'#5dff8f');practiceEvent(type,v,d);}
     else if(type==='drift'){practiceEvent(type,v,d);}
   });
+  if(S.mode==='tech'){techTick();return;} // 주행 기술: no splits, ghost, rival or finish
   if(S.mode==='practice'){if(car.maxIdx>=pEnd)finishPractice();return;}
   // player times per sample
   for(let k=car.maxIdx;k>=0&&playerTimes[k]<0;k--)playerTimes[k]=raceT;
@@ -3450,7 +3733,7 @@ function simStep(dt){
       if(lead===1){overtakes.push(`구간 ${T.SEC[car.idx]+1} ${sec}`);toast('추월!',`구간 ${T.SEC[car.idx]+1} · ${sec}`,'#5dff8f');}
       else toast(`${bot.def.short}에게 추월당함`,`구간 ${T.SEC[car.idx]+1} · ${sec}`,'#ff8a65');}
     if(raceT>1.5||lead!==0)leadState=lead;}
-  if(car.maxIdx>=T.finishIdx){if(DEMO.on)endDemo();else finishRace();}
+  if(car.maxIdx>=T.finishIdx)finishRace();
 }
 // wheels move up and down under the body (long-travel suspension). off = [front left, front right, rear left, rear right]
 function setWheels(m,off,k){for(const w of m.userData.wheels){if(w.y0==null)w.y0=w.pivot.position.y;const o=clamp(off[(w.front?0:2)+(w.pivot.position.x>0?0:1)],-.24,.26);w.pivot.position.y+=(w.y0+o-w.pivot.position.y)*k;}}
@@ -3499,20 +3782,25 @@ function menuCamera(t){
 }
 let menuT=0,warm=90;
 function frame(now){
+  if(GFX.fps===30&&now-lastDraw<29){requestAnimationFrame(frame);return;}lastDraw=now;
   document.body.classList.toggle('racing',S.state==='race'||S.state==='countdown');
   const upright=innerHeight>innerWidth;
   if(IS_TOUCH&&upright&&(S.state==='race'||S.state==='countdown')&&!S.paused&&!document.body.classList.contains('portraitOk')){rotatePaused=S.state==='countdown';togglePause();}
   else if(rotatePaused&&!upright){rotatePaused=false;if(S.paused&&S.state==='countdown')togglePause();} // turned to landscape: carry on with the countdown
   requestAnimationFrame(frame);
-  let dt=Math.min(0.05,(now-last)/1000);last=now;
+  const gap=(now-last)/1000;last=now;let dt=Math.min(0.05,gap);
+  // only a running race is held: a long first frame (shaders being prepared) during the countdown is simply skipped
+  if(S.state==='race'&&!S.paused&&gap>STALL&&S.mode!=='tech')holdRace('화면이 잠시 멈춰서 일시정지했습니다. 멈춘 시간은 기록에 들어가지 않습니다.');
+  const simDt=S.paused||gap>STALL?0:gap;
   if(S.state==='menu'){if(warm>0){warm--;menuCamera(menuT);renderer.render(scene,camera);}return;} // hidden behind the menu: only warm up the shaders, then rest
   if(!S.paused){
-    acc+=dt*(DEMO.on&&S.state==='race'?DEMO.fast:1);while(acc>=DT){simStep(DT);acc-=DT;}
+    TUT.slow+=((TUT.on&&TUT.demo&&S.state==='race'&&(TUT.phase==='turn'||TUT.phase==='exit')?.5:1)-TUT.slow)*Math.min(1,simDt*6);
+  acc+=simDt*TUT.slow;while(acc>=DT){simStep(DT);acc-=DT;}
     updateVisuals(dt);
     if(S.state==='countdown'){const n=Math.ceil(countT-0.2);const el=ui('count');const txt=n>0?String(n):'GO!';if(el.textContent!==txt){el.textContent=txt;beep(n>0?440:880,n>0?0.15:0.4);}el.style.opacity=1;}
     else if(S.state==='race'){const el=ui('count');if(raceT<0.8){el.textContent='GO!';el.style.opacity=1-raceT/0.8;}else el.textContent='';}
     if(S.state!=='countdown'&&!(S.state==='race'&&raceT<(CRAWL?0:1.2)))ui('countTip').style.display='none';
-    if(car&&(S.state==='race'||S.state==='countdown')){updateHUD();updateCoach();updateHazard();updateGauge(dt);}
+    if(car&&(S.state==='race'||S.state==='countdown')){updateHUD();updateCoach();updateHazard();updateGauge(dt);techFrame();}
     else{ui('tilt').style.display='none';ui('hz').style.display='none';ui('coach').style.display='none';ui('dGauge').style.display='none';}
     if(toastT>0){toastT-=dt;if(toastT<=0){ui('toast').style.opacity=0;ui('toast2').style.opacity=0;}}
   }
@@ -3523,7 +3811,7 @@ function frame(now){
 requestAnimationFrame(frame);
 
 /* ---------- debug / test API ---------- */
-window.__AR={THREE,COURSES_:COURSES,makeCarModel,makeCockpit,codeParts,speedProfile,makeBot,trailOf,botStep:stepBot,rankAfterFinish,showScreen,DEMO,startDemo,RANK,playerId,hitSound,beep,duck,updateAudio,stepCar,HAND,MUSIC,musicChain,AUD,REC,ENGINES,EngineSound,RecEngine,loadEngineRec,oneShot,CAR_DEFS,MARK,FLY,renderer,scene,S,T,CPS,ROCKS,ZONES,LEDGES,LINE,pose,placeCarAt,camera,ENGINES,AUD,initAudio,get carModel(){return carModel},get ghostModel(){return ghostModel},get car(){return car},get bot(){return bot},get raceT(){return raceT},get splits(){return splits},wetAt,trailXZ,WET,CC_MUD,CC_STREAM,get CC_V(){return CC_V},RISK,groundY,autopilot:false,apDrift:false,view,setView,TOP,CHASE,SEATS,TOP_HIDE,visuals:updateVisuals,
+window.__AR={TUT,TECHS,techStart,proLearn,proRun,proLine,proProf,PRO_PLANS,techSpot,techExit,again,GFX,applyGfx,CAR_OK,CAR_MS,loadCar,flushRank,rankQ,THREE,COURSES_:COURSES,makeCarModel,makeCockpit,codeParts,speedProfile,makeBot,trailOf,botStep:stepBot,rankAfterFinish,showScreen,RANK,playerId,hitSound,beep,duck,updateAudio,stepCar,HAND,MUSIC,musicChain,AUD,REC,ENGINES,EngineSound,RecEngine,loadEngineRec,oneShot,CAR_DEFS,MARK,FLY,renderer,scene,S,T,CPS,ROCKS,ZONES,LEDGES,LINE,pose,placeCarAt,camera,ENGINES,AUD,initAudio,get carModel(){return carModel},get ghostModel(){return ghostModel},get car(){return car},get bot(){return bot},get raceT(){return raceT},get splits(){return splits},wetAt,trailXZ,WET,CC_MUD,CC_STREAM,get CC_V(){return CC_V},RISK,groundY,autopilot:false,apDrift:false,view,setView,TOP,CHASE,SEATS,TOP_HIDE,visuals:updateVisuals,
   start(mode='ta',carId='defender',diff='normal',rival='g63'){S.mode=mode;S.carId=carId;S.diff=diff;S.rivalId=rivalOf(carId,rival);startRace();},
   // fast-forward simulation (no rendering)
   sim(sec){const n=Math.round(sec/DT);for(let k=0;k<n&&S.state!=='finish'&&S.state!=='menu';k++)simStep(DT);return {state:S.state,t:raceT,idx:car?.maxIdx,fin:T.finishIdx};},
