@@ -2,6 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<meta name="screen-orientation" content="landscape">
+<meta name="x5-orientation" content="landscape">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -37,10 +39,10 @@ kbd{display:inline-block;padding:1px 7px;border:1px solid rgba(255,255,255,.4);b
 body.inCab.touch #tilt{left:calc(var(--sl,0px) + 12px);bottom:auto;top:164px;transform:none;padding:4px 9px 8px;gap:5px}body.inCab.touch #tilt svg{width:58px}body.inCab.touch #tilt div{min-width:40px}body.inCab.touch #tilt b{font-size:21px}body.inCab.touch #tilt small,body.inCab.touch #tilt span{display:none}body.inCab:not(.touch) #tilt{left:24px;transform:none;bottom:34vh}
 #edge{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .18s}#edge.l,#edge.r{opacity:.55;background:linear-gradient(90deg,rgba(255,196,60,.75),rgba(255,196,60,0) 4%)}#edge.r{background:linear-gradient(270deg,rgba(255,196,60,.75),rgba(255,196,60,0) 4%)}
 #edge.l.hot{opacity:.95;background:linear-gradient(90deg,rgba(255,66,48,.8),rgba(255,66,48,0) 6%)}#edge.r.hot{opacity:.95;background:linear-gradient(270deg,rgba(255,66,48,.8),rgba(255,66,48,0) 6%)}
-body.crawl #countTip{top:auto;bottom:24px}body.crawl.touch:not(.portraitOk) #countTip{bottom:8px;font-size:11px;padding:4px 10px;max-width:42vw}
+body.crawl #countTip{top:auto;bottom:24px}body.crawl.touch #countTip{bottom:8px;font-size:11px;padding:4px 10px;max-width:42vw}
 body.crawl #hz{font-size:17px;font-weight:700;padding:4px 13px;background:rgba(14,20,26,.5)}body.crawl.touch #hz{top:104px;font-size:13px;padding:2px 10px}
 body.crawl #toast{top:27%;font-size:24px;letter-spacing:0}body.crawl #toast2{top:calc(27% + 34px);font-size:14px;font-weight:600}body.crawl.touch #toast{top:31%;font-size:16px}body.crawl.touch #toast2{top:calc(31% + 22px);font-size:11px}
-body.crawl.touch:not(.portraitOk) #tilt{left:calc(var(--sl,0px) + 12px);bottom:auto;top:164px;transform:none;padding:4px 9px 8px;gap:5px}body.crawl.touch:not(.portraitOk) #tilt svg{width:58px}body.crawl.touch:not(.portraitOk) #tilt div{min-width:40px}body.crawl.touch:not(.portraitOk) #tilt b{font-size:21px}body.crawl.touch:not(.portraitOk) #tilt small,body.crawl.touch:not(.portraitOk) #tilt span{display:none}
+body.crawl.touch #tilt{left:calc(var(--sl,0px) + 12px);bottom:auto;top:164px;transform:none;padding:4px 9px 8px;gap:5px}body.crawl.touch #tilt svg{width:58px}body.crawl.touch #tilt div{min-width:40px}body.crawl.touch #tilt b{font-size:21px}body.crawl.touch #tilt small,body.crawl.touch #tilt span{display:none}
 body.crawl:not(.touch) #tilt{left:24px;transform:none;bottom:auto;top:264px;padding:6px 14px 10px}body.crawl:not(.touch) #tilt svg{width:96px}body.crawl:not(.touch) #tilt div{min-width:70px}body.crawl:not(.touch) #tilt b{font-size:28px}
 #hz{position:absolute;left:50%;top:164px;transform:translateX(-50%);font-size:24px;font-weight:900;padding:6px 18px;border-radius:10px;background:rgba(20,12,4,.62);color:#ffd84a;white-space:nowrap;display:none}
 #cpTxt{position:absolute;left:50%;top:138px;white-space:nowrap;transform:translateX(-50%);font-size:12px;opacity:.8;letter-spacing:.1em}
@@ -124,10 +126,10 @@ body.autogas:not(.crawl) #tBrake{right:calc(max(14px,env(safe-area-inset-right))
 #vTag{position:absolute;left:226px;top:22px;font-size:17px;font-weight:800;padding:6px 14px;border-radius:8px;background:rgba(0,0,0,.6);white-space:nowrap;opacity:0;transition:opacity .25s}#vTag.on{opacity:1;transition:none}
 body.touch #vTag{left:142px;top:62px;font-size:14px;padding:4px 10px}@media (max-width:780px){body.touch #vTag{top:118px}}
 #vFade{position:fixed;inset:0;background:#0b0f13;opacity:0;pointer-events:none}
-#rotate{display:none;position:fixed;inset:0;background:rgba(6,10,18,.94);z-index:50;flex-direction:column;align-items:center;justify-content:center;font-size:20px;font-weight:800;text-align:center;pointer-events:auto;gap:14px}
+#rotate{display:none;position:fixed;inset:0;background:#060a12;z-index:2147483000;flex-direction:column;align-items:center;justify-content:center;font-size:20px;font-weight:800;text-align:center;pointer-events:auto;gap:14px}
 #rotate .ph{font-size:64px;animation:rot 1.6s ease-in-out infinite}
 @keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
-@media (orientation:portrait){body.touch.racing:not(.portraitOk) #rotate{display:flex}}
+@media (max-aspect-ratio:1/1){body.touch #rotate{display:flex}}
 body.touch #mm{width:120px;height:120px;left:10px;top:10px}
 body.touch #spd{right:max(16px,env(safe-area-inset-right));bottom:auto;top:10px}
 body.touch #spd b{font-size:62px}body.touch #spd span{font-size:15px}
@@ -164,14 +166,14 @@ body.touch #countTip{font-size:12px;top:56%}
 #menu,.page{position:fixed;top:0;left:0;width:100%;height:100vh;height:100dvh;display:none;background:var(--coal);color:var(--snow);overflow:hidden;word-break:keep-all}
 :where(#menu,.page) button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #menu :focus-visible,.page :focus-visible,.page input:focus-visible+*{outline:3px solid var(--snow);outline-offset:3px}
-:root{--ver:"v3.8"} /* 업데이트 번호: 새 버전마다 여기만 바꿈 (버전 보관 폴더, 업데이트 기록.md와 같은 번호) */
+:root{--ver:"v3.12"} /* 업데이트 번호: 새 버전마다 여기만 바꿈 (버전 보관 폴더, 업데이트 기록.md와 같은 번호) */
 .ver::after{content:var(--ver)}.ver{font-size:14px;font-weight:700;letter-spacing:.03em;color:#fff;opacity:.6;text-shadow:0 1px 3px rgba(0,0,0,.8);pointer-events:none}
 #mTop .ver{margin-left:auto;align-self:flex-start;height:48px;line-height:48px;padding-right:10px}#pause .ver{margin-top:22px;text-align:center}
 #menu.on{display:grid;grid-template:"top" auto "car" minmax(0,1fr) "act" auto/minmax(0,1fr)}
 /* moonlit peaks. The summit is placed from its spot in the picture (66.5%, 32.5%), so it always rises beside the title */
 #mBg{--h:1vh;position:absolute;inset:0;overflow:hidden}
 @supports (height:1dvh){#mBg{--h:1dvh}}
-#mBg::before{content:"";position:absolute;--w:max(67.5*var(--h),118vw);width:var(--w);aspect-ratio:9/16;left:calc(74.5vw - .665*var(--w));top:calc(var(--pt) + max(25.4*var(--h) - 64px,44px) - .578*var(--w));background:url(assets/night_tall.webp) 0 0/100% 100% no-repeat}
+#mBg::before{content:"";position:absolute}
 #mTop{grid-area:top;position:relative;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:calc(var(--pt) + clamp(8px,2.5vh,22px)) calc(var(--pr) + 10px) 0 calc(var(--pl) + 20px);pointer-events:none}
 #setBtn{pointer-events:auto;margin-top:-6px}
 #mTop h1{flex:none;width:min(67vw,34.5vh,340px);line-height:0}
@@ -189,7 +191,7 @@ body.touch #countTip{font-size:12px;top:56%}
 #carBtn span{position:absolute;right:calc(var(--pr) + 20px);top:0;display:flex;align-items:center;gap:5px;height:40px;padding:0 10px 0 14px;border-radius:5px;background:rgba(18,23,29,.74);box-shadow:inset 0 0 0 1.5px #6b7a88;font-size:15px;font-weight:700}
 #carBtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}#carBtn:active span{background:#3a2f1a;box-shadow:inset 0 0 0 1.5px var(--amber)}
 #menu #carBtn:focus-visible{outline-offset:-4px}
-@media (orientation:landscape){#carBtn span{right:auto;left:calc(var(--pl) + clamp(16px,3vw,44px));top:auto;bottom:calc(var(--pb) + clamp(12px,5vh,50px))}}
+#carBtn span{right:auto;left:calc(var(--pl) + clamp(16px,3vw,44px));top:auto;bottom:calc(var(--pb) + clamp(12px,5vh,50px))}
 #settings .seg{display:block;padding:12px 0 14px;border-bottom:1px solid var(--line)}
 #settings .seg>b{display:block;font-size:17px;font-weight:800}#settings .seg>small{display:block;margin-top:2px;font-size:13px;line-height:1.5;color:var(--ice)}
 #settings .seg>div{display:flex;gap:8px;margin-top:10px}
@@ -197,7 +199,7 @@ body.touch #countTip{font-size:12px;top:56%}
 #settings .seg button[aria-checked="true"]{background:var(--amber);border-color:var(--amber);color:var(--ink)}
 #settings .seg button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #settings .credit{margin:22px 4px 6px;font-size:12px;line-height:1.55;color:var(--ice)}#settings .credit a{color:var(--ice);text-decoration:underline}
-#mName{height:1.12em}#mName[data-car=raptor]{font-size:min(8.5vw,6.4vh,40px)}@media (orientation:landscape){#mName[data-car=raptor]{font-size:min(3.1vw,8.5vh,36px)}}
+#mName{height:1.12em}#mName[data-car=raptor]{font-size:min(8.5vw,6.4vh,40px)}#mName[data-car=raptor]{font-size:min(3.1vw,8.5vh,36px)}
 #mAct{grid-area:act;position:relative;z-index:2;padding:0 calc(var(--pr) + 20px) calc(var(--pb) + clamp(8px,2.2vh,20px)) calc(var(--pl) + 20px)}
 #mName{font-family:var(--cond);font-size:clamp(27px,min(10.4vw,6.4vh),46px);font-weight:800;font-stretch:condensed;letter-spacing:-.01em;line-height:1.05;white-space:nowrap}
 #mSum{font-size:clamp(14px,4vw,17px);line-height:1.45;color:var(--ice);margin:clamp(1px,.6vh,6px) 0 clamp(8px,1.8vh,18px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -265,7 +267,7 @@ body.touch.tutDemo #dGauge{bottom:calc(env(safe-area-inset-bottom,0px) + 66px)!i
 #fRank button{height:42px;padding:0 14px;border:0;border-radius:5px;background:#ffb02e;color:#1c1300;font:inherit;font-weight:800;cursor:pointer}
 #fRank button.link{height:auto;padding:2px 4px;background:none;color:#ffb02e;text-decoration:underline;font-weight:700}
 #setupBtn{display:block;width:100%;height:48px;margin-top:0;border:1.5px solid var(--line);border-radius:5px;background:rgba(18,23,29,.5);font-size:16px;font-weight:700}
-@media (orientation:landscape){
+
   #menu.on{grid-template:"top top" auto "car act" minmax(0,1fr)/minmax(0,1.75fr) minmax(250px,1fr)}
   #mBg::before{inset:0;width:auto;aspect-ratio:auto;background:url(assets/night_wide.webp) 40% 30%/cover no-repeat}
   #mBg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,23,29,0) 48%,rgba(18,23,29,.82) 74%)}
@@ -273,7 +275,7 @@ body.touch.tutDemo #dGauge{bottom:calc(env(safe-area-inset-bottom,0px) + 66px)!i
   #mTop{padding-left:calc(var(--pl) + clamp(16px,3vw,44px));padding-right:calc(var(--pr) + clamp(8px,3vw,44px));padding-top:calc(var(--pt) + clamp(6px,3vh,30px))}
   #mTop h1{width:clamp(210px,min(30vw,46vh),380px)}
   #mName{font-size:clamp(25px,3.5vw,52px)}#mSum{white-space:normal}
-}
+
 /* inner pages */
 .page.on{display:flex;flex-direction:column}
 .page header{flex:none;display:flex;align-items:center;gap:4px;padding:calc(var(--pt) + 6px) calc(var(--pr) + 12px) 6px calc(var(--pl) + 8px);border-bottom:1px solid var(--line)}
@@ -336,11 +338,11 @@ body.touch.tutDemo #dGauge{bottom:calc(env(safe-area-inset-bottom,0px) + 66px)!i
 #cars footer{grid-area:foot;border-top:0;padding-top:9px}
 #carOk{display:block;width:100%;max-width:760px;margin:0 auto;height:54px;border:0;border-radius:5px;background:var(--amber);color:var(--ink);font-size:19px;font-weight:900}
 @media (max-height:600px){#cars header{padding-bottom:0;padding-top:var(--pt)}#cKo{margin-bottom:3px}#cMore{height:44px;margin:-2px 0 -8px}.cT{height:62px}.cT img{height:46px}#carOk{height:50px}}
-@media (orientation:landscape){
+
   #cars.on{grid-template:"head head" auto "pic txt" minmax(0,1fr) "strip foot" auto/minmax(0,1.35fr) minmax(270px,1fr)}
   #cTxt{overflow-y:auto;padding-top:10px;padding-left:18px}#cStrip{padding-top:8px;padding-bottom:calc(var(--pb) + 10px);padding-right:12px}#cars footer{align-self:end;padding-left:18px}#cPic::after{display:none}
   #cName{font-size:clamp(25px,3.4vw,42px)}
-}
+
 .note{font-size:13px;line-height:1.5;color:var(--ice);margin-top:8px;text-wrap:pretty}
 .sw,.go{display:flex;width:100%;align-items:center;justify-content:space-between;gap:18px;min-height:72px;padding:12px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
 .sw b,.go b{display:block;font-size:17px;font-weight:800}.sw small,.go small{display:block;font-size:13px;line-height:1.5;color:var(--ice);margin-top:2px}
@@ -357,34 +359,185 @@ body.touch.tutDemo #dGauge{bottom:calc(env(safe-area-inset-bottom,0px) + 66px)!i
 @media (min-width:700px){.stack.two{grid-template-columns:1fr 1fr}#tips .cols{columns:2;column-gap:40px}#tips .cols section{break-inside:avoid}}
 @media (prefers-reduced-motion:reduce){#menu *,.page *{transition:none!important}}
 #rotate button{margin-top:10px;min-height:48px;padding:0 22px;border-radius:5px;border:1.5px solid #6b7a88;background:none;color:#fff;font-family:inherit;font-size:16px;font-weight:700}
-/* portrait driving, for phones that cannot turn the screen */
-@media (orientation:portrait){
-  body.touch.portraitOk #timeBox{top:142px}body.touch.portraitOk #prog{top:218px;width:60vw}body.touch.portraitOk #cpTxt{top:231px}body.touch.portraitOk #hz{top:252px}
-  body.touch.portraitOk #coach{top:292px;width:56vw}body.touch.portraitOk #tSteer{width:42vw}body.touch.portraitOk #tSteer svg{width:17vw}
-  body.touch.portraitOk #tBrake{right:calc(max(12px,env(safe-area-inset-right)) + 70px);width:84px;height:84px}body.touch.portraitOk.autogas:not(.crawl) #tDrift{width:96px;height:96px}body.touch.portraitOk.autogas:not(.crawl) #tBrake{right:calc(max(14px,env(safe-area-inset-right)) + 106px)}body.touch.portraitOk #tGas{right:12px;width:58px}
-  body.touch.portraitOk #dGauge,body.touch.portraitOk #tilt{bottom:236px;width:auto;min-width:200px}
-}
 .page header .icon:focus-visible{outline-offset:-5px}
 #tips .cols{margin-top:24px}#tips .cols section{padding-bottom:20px}#tips .cols h3{margin-top:0}
+/* ===== v3.9 home: title + 러쉬 준비 ===== */
+:root{--navy:#0e1f40;--lime:#c9f23d;--panel:rgba(10,24,52,.94)}#menu{background:#0b1730}
+#menu.on{display:block}
+#hTitle,#hReady{position:absolute;inset:0;transition:opacity .28s ease,visibility .28s}
+#menu.hT #hReady,#menu.hR #hTitle{opacity:0;visibility:hidden}
+#menu.guard #hTitle,#menu.guard #hReady{pointer-events:none}
+@media (prefers-reduced-motion:reduce){#hTitle,#hReady{transition:none}}
+#menu .ver{opacity:.55}
+/* title */
+#hTitle{overflow:hidden;background:#0b1730 url(assets/home_title.webp) 62% 50%/cover no-repeat}
+#hTitle::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,18,40,.38),rgba(8,18,40,0) 48%);pointer-events:none}
+.tLogo{position:absolute;z-index:1;left:calc(var(--pl) + 7vw);top:calc(var(--pt) + 11vh);width:clamp(230px,min(43vw,66vh),760px);margin:0;line-height:0;pointer-events:none}
+.tLogo img{width:100%;height:auto;filter:drop-shadow(0 6px 18px rgba(0,10,30,.45))}
+#hTitle .ver{position:absolute;z-index:1;left:calc(var(--pl) + 14px);bottom:calc(var(--pb) + 8px)}
+/* white skewed buttons with snow piled on top. The snow and the white shape are pictures on the real button and take no clicks */
+.snow{--sk:14px;--cap:16px;position:relative;z-index:1;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:.35em;border:0;background:none;color:var(--navy);font-family:"Arial Black","Segoe UI Black","Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-weight:900;font-style:italic;letter-spacing:.01em;filter:drop-shadow(0 6px 14px rgba(0,8,26,.45));touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.snow::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#fff,#e6eef6);clip-path:polygon(var(--sk) 0,100% 0,calc(100% - var(--sk)) 100%,0 100%);pointer-events:none}
+.snow::before{content:"";position:absolute;z-index:2;left:calc(var(--sk) * .55);right:calc(var(--sk) * -.1);top:calc(var(--cap) * -.5);height:var(--cap);background:url(assets/home_snow.webp) 0 0/100% 100% no-repeat;pointer-events:none}
+.snow>*{position:relative;z-index:1}
+.snow svg{flex:none;width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.snow:active:not(:disabled){transform:translateY(1px)}
+#menu .snow:focus-visible{outline:3px solid var(--lime);outline-offset:5px}
+#loginBtn{position:absolute;z-index:2;top:calc(var(--pt) + clamp(10px,2.6vh,26px));right:calc(var(--pr) + clamp(12px,2.6vw,40px));--sk:10px;--cap:13px;min-width:132px;max-width:min(60vw,320px);height:clamp(46px,7.2vh,60px);padding:0 22px 0 18px;font-size:clamp(17px,2.6vh,22px)}
+#loginBtn svg{width:1.3em;height:1.3em;stroke-width:2.4}
+#loginTxt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:.1em}
+#readyBtn{position:absolute;z-index:2;left:50%;bottom:calc(var(--pb) + clamp(18px,6vh,64px));transform:translateX(-50%);width:min(56vw,880px,calc(100vw - 40px));height:clamp(62px,14vh,118px);--sk:clamp(14px,2.2vw,34px);--cap:clamp(22px,4.2vh,40px);font-size:clamp(26px,min(5.4vw,7vh),66px)}
+#readyBtn:active{transform:translateX(-50%) translateY(1px)}
+#readyBtn .dbl{width:.85em;height:.85em;stroke-width:3.6}
+/* 러쉬 준비 */
+#hReady{display:grid;grid-template:"top top" auto "car act" minmax(0,1fr)/minmax(0,55fr) minmax(330px,45fr);overflow:hidden}
+#hReady::before{content:"";position:absolute;z-index:1;top:0;bottom:0;right:0;left:calc(55% - clamp(40px,7vw,130px));background:var(--panel);clip-path:polygon(clamp(60px,9vw,160px) 0,100% 0,100% 100%,0 100%);pointer-events:none}
+#hReady #mBg{position:absolute;inset:0;--bw:calc(100vh * 1.052);background:linear-gradient(90deg,rgba(11,23,48,0) 64%,#0b1730) 0 0/var(--bw) 100% no-repeat,#0b1730 url(assets/home_ready.webp) 0 0/var(--bw) 100% no-repeat}
+@supports (height:1dvh){#hReady #mBg{--bw:calc(100dvh * 1.052)}}
+#hReady #mBg::before,#hReady #mBg::after{display:none}
+#hReady #mTop{grid-area:top;position:relative;z-index:3;display:flex;align-items:center;gap:clamp(4px,1vw,12px);padding:calc(var(--pt) + clamp(4px,1.6vh,16px)) calc(var(--pr) + clamp(8px,2vw,30px)) 0 calc(var(--pl) + clamp(4px,1.4vw,22px));pointer-events:auto}
+#hReady .sLogo{height:clamp(38px,8.4vh,74px);width:auto;padding-left:clamp(8px,1.2vw,16px);margin-left:2px;border-left:2px solid rgba(255,255,255,.55);transform:skewX(-8deg)}
+#hReady #mTop .ver{margin-left:auto;height:auto;line-height:1;align-self:center}
+#hReady .hb,#hReady #rankBtn{flex:none!important;height:auto;border:0;border-radius:0;background:none}#hReady #rankBtn svg{stroke:currentColor}
+#hReady .hb{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border:0;background:none;color:#fff;font-size:clamp(15px,2.2vh,19px);font-weight:800;white-space:nowrap}
+#hReady .hb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#whoTxt{max-width:9em;overflow:hidden;text-overflow:ellipsis}
+#hReady #mCar{grid-area:car;position:relative;z-index:2;display:flex;flex-direction:column;container-type:normal;min-height:0}
+#mStage{position:relative;flex:1;min-height:0;container-type:size}
+#hReady #mName{position:relative;z-index:1;flex:none;height:auto;padding:0 8px calc(var(--pb) + clamp(10px,4vh,40px)) calc(var(--pl) + clamp(16px,5vw,80px));font-family:"Arial Black","Segoe UI Black",sans-serif;font-weight:900;font-style:italic;font-stretch:normal;font-size:clamp(22px,min(4.2vw,7vh),60px);letter-spacing:.005em;line-height:1.1;color:#fff;text-shadow:0 3px 14px rgba(0,8,26,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hReady #mAct{grid-area:act;position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,2.4vh,22px);min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:clamp(4px,2vh,20px) calc(var(--pr) + clamp(16px,3vw,48px)) calc(var(--pb) + clamp(12px,4vh,40px)) clamp(8px,1.6vw,26px);outline:0}
+#rdyH{margin:0 0 clamp(0px,1vh,10px) clamp(10px,2vw,30px);font-family:"Arial Black","Segoe UI Black","Malgun Gothic",sans-serif;font-weight:900;font-style:italic;font-size:clamp(24px,min(3.6vw,6.4vh),56px);line-height:1.1;color:#fff;text-shadow:0 -2px 0 rgba(200,226,255,.55),0 4px 14px rgba(0,0,0,.4)}
+#hReady .rows{display:grid;gap:clamp(12px,2.6vh,24px)}
+#hReady .row,#hReady #techBtn{--sk:clamp(12px,1.6vw,22px);--cap:clamp(11px,2vh,17px);display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:0 clamp(8px,1vw,14px);width:100%;height:clamp(48px,9.4vh,80px);min-height:44px;padding:0 calc(var(--sk) + 12px) 0 calc(var(--sk) + 10px);border:0;border-radius:0;background:none;text-align:left;font-size:clamp(15px,min(1.9vw,3vh),24px);white-space:nowrap}
+#hReady .row svg{fill:none;stroke:currentColor}
+#hReady .row .ic{width:1.9em;height:1.45em;padding-right:clamp(6px,.8vw,12px);border-right:2px solid var(--navy);stroke-width:2}
+#hReady .row b{font-weight:900}
+#hReady .row span{justify-self:end;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:.88em}
+#hReady .row .chev{width:1.05em;height:1.05em;stroke-width:3.2}
+#hReady #goBtn{--sk:clamp(16px,2.2vw,30px);--cap:clamp(18px,3.6vh,34px);width:100%;height:clamp(58px,12vh,104px);margin-top:clamp(2px,1vh,10px);border-radius:0;background:none;color:var(--navy);font-size:clamp(26px,min(3.8vw,6.6vh),54px);letter-spacing:.02em;overflow:visible;transition:none}
+#hReady #goBtn:disabled{color:#4d5f7e;cursor:progress}
+#hReady #goBtn:disabled::after{background:#c9d4e0}
+#hReady #goBtn i{position:absolute;z-index:0;left:0;top:0;bottom:0;background:rgba(14,31,64,.2);clip-path:polygon(var(--sk) 0,100% 0,calc(100% - var(--sk)) 100%,0 100%)}
+#hReady #goBtn:disabled .dbl{display:none}
+#hReady #goBtn kbd{margin-left:10px;border-color:rgba(14,31,64,.45);color:var(--navy);font-style:normal}
+#hReady #goBtn:disabled span{font-size:clamp(16px,2.4vh,20px)}
+#setupBtn[hidden],#carBtn[hidden]{display:none!important}
+/* short landscape phones */
+@media (max-height:500px){
+  #hReady #mAct{gap:8px;justify-content:flex-start;padding-top:4px}
+  #hReady .rows{gap:9px}
+  #hReady .row,#hReady #techBtn{height:44px;--cap:10px}
+  #rdyH{font-size:22px;margin-bottom:0}
+  #hReady #goBtn{height:54px;font-size:26px;margin-top:4px}
+  #hReady .sLogo{height:34px}#hReady #mTop{padding-top:calc(var(--pt) + 2px)}
+}
+/* setup page opened on one part */
+/* sound on/off */
+.snd{flex:none;display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:rgba(8,18,40,.45);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35);touch-action:manipulation}
+.snd svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.snd .spk{fill:currentColor}.snd .x{display:none}
+.snd[aria-pressed=false] .wv{display:none}.snd[aria-pressed=false] .x{display:inline}.snd[aria-pressed=false]{color:#b8c4d6}
+#menu .snd:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+#sndT{position:absolute;z-index:2;top:calc(var(--pt) + clamp(10px,2.6vh,26px));left:calc(var(--pl) + clamp(12px,2.6vw,40px))}
+#hReady #sndR{background:none;box-shadow:none}
+#setup[data-only=course] fieldset:not(#fsCourse){display:none}
+#setup[data-only=mode] #fsCourse,#setup[data-only=mode] #fsCar{display:none}
+/* driver name dialog, over the title */
+#login.on{display:flex;align-items:center;justify-content:center;z-index:40;background:rgba(5,12,28,.72);padding:calc(var(--pt) + 12px) calc(var(--pr) + 16px) calc(var(--pb) + 12px) calc(var(--pl) + 16px);overflow-y:auto}
+.lgCard{width:min(440px,100%);padding:22px 22px 18px;border-radius:6px;background:#10224a;box-shadow:0 18px 50px rgba(0,0,0,.5),inset 0 0 0 1.5px rgba(255,255,255,.12)}
+.lgCard h2{font-size:22px;font-weight:900;margin:0 0 6px}
+.lgNote{font-size:14px;line-height:1.5;color:var(--ice);margin:0 0 14px}
+.lgCard label{display:block;font-size:14px;font-weight:800;margin-bottom:6px}
+#lgIn{display:block;width:100%;height:50px;padding:0 12px;border-radius:5px;border:1.5px solid #4a5d80;background:#0a1735;color:#fff;font:inherit;font-size:18px}
+#login input:focus-visible+*{outline:0}#lgIn:focus{outline:2px solid var(--lime);outline-offset:1px;border-color:transparent}
+#lgWarn{margin:10px 0 0;font-size:13.5px;line-height:1.5;color:#ffe2a8}
+#lgMsg{min-height:1.5em;margin:6px 0 0;font-size:14px;line-height:1.5}#lgMsg.err{color:#ffb39a}#lgMsg.ok{color:#9be3b4}
+.lgBtns{display:flex;gap:10px;margin-top:12px}.lgBtns button{flex:1;height:50px;border-radius:5px;font:inherit;font-size:17px;font-weight:800;cursor:pointer}
+#lgCancel{border:1.5px solid #6b7a98;background:none;color:#fff}#lgSave{border:0;background:#f4f8fb;color:var(--navy)}#lgSave:disabled{opacity:.6;cursor:progress}
+/* messages beside the road (v3.11): left column under the minimap, hazard warning on the right on phones */
+#hud #toast,#hud #toast2{left:24px!important;right:auto!important;transform:none!important;text-align:left;letter-spacing:0;
+  max-width:min(34vw,420px);padding:3px 12px;border-radius:6px;background:rgba(8,14,24,.58);border-left:3px solid currentColor}
+#hud #toast{top:276px!important;font-size:26px!important;white-space:nowrap}
+#hud #toast2{top:322px!important;font-size:15px!important;white-space:normal;color:#e8eef5;border-left-color:rgba(255,255,255,.35)}
+#hud #toast:empty,#hud #toast2:empty{visibility:hidden}
+#hud #hz{left:24px!important;right:auto!important;top:226px!important;transform:none!important;font-size:19px!important;padding:4px 12px!important;max-width:34vw;white-space:normal}
+body.touch #hud #toast,body.touch #hud #toast2{left:calc(var(--sl,0px) + max(10px,env(safe-area-inset-left)))!important;max-width:30vw}
+body.touch #hud #toast{top:140px!important;font-size:19px!important;padding:2px 9px}
+body.touch #hud #toast2{top:174px!important;font-size:12px!important;padding:2px 9px}
+body.touch #hud #hz{left:auto!important;right:max(16px,env(safe-area-inset-right))!important;top:110px!important;font-size:14px!important;padding:3px 10px!important;max-width:28vw}
+/* rock crawl and cockpit views keep the tilt meter on the left, so the messages move to the right there */
+body.touch.crawl #hud #toast,body.touch.crawl #hud #toast2,body.touch.inCab #hud #toast,body.touch.inCab #hud #toast2{left:auto!important;right:max(16px,env(safe-area-inset-right))!important;text-align:right;border-left:0;border-right:3px solid currentColor}
+body.touch.crawl #hud #toast,body.touch.inCab #hud #toast{top:150px!important}
+body.touch.crawl #hud #toast2,body.touch.inCab #hud #toast2{top:184px!important;border-right-color:rgba(255,255,255,.35)}
+body.inCab:not(.touch) #hud #toast,body.inCab:not(.touch) #hud #toast2,body.inCab:not(.touch) #hud #hz{left:auto!important;right:24px!important;text-align:right}
+/* v3.12 title effects */
+#fxBack,#fxFront{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+#fxBack{z-index:0}#fxFront{z-index:40}
+#hTitle .tl{--d:40px;position:absolute;z-index:0;display:none;width:var(--d);height:var(--d);margin:calc(var(--d) / -2) 0 0 calc(var(--d) / -2);border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,72,52,.62),rgba(255,40,28,.24) 48%,rgba(255,30,20,0));mix-blend-mode:screen;opacity:.5;animation:tlGlow 4s ease-in-out infinite alternate}
+#hTitle .tl.on{display:block}
+#hTitle .tl+.tl{animation-duration:4.7s;animation-delay:-1.6s}
+@keyframes tlGlow{from{opacity:.38}to{opacity:.82}}
+#menu.fxOff #hTitle .tl{animation-play-state:paused}
+#readyBtn.puff::before{transform:scaleY(.55);transform-origin:50% 100%;transition:transform .12s ease-out}
+@media (prefers-reduced-motion:reduce){#hTitle .tl{animation:none;opacity:.6}#readyBtn.puff::before{transform:none}}
+/* slim buttons (v3.12) */
+#readyBtn{width:min(30vw,460px);height:clamp(44px,8vh,64px);--sk:clamp(10px,1.6vw,22px);--cap:clamp(12px,2.4vh,22px);font-size:clamp(18px,min(2.8vw,4.2vh),34px)}
+#loginBtn{height:clamp(36px,5.2vh,44px);min-width:104px;padding:0 16px 0 14px;font-size:clamp(14px,2vh,17px)}
+#hReady{grid-template-columns:minmax(0,64fr) minmax(290px,36fr)}
+#hReady::before{left:calc(64% - clamp(40px,7vw,130px))}
+body.touch #hReady{grid-template-columns:minmax(0,60fr) minmax(300px,40fr)}
+body.touch #hReady::before{left:calc(60% - clamp(40px,7vw,130px))}
+#hReady #mAct{padding-right:calc(var(--pr) + clamp(10px,2.2vw,40px));padding-left:clamp(14px,2.4vw,40px)}
+#hReady .rows{gap:clamp(8px,1.6vh,14px)}
+#hReady .row,#hReady #techBtn{height:clamp(38px,6.2vh,52px);--sk:clamp(10px,1.2vw,16px);--cap:clamp(8px,1.3vh,12px);font-size:clamp(13px,min(1.4vw,2.3vh),17px)}
+#hReady .row span{max-width:100%}
+#rdyH{font-size:clamp(20px,min(2.5vw,4.6vh),38px)}
+/* 출발: a little taller and larger than the rows, a soft lime glow and lime arrows */
+#hReady #goBtn{height:clamp(46px,8.2vh,68px);margin-top:clamp(6px,1.6vh,14px);--sk:clamp(12px,1.6vw,22px);--cap:clamp(12px,2.2vh,20px);font-size:clamp(20px,min(2.6vw,4.6vh),36px)}
+#hReady #goBtn:not(:disabled){filter:drop-shadow(0 0 10px rgba(201,242,61,.42)) drop-shadow(0 6px 14px rgba(0,8,26,.45))}
+#hReady #goBtn:not(:disabled) .dbl{color:#5f8f00}
+@media (prefers-reduced-motion:no-preference){#hReady #goBtn:not(:disabled):hover{filter:drop-shadow(0 0 14px rgba(201,242,61,.6)) drop-shadow(0 6px 14px rgba(0,8,26,.45))}}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 
 <!-- MENU: main screen -->
-<div id="menu" class="on">
-  <div id="mBg"></div>
-  <div id="mTop">
-    <h1 aria-label="ALPINE RUSH"><svg class="two" viewBox="0 -1 176 90" aria-hidden="true"><g transform="translate(14 0) skewX(-9)" fill-rule="evenodd"><g><path d="M0 40 11 0H21L32 40H22.500L20.600 32H11.400L9.500 40ZM13.200 24.500H18.800L16 11Z"/><path transform="translate(35)" d="M0 0H9.500V31.500H21V40H0Z"/><path transform="translate(60)" d="M0 0H17Q27 0 27 9V17Q27 26 17 26H9.500V40H0ZM9.500 8V18.500H15Q17.500 18.500 17.500 16V10.500Q17.500 8 15 8Z"/><path transform="translate(91)" d="M0 0H9.500V40H0Z"/><path transform="translate(105)" d="M0 0H8.500L20 22V0H29V40H20.500L9 18V40H0Z"/><path transform="translate(138.500)" d="M0 0H21V8.300H9.500V15.500H19.500V23.500H9.500V31.700H21V40H0Z"/></g><g transform="translate(0 47)"><path d="M0 0H17Q27 0 27 9V16Q27 22.500 22 24.500L28.500 40H18.500L13 26H9.500V40H0ZM9.500 8V18.500H15Q17.500 18.500 17.500 16V10.500Q17.500 8 15 8Z"/><path transform="translate(32.500)" d="M0 0H9.500V28Q9.500 32 13.500 32 17.500 32 17.500 28V0H27V29Q27 40.500 13.500 40.500 0 40.500 0 29Z"/><path transform="translate(63.500)" d="M26 12H16.500V10.500Q16.500 8 13 8 9.500 8 9.500 11 9.500 13.500 13 14.500L18 16.300Q26.300 19 26.300 28 26.300 40.500 13 40.500 0 40.500 0 29V27H9.500V29Q9.500 32.300 13 32.300 16.800 32.300 16.800 29 16.800 26 13 24.800L8.500 23.300Q0 20.300 0 11.500 0-.5 13-.5 26-.5 26 11Z"/><path transform="translate(94)" d="M0 0H9.500V15H18.500V0H28V40H18.500V23.500H9.500V40H0Z"/></g></g></svg><svg class="one" viewBox="0 -1 317 43" aria-hidden="true"><g transform="translate(7 0) skewX(-9)" fill-rule="evenodd"><path d="M0 40 11 0H21L32 40H22.500L20.600 32H11.400L9.500 40ZM13.200 24.500H18.800L16 11Z"/><path transform="translate(35)" d="M0 0H9.500V31.500H21V40H0Z"/><path transform="translate(60)" d="M0 0H17Q27 0 27 9V17Q27 26 17 26H9.500V40H0ZM9.500 8V18.500H15Q17.500 18.500 17.500 16V10.500Q17.500 8 15 8Z"/><path transform="translate(91)" d="M0 0H9.500V40H0Z"/><path transform="translate(105)" d="M0 0H8.500L20 22V0H29V40H20.500L9 18V40H0Z"/><path transform="translate(138.500)" d="M0 0H21V8.300H9.500V15.500H19.500V23.500H9.500V31.700H21V40H0Z"/><g transform="translate(176)"><path d="M0 0H17Q27 0 27 9V16Q27 22.500 22 24.500L28.500 40H18.500L13 26H9.500V40H0ZM9.500 8V18.500H15Q17.500 18.500 17.500 16V10.500Q17.500 8 15 8Z"/><path transform="translate(32.500)" d="M0 0H9.500V28Q9.500 32 13.500 32 17.500 32 17.500 28V0H27V29Q27 40.500 13.500 40.500 0 40.500 0 29Z"/><path transform="translate(63.500)" d="M26 12H16.500V10.500Q16.500 8 13 8 9.500 8 9.500 11 9.500 13.500 13 14.500L18 16.300Q26.300 19 26.300 28 26.300 40.500 13 40.500 0 40.500 0 29V27H9.500V29Q9.500 32.300 13 32.300 16.800 32.300 16.800 29 16.800 26 13 24.800L8.500 23.300Q0 20.300 0 11.500 0-.5 13-.5 26-.5 26 11Z"/><path transform="translate(94)" d="M0 0H9.500V15H18.500V0H28V40H18.500V23.500H9.500V40H0Z"/></g></g></svg></h1>
-    <span class="ver"></span><button class="icon" id="setBtn" aria-label="환경설정"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg></button>
-  </div>
-  <div id="mCar"><img id="mImg" width="1672" height="941" alt="" draggable="false"><button id="carBtn" aria-label="차량 변경"><span>차량 변경<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></button></div>
-  <div id="mAct">
-    <div id="mName">DEFENDER OCTA</div>
-    <p id="mSum">설산 고갯길 · 타임어택</p>
-    <button id="goBtn" disabled><i id="goFill"></i><span id="goTxt" aria-live="polite">게임 불러오는 중</span><kbd>Enter</kbd></button>
-    <div id="mRow"><button id="setupBtn">레이스 설정</button><button id="techBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>주행 기술</button><button id="rankBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 20h8"/></svg>랭킹</button></div>
-  </div>
+<div id="menu" class="on hT">
+  <canvas id="fxFront" aria-hidden="true"></canvas>
+  <section id="hTitle" aria-label="ALPINE RUSH 타이틀">
+    <canvas id="fxBack" aria-hidden="true"></canvas><i class="tl" aria-hidden="true"></i><i class="tl" aria-hidden="true"></i>
+    <h1 class="tLogo"><img src="assets/home_logo.webp" width="725" height="300" alt="ALPINE RUSH" draggable="false"></h1>
+    <button id="sndT" class="snd" type="button" aria-pressed="true" aria-label="소리"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.500h3.500L12 5.500v13l-4.500-4H4z"/><path class="wv" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+    <button id="loginBtn" class="snow" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7"/></svg><span id="loginTxt">LOG IN</span></button>
+    <button id="readyBtn" class="snow" type="button"><span>GET READY</span><svg class="dbl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5l7 7-7 7M13 5l7 7-7 7"/></svg></button>
+    <span class="ver"></span>
+  </section>
+  <section id="hReady" aria-labelledby="rdyH">
+    <div id="mBg"></div>
+    <div id="mTop">
+      <button class="icon" id="homeBack" type="button" aria-label="타이틀로 돌아가기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <img class="sLogo" src="assets/home_logo.webp" width="725" height="300" alt="ALPINE RUSH" draggable="false">
+      <span class="ver"></span>
+      <button id="rankBtn" class="hb" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 20h8"/></svg><span>랭킹</span></button>
+      <button id="whoBtn" class="hb" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7"/></svg><span id="whoTxt">게스트</span></button>
+      <button id="sndR" class="snd" type="button" aria-pressed="true" aria-label="소리"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.500h3.500L12 5.500v13l-4.500-4H4z"/><path class="wv" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+      <button class="icon" id="setBtn" type="button" aria-label="환경설정"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg></button>
+    </div>
+    <div id="mCar"><div id="mStage"><img id="mImg" width="1672" height="941" alt="" draggable="false"></div><div id="mName">DEFENDER OCTA</div><button id="carBtn" type="button" hidden aria-label="차량 변경"></button></div>
+    <div id="mAct" tabindex="-1">
+      <h2 id="rdyH">러쉬 준비</h2>
+      <div class="rows">
+        <button class="row snow" id="rowCar" type="button"><svg class="ic" viewBox="0 0 32 24" aria-hidden="true"><path d="M4 15l3-7.500Q8 5 11 5h10q3 0 4 2.500L28 15M3 15h26v5H3zM7 20v2M25 20v2"/><circle cx="8.500" cy="17.500" r="1"/><circle cx="23.500" cy="17.500" r="1"/></svg><b>차종 선택</b><span id="vCar"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button class="row snow" id="rowCourse" type="button"><svg class="ic" viewBox="0 0 32 24" aria-hidden="true"><path d="M7 20c-3-3.600-4.500-6-4.500-8.200a4.500 4.500 0 0 1 9 0C11.500 14 10 16.400 7 20zM25 12c-2.400-2.800-3.600-4.700-3.600-6.400a3.600 3.600 0 0 1 7.200 0c0 1.700-1.200 3.600-3.600 6.400zM7 20h8q5 0 5-4t5-4"/><circle cx="7" cy="11.800" r="1.400"/><circle cx="25" cy="5.600" r="1.200"/></svg><b>코스 선택</b><span id="vCourse"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button class="row snow" id="rowMode" type="button"><svg class="ic" viewBox="0 0 32 24" aria-hidden="true"><path d="M6 23L10 2M10 2q5 3 9 0t9 0l-4 11q-4-3-9 0t-8 0"/><path d="M13.700 3.300l-1 4.400M18.500 6.500l-1 4.400M22 2.500l-1 4.200"/></svg><b>경기 방식</b><span id="vMode"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button class="row snow" id="techBtn" type="button"><svg class="ic" viewBox="0 0 32 24" aria-hidden="true"><circle cx="16" cy="12" r="10"/><path d="M13.500 7.500v9l7-4.500z"/></svg><b>주행 기술 보기</b><span id="vTech"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <p id="mSum" hidden></p><button id="setupBtn" type="button" hidden>레이스 설정</button>
+      <button id="goBtn" class="snow" type="button" disabled><i id="goFill"></i><span id="goTxt" aria-live="polite">게임 불러오는 중</span><svg class="dbl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5l7 7-7 7M13 5l7 7-7 7"/></svg><kbd>Enter</kbd></button>
+    </div>
+  </section>
 </div>
 <script>
 // show the chosen car at once, before the game module has finished loading
@@ -394,13 +547,26 @@ body.touch.tutDemo #dGauge{bottom:calc(env(safe-area-inset-bottom,0px) + 66px)!i
   setTimeout(function(){if(!window.__AR)document.getElementById('goTxt').textContent='인터넷 연결을 확인하고 새로고침하세요';},20000);})();
 </script>
 
+<!-- DRIVER NAME: nickname only -->
+<div id="login" class="page" role="dialog" aria-modal="true" aria-labelledby="loginH">
+  <form id="lgForm" class="lgCard" autocomplete="off" novalidate>
+    <h2 id="loginH">드라이버 이름</h2>
+    <p class="lgNote">계정이나 비밀번호 없이 이름만 정합니다. 이름 없이도 게스트로 달릴 수 있습니다.</p>
+    <label for="lgIn">드라이버 이름</label>
+    <input id="lgIn" maxlength="12" enterkeyhint="done" placeholder="한글·영문·숫자 2~12자" spellcheck="false" autocapitalize="off" autocomplete="off">
+    <p id="lgWarn">저장하면 기존 최고 기록과 이후 경기 기록이 이 이름으로 랭킹에 올라갑니다.</p>
+    <p id="lgMsg" aria-live="polite"></p>
+    <div class="lgBtns"><button type="button" class="back" id="lgCancel">취소</button><button type="submit" id="lgSave">저장</button></div>
+  </form>
+</div>
+
 <!-- RACE SETUP -->
 <div id="setup" class="page" role="dialog" aria-modal="true" aria-labelledby="setupH">
   <header><button class="icon back" aria-label="뒤로가기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="setupH">레이스 설정</h2></header>
   <div class="pBody"><div class="pIn">
-    <fieldset><legend>코스</legend><div class="stack" id="fCourse"></div><p class="note" id="courseNote" aria-live="polite"></p></fieldset>
-    <fieldset><legend>모드</legend><div class="seg" id="fMode"></div><p class="note" id="modeNote"></p></fieldset>
-    <fieldset><legend>내 차량</legend><button class="cRow" id="carRow"></button></fieldset>
+    <fieldset id="fsCourse"><legend>코스</legend><div class="stack" id="fCourse"></div><p class="note" id="courseNote" aria-live="polite"></p></fieldset>
+    <fieldset id="fsMode"><legend>경기 방식</legend><div class="seg" id="fMode"></div><p class="note" id="modeNote"></p></fieldset>
+    <fieldset id="fsCar"><legend>내 차량</legend><button class="cRow" id="carRow"></button></fieldset>
     <fieldset id="fsRival"><legend>상대 차량</legend><button class="cRow" id="rivalRow"></button></fieldset>
     <fieldset id="fsDiff"><legend>라이벌 난이도</legend><div class="seg" id="fDiff"></div></fieldset>
     <fieldset id="fsSec"><legend>연습 구간</legend><div class="stack two" id="fSec"></div></fieldset>
@@ -551,7 +717,7 @@ body.touch.tutDemo #dGauge{bottom:calc(env(safe-area-inset-bottom,0px) + 66px)!i
   </div>
 </div>
 
-<div id="rotate"><div class="ph">📱</div>휴대폰을 가로로 돌려주세요<small style="font-weight:400;opacity:.7;font-size:13px">가로로 돌리면 이어서 달릴 수 있습니다</small><button id="portraitBtn">세로 화면으로 계속</button></div>
+<div id="rotate" role="alert"><div class="ph">📱</div>휴대폰을 가로로 돌려주세요<small style="font-weight:400;opacity:.7;font-size:13px">ALPINE RUSH는 가로 화면으로만 즐길 수 있습니다</small></div>
 
 <div id="techEnd" role="dialog" aria-modal="true" aria-labelledby="teName"><div class="card">
   <h3 id="teName"></h3><p id="teLine"></p>
@@ -678,18 +844,6 @@ window.CAR_DEFS = {
     sound:{ cyl:6, idle:780, redline:6900, gearMax:[11,17,24,31,38,45,52], shiftTime:.1, refLo:1000, refHi:4000, res1:96, res2:290, h2:.65, noise:.45, uneven:0.16, jitter:.08, bleed:.4, dist:0.45, bassDb:3, cutBase:620, cutLoad:2700, gain:.92, turbo:0.8, bov:0.08, overrunTime:1.1, popRate:1.3, popChance:0.35, popGain:.11, shiftCrack:.08, rec:{ pitch:1.2, deep:0.15, roar:0.42, tone:1.3, drive:0.7 } },
     bot:{ iceCaution:.98, exitAccel:1.08 }
   },
-  ridge: {
-    id:'ridge', name:'RIDGE BEAR', ko:'리지 베어', short:'RIDGE', tag:'RALLY',
-    image:'assets/ridge_front.webp', photo:'assets/ridge_front.webp', hero:'assets/ridge_front_night.webp',
-    role:'험로 탐험차', plus:'진흙과 젖은 흙길을 힘 있게 통과', minus:'포장길에서 가속과 제동이 느림',
-    build:'rally6', // 사진을 보고 코드로 만든 모델 (BODY6·DETAIL6)
-    model:{ length:4.5, wheels:{ front:0.3111, rear:-0.3022, side:0.1889, r:0.1000, w:0.0667, spokes:10, lug:1.5 }, base:2.76 },
-    look:{ body:0x4b5443, trim:0x15181a, width:1.96, length:4.5, height:2.15 }, cam:{ h:.16, d:.25 },
-    phys:{ vmax:46, accel:8.7, brake:14, steerMax:.54, gripMul:{paved:.92, gravel:1.09, snow:1.09, ice:.98, dirt:1.2}, crash:13, wb:3.05, turn:.8, slide:{gravel:.85,dirt:.7}, catch:1.1,
-           trail:{ mud:.2, top:.95, rough:1.4, tip:.93, clear:.54, susp:1.5, steer:.95, pull:1.35 } },
-    sound:{ cyl:8, idle:620, redline:5600, gearMax:[9,15,21,27,33,39,46], shiftTime:.1, refLo:1000, refHi:4000, res1:66, res2:180, h2:.65, noise:.45, uneven:0.3, jitter:.08, bleed:.4, dist:0.6, bassDb:7, cutBase:620, cutLoad:2700, gain:.92, turbo:0.7, bov:0.08, overrunTime:1.1, popRate:1.3, popChance:0.25, popGain:.11, shiftCrack:.08, rec:{ pitch:0.8, deep:0.8, roar:0.5, tone:1, drive:0.9 } },
-    bot:{ iceCaution:.85, exitAccel:1.1, brakeEarly:.9 }
-  },
   ember: {
     id:'ember', name:'EMBER SCORPION', ko:'엠버 스콜피온', short:'EMBER', tag:'RALLY',
     image:'assets/ember_front.webp', photo:'assets/ember_front.webp', hero:'assets/ember_front_night.webp',
@@ -701,35 +855,11 @@ window.CAR_DEFS = {
            trail:{ mud:1.2, top:1.06, rough:1.3, tip:1.04, clear:.52, susp:1.5, steer:1.05, pull:1.15 } },
     sound:{ cyl:4, idle:900, redline:7600, gearMax:[10,16,22,29,36,43,50], shiftTime:.1, refLo:1000, refHi:4000, res1:104, res2:330, h2:.65, noise:.45, uneven:0.3, jitter:.08, bleed:.4, dist:0.8, bassDb:2, cutBase:620, cutLoad:2700, gain:.92, turbo:0.5, bov:0.08, overrunTime:1.1, popRate:1.3, popChance:0.8, popGain:.11, shiftCrack:.08, rec:{ pitch:1.3, deep:0.05, roar:0.75, tone:1.35, drive:1.2 } },
     bot:{ iceCaution:.78, exitAccel:1.12, brake:.92, slide:1.3 }
-  },
-  nord: {
-    id:'nord', name:'NORD WOLF', ko:'노르드 울프', short:'NORD', tag:'RALLY',
-    image:'assets/nord_front.webp', photo:'assets/nord_front.webp', hero:'assets/nord_front_night.webp',
-    role:'랠리 세단', plus:'자갈 코너를 흘려도 속도가 남음', minus:'빙판에서는 일찍 감속해야 함',
-    build:'rally6', // 사진을 보고 코드로 만든 모델 (BODY6·DETAIL6)
-    model:{ length:4.42, wheels:{ front:0.3032, rear:-0.2986, side:0.1810, r:0.0826, w:0.0566, spokes:10 }, base:2.66 },
-    look:{ body:0x8b8f93, trim:0x15181a, width:1.86, length:4.42, height:1.5 }, cam:{ h:-.16, d:.08 },
-    phys:{ vmax:52.5, accel:9.9, brake:17, steerMax:.60, gripMul:{paved:1.04, gravel:1.16, snow:1.02, ice:.93, dirt:1.07}, crash:13, wb:2.85, turn:1.1, slide:{gravel:.35,dirt:.5,snow:.8}, hold:{gravel:1.5,dirt:1.3}, catch:1.15,
-           trail:{ mud:1.15, top:1.05, rough:.88, tip:1.06, clear:.39, susp:.9, steer:1, pull:1.02 } },
-    sound:{ cyl:4, idle:950, redline:7200, gearMax:[11,17,24,31,38,46,54], shiftTime:.1, refLo:1000, refHi:4000, res1:92, res2:300, h2:.65, noise:.45, uneven:0.22, jitter:.08, bleed:.4, dist:0.75, bassDb:4, cutBase:620, cutLoad:2700, gain:.92, turbo:1, bov:0.14, overrunTime:1.1, popRate:1.3, popChance:0.95, popGain:.11, shiftCrack:.08, rec:{ pitch:1.16, deep:0.25, roar:0.68, tone:1.3, drive:1.1 } },
-    bot:{ iceCaution:.8, exitAccel:1.1, flow:1.07, tight:1, slide:1.6 }
-  },
-  pixie: {
-    id:'pixie', name:'PIXIE HOPPER', ko:'픽시 호퍼', short:'PIXIE', tag:'RALLY',
-    image:'assets/pixie_front.webp', photo:'assets/pixie_front.webp', hero:'assets/pixie_front_night.webp',
-    role:'경량 해치백', plus:'S자와 헤어핀에서 가장 민첩함', minus:'최고속이 낮아 직선에서 잡힘',
-    build:'rally6', // 사진을 보고 코드로 만든 모델 (BODY6·DETAIL6)
-    model:{ length:3.55, wheels:{ front:0.3211, rear:-0.3155, side:0.2085, r:0.1014, w:0.0620, spokes:10 }, base:2.26 },
-    look:{ body:0x3c6a6c, trim:0x15181a, width:1.7, length:3.55, height:1.62 }, cam:{ h:-.1, d:0 },
-    phys:{ vmax:45, accel:9.9, brake:18.5, steerMax:.68, gripMul:{paved:1.05, gravel:1.02, snow:1.03, ice:.98, dirt:.99}, crash:13, wb:2.45, turn:1.35, nose:1.14, slide:{gravel:.9}, catch:1.25,
-           trail:{ mud:1.05, top:.95, rough:.92, tip:.97, clear:.40, susp:.9, steer:1.16, pull:.95 } },
-    sound:{ cyl:4, idle:900, redline:7800, gearMax:[9,14,20,26,32,39,47], shiftTime:.1, refLo:1000, refHi:4000, res1:120, res2:380, h2:.65, noise:.45, uneven:0.16, jitter:.08, bleed:.4, dist:0.5, bassDb:1, cutBase:620, cutLoad:2700, gain:.92, turbo:0.15, bov:0.04, overrunTime:1.1, popRate:1.3, popChance:0.6, popGain:.11, shiftCrack:.08, rec:{ pitch:1.4, deep:0, roar:0.5, tone:1.4, drive:0.8 } },
-    bot:{ iceCaution:.88, exitAccel:1.1, flow:1, tight:1.05 }
   }
 };
 /* 고를 수 있는 차 6대와 그 순서. 여기서 빼면 코드와 기록은 남고 목록에서만 사라짐 (메뉴의 첫 이름표 N에서도 같이 뺄 것) */
 /* 새 6대: 사진→3D 모델(이 PC의 trellis.cpp로 변환). f·b·s는 모델에 구워진 바퀴 자리(길이를 1로 본 비율), tail은 브레이크등 빛. 실패하면 코드로 만든 모델(rally6)로 달림 */
-for(const [id,g] of Object.entries({"dune":{"f":0.308,"b":-0.278,"s":0.188,"tail":{"x":-0.48,"h":0.19,"side":0.17,"kind":"slim","w":0.32,"t":0.07}},"azure":{"f":0.291,"b":-0.292,"s":0.206,"tail":{"x":-0.485,"h":0.27,"side":0.18,"kind":"slim","w":0.26,"t":0.06}},"ridge":{"f":0.32,"b":-0.248,"s":0.185,"tail":{"x":-0.45,"h":0.29,"side":0.19,"kind":"slim","w":0.12,"t":0.3}},"ember":{"f":0.351,"b":-0.357,"s":0.266,"tail":{"x":-0.47,"h":0.25,"side":0.16,"kind":"slim","w":0.16,"t":0.06}},"nord":{"f":0.306,"b":-0.27,"s":0.192,"tail":{"x":-0.485,"h":0.215,"side":0.17,"kind":"slim","w":0.3,"t":0.07}},"pixie":{"f":0.303,"b":-0.289,"s":0.221,"tail":{"x":-0.48,"h":0.3,"side":0.2,"kind":"slim","w":0.2,"t":0.1}}})){const d=CAR_DEFS[id];d.build='glb';d.fallback='rally6';
+for(const [id,g] of Object.entries({"dune":{"f":0.308,"b":-0.278,"s":0.188,"tail":{"x":-0.48,"h":0.19,"side":0.17,"kind":"slim","w":0.32,"t":0.07}},"azure":{"f":0.291,"b":-0.292,"s":0.206,"tail":{"x":-0.485,"h":0.27,"side":0.18,"kind":"slim","w":0.26,"t":0.06}},"ember":{"f":0.351,"b":-0.357,"s":0.266,"tail":{"x":-0.47,"h":0.25,"side":0.16,"kind":"slim","w":0.16,"t":0.06}}})){const d=CAR_DEFS[id];d.build='glb';d.fallback='rally6';
   Object.assign(d.model,{url:'assets/'+id+'.glb',forward:'+x',mirrorZ:!!g.mirror,tail:g.tail});Object.assign(d.model.wheels,{front:g.f,rear:g.b,side:g.s});}
 window.CAR_LIST=['defender','g63','raptor','dune','azure','ember'];
 Object.assign(CAR_DEFS.raptor,{photo:'assets/raptor_front_night.webp',ko:'포드 레인저 랩터',role:'자갈 픽업',plus:'넓은 자갈 코너에서 속도를 살림',minus:'좁은 헤어핀은 일찍 줄여야 함'});
@@ -1811,10 +1941,7 @@ MODEL_BUILDERS.raptorPickup=function(look,def){
 const BODY6={
   // top = shoulder line from tail to nose [z,y]. cab = windscreen foot, roof front, roof rear, foot of the rear window [z,y]
   dune:{paint:'#a08d72',TAIL:-2.16,NOSE:2.12,HW:.86,SILL:.36,AR:.46,hip:.07,noseT:.16,tailT:.06,bulge:.16,tailB:.10,top:[[-2.16,1.03],[-1.5,1.06],[-.9,1.0],[.95,.97],[1.6,.9],[2.12,.74]],cab:[[1.02],[.12,1.335],[-.62,1.33],[-1.62]],tum:.46,post:[-.42],flare:[.11,1.06],bump:.60,crown:.04},
-  azure:{paint:'#12379f',TAIL:-1.98,NOSE:1.98,HW:.84,SILL:.42,AR:.45,hip:.035,noseT:.13,tailT:.05,bulge:.14,tailB:.07,top:[[-1.98,1.12],[-1.2,1.12],[.95,1.06],[1.5,1.0],[1.98,.86]],cab:[[1.0],[.3,1.60],[-1.42,1.60],[-1.86]],tum:.30,post:[.0,-.86],flare:[.085,1.02],bump:.68,crown:.045},
-  ridge:{paint:'#4b5443',TAIL:-2.14,NOSE:2.16,HW:.88,SILL:.56,AR:.54,hip:.02,noseT:.08,tailT:.03,bulge:.09,tailB:.035,top:[[-2.14,1.34],[.9,1.32],[1.5,1.27],[2.16,1.14]],cab:[[1.0],[.52,1.93],[-1.86,1.93],[-2.06]],tum:.17,post:[.12,-.78],flare:[.10,1.05],bump:.86,crown:.035},
-  nord:{paint:'#8b8f93',TAIL:-2.2,NOSE:2.12,HW:.85,SILL:.36,AR:.43,hip:.045,noseT:.15,tailT:.07,bulge:.15,tailB:.09,top:[[-2.2,1.05],[-1.3,1.05],[.95,.98],[1.6,.91],[2.12,.76]],cab:[[1.02],[.22,1.46],[-.78,1.46],[-1.62]],tum:.36,post:[-.12,-.86],flare:[.055,1.0],bump:.56,crown:.04},
-  pixie:{paint:'#3c6a6c',TAIL:-1.72,NOSE:1.74,HW:.78,SILL:.40,AR:.42,hip:.03,noseT:.12,tailT:.05,bulge:.13,tailB:.08,top:[[-1.72,1.04],[-1.2,1.03],[.8,1.0],[1.2,.98],[1.74,.82]],cab:[[.84],[.38,1.50],[-1.16,1.50],[-1.54]],tum:.27,post:[-.28],flare:[.07,1.0],bump:.53,crown:.07,roof:'#c9cbc4'}
+  azure:{paint:'#12379f',TAIL:-1.98,NOSE:1.98,HW:.84,SILL:.42,AR:.45,hip:.035,noseT:.13,tailT:.05,bulge:.14,tailB:.07,top:[[-1.98,1.12],[-1.2,1.12],[.95,1.06],[1.5,1.0],[1.98,.86]],cab:[[1.0],[.3,1.60],[-1.42,1.60],[-1.86]],tum:.30,post:[.0,-.86],flare:[.085,1.02],bump:.68,crown:.045}
 };
 const R6=(()=>{
   const sm=(v,a,b)=>{const t=Math.min(1,Math.max(0,(v-a)/(b-a)));return t*t*(3-2*t);},mix=(a,b,t)=>a+(b-a)*t;
@@ -1909,51 +2036,7 @@ const DETAIL6={
     o.pair(p.trim,s=>[[o.onTail(s*.86,s*.95,.60,.76,.02),'#4d1311']]);
     o.skirt(.40,.70,.08,K2);p.trim.push([box(.46,.1,.03,0,.655,-2.12),K]);o.plate(-.12,.41,-2.12,.86,.12,5);o.pipe(.38,.40,.055);o.hook(.46,.56,-2.155);p.trim.push([o.onTail(-.6,.6,.95,.965,.004),'#0a1c50'],[o.onTail(-.12,.12,.80,.835,.005),K]);
     o.chin(.34,.6,.06,K2);p.trim.push([o.onNose(-.6,.6,.5,.66,.014),'#0b0d0e'],[o.onNose(-.4,.4,.73,.79,.01),K]);o.plate(0,.38,2.2,.8,.07,4,true);o.pair(p.lamp,s=>[[o.onNose(s*.44,s*.92,.765,.80,.016)]]);o.pair(p.trim,s=>[[o.onNose(s*.42,s*.95,.74,.825,.008),K],[box(.18,.03,.4,s*.34,1.065,1.35,.1),K]]);
-    o.sheet({z0:-1.5,z1:1.5,y0:.42,y1:.98,draw(g,X,Y){const c='#b9bdc0';o.poly(g,[[X(.72),Y(.52)],[X(.34),Y(.60)],[X(-.62),Y(.95)],[X(-.36),Y(.80)],[X(.0),Y(.66)]],c);o.poly(g,[[X(.5),Y(.44)],[X(.2),Y(.5)],[X(-.78),Y(.80)],[X(-.80),Y(.70)],[X(-.1),Y(.46)]],c);o.poly(g,[[X(.02),Y(.43)],[X(-.2),Y(.43)],[X(-.82),Y(.62)],[X(-.80),Y(.55)]],c);}});},
-  ridge(o){const {p,K,K2,K3,S}=o,{box,rod,ring}=R6,TAIL=S.TAIL;
-    // rack with two cases and orange straps
-    const y=2.04;o.pair(p.trim,s=>[[rod([s*.62,y,.35],[s*.62,y,-1.8],.02),K],[rod([s*.62,y+.1,.3],[s*.62,y+.1,-1.8],.016),K],...[.3,-.4,-1.1,-1.8].map(z=>[rod([s*.62,y-.07,z],[s*.62,y+.1,z],.016),K])]);
-    for(const z of [.35,.05,-.3,-.65,-1.0,-1.35,-1.8])p.trim.push([rod([-.62,y,z],[.62,y,z],.015),K]);p.trim.push([rod([-.62,y+.1,-1.8],[.62,y+.1,-1.8],.016),K],[rod([-.62,y+.1,.3],[.62,y+.1,.3],.016),K]);
-    for(const [x,w,h,z,d] of [[.27,.52,.22,-1.0,1.1],[-.27,.5,.2,-1.1,1.15]]){p.trim.push([box(w,h,d,x,y+.02+h/2,z),'#2b302d'],[box(w+.02,.03,d+.02,x,y+.02+h*.62,z),'#1b1f1d']);for(const q of [-.15,.15])p.trim.push([box(.03,h+.02,d+.03,x+q,y+.02+h/2,z),'#b4521f']);}
-    // snorkel on the left pillar
-    p.trim.push([rod([.93,1.24,1.15],[.86,1.5,.86],.045),K2],[rod([.86,1.5,.86],[.82,1.98,.66],.042),K2],[new THREE.CylinderGeometry(.085,.085,.13,12).translate(.82,2.04,.66),K]);
-    // spare wheel
-    const sx=-.1,sy=1.16,sz=TAIL-.2,t=new THREE.CylinderGeometry(.41,.41,.22,26).rotateX(Math.PI/2);t.translate(sx,sy,sz);p.trim.push([t,'#191a1b'],[ring(.36,.07,sx,sy,sz-.08,28),'#151617'],[ring(.235,.02,sx,sy,sz-.125,24),'#3a3e40']);
-    for(let i=0;i<20;i++){const a=i/20*Math.PI*2;p.trim.push([box(.07,.045,.24,sx+Math.cos(a)*.415,sy+Math.sin(a)*.415,sz,0,0,a+Math.PI/2),'#1d1e1f']);}
-    {const c=new THREE.CircleGeometry(.235,24).rotateY(Math.PI);c.translate(sx,sy,sz-.113);p.trim.push([c,'#0d0e0f']);}for(let i=0;i<10;i++){const a=i/10*Math.PI*2;p.trim.push([box(.17,.026,.02,sx+Math.cos(a)*.135,sy+Math.sin(a)*.135,sz-.125,0,0,a),'#3a3e40']);}p.trim.push([new THREE.CylinderGeometry(.05,.05,.04,12).rotateX(Math.PI/2).translate(sx,sy,sz-.13),'#2a2d2f'],[box(.2,.2,.14,sx,sy,TAIL-.06),K]);
-    // upright lamps: E-shaped light in a black block
-    o.pair(p.trim,s=>[[box(.2,.46,.1,s*.775,1.11,TAIL-.005),'#130b0b']]);for(const s of [1,-1])p.red.push([box(.035,.36,.02,s*.815,1.11,TAIL-.065)],[box(.13,.035,.02,s*.765,1.285,TAIL-.065)],[box(.13,.035,.02,s*.765,1.11,TAIL-.065)],[box(.13,.035,.02,s*.765,.935,TAIL-.065)]);
-    p.trim.push([box(1.34,.04,.2,0,1.925,-2.02,.1),'#23282a'],[box(.4,.015,.02,0,1.895,-2.115),'#4a1512'],[o.onTail(-.97,.97,.885,.9,.004),'#22271f']);
-    o.skirt(.6,.88,.13,K2);o.skirt(.5,.64,.06,K,.8);o.plate(-.04,.6,TAIL-.15,.72,.12,4);o.hook(.46,.62,TAIL-.17);o.hook(-.56,.62,TAIL-.17);o.pair(p.trim,s=>[[box(.16,.06,.02,s*.74,.76,TAIL-.135),'#7a1d16'],[box(.28,.36,.025,s*.82,.42,o.ZR-.62),'#1c1a18']]);
-    // bull bar and face
-    o.chin(.56,.84,.1,K2);o.pair(p.trim,s=>[[rod([s*.42,.6,2.36],[s*.42,1.12,2.4],.032),K3],[rod([s*.42,1.12,2.4],[s*.3,1.2,2.38],.032),K3],[rod([s*.42,.86,2.39],[s*.8,.8,2.28],.028),K3]]);p.trim.push([rod([-.3,1.2,2.38],[.3,1.2,2.38],.032),K3],[rod([-.42,.9,2.4],[.42,.9,2.4],.028),K3],[o.onNose(-.66,.66,.9,1.04,.012),'#0b0d0e']);o.plate(0,.56,2.32,.7,.13,4,true);o.pair(p.lamp,s=>[[o.onNose(s*.7,s*.97,1.03,1.075,.016)]]);
-    for(const s of [1,-1]){const c=new THREE.CircleGeometry(.06,16);c.translate(s*.66,.74,2.31);p.lamp.push([c]);}
-    o.pair(p.trim,s=>[[rod([s*.96,.46,-.75],[s*.96,.46,.78],.035),K3]]);
-    o.sheet({z0:-1.5,z1:1.5,y0:.6,y1:1.2,draw(g,X,Y){const c='#b7b59f',P=[[.86,.70],[.5,.75],[.2,.98],[.08,.90],[-.34,1.14],[-.56,1.14],[-.64,1.02],[-.92,1.16]];g.lineJoin='miter';g.strokeStyle=c;g.lineWidth=13;g.beginPath();P.forEach(([z,y],i)=>i?g.lineTo(X(z),Y(y)):g.moveTo(X(z),Y(y)));g.stroke();g.lineWidth=7;g.beginPath();[[.88,.62],[.1,.66],[-.2,.62]].forEach(([z,y],i)=>i?g.lineTo(X(z),Y(y)):g.moveTo(X(z),Y(y)));g.stroke();}});},
-  nord(o){const {p,K,K2,K3,S}=o,{box}=R6,TAIL=S.TAIL,R='#8e1a1c';
-    // tall red wing
-    p.trim.push([box(1.72,.045,.3,0,1.42,-2.08,.14),R],[box(1.72,.02,.04,0,1.455,-2.22),'#6f1315']);o.pair(p.trim,s=>[[box(.035,.28,.36,s*.86,1.38,-2.06),R],[box(.05,.34,.2,s*.66,1.22,-2.0,.35),R]]);
-    p.trim.push([box(.02,.07,.16,0,1.53,-.6,.4),K]);
-    o.pair(p.trim,s=>[[o.onTail(s*.40,s*.995,.82,.99,.006),'#1b0d0e']]);o.lampLine([[.75,.86],[.59,.86],[.59,.945],[.755,.945]],.028);o.lampLine([[.52,.935],[.34,.90]],.03);
-    p.trim.push([o.onTail(-.56,.56,.79,.80,.004),'#3a3d40'],[box(.24,.03,.02,0,1.0,TAIL-.12),K2]);
-    o.skirt(.40,.60,.06,'#74797d');o.skirt(.30,.50,.085,K2,.74);o.skirt(.22,.36,.03,K,.6);o.pipe(.48,.36,.058);o.pipe(-.48,.36,.058);o.hook(.52,.52,TAIL-.15);
-    for(const z of [o.ZR-.52,o.ZF-.5])o.pair(p.trim,s=>[[box(.3,z<0?.36:.28,.02,s*.80,z<0?.31:.27,z),R]]);
-    o.chin(.28,.52,.05,K2);p.trim.push([o.onNose(-.62,.62,.45,.6,.012),'#0b0d0e'],[o.onNose(-.4,.4,.66,.71,.01),K]);o.plate(0,.31,2.33,.8,.07,4,true);o.pair(p.lamp,s=>[[o.onNose(s*.44,s*.92,.675,.71,.016)]]);o.pair(p.trim,s=>[[o.onNose(s*.42,s*.95,.65,.735,.008),K]]);p.trim.push([box(.46,.06,.34,0,1.0,1.25,.1),K]);
-    o.sheet({z0:-1.5,z1:1.5,y0:.36,y1:1.0,draw(g,X,Y){const c='#9a1c1e';o.poly(g,[[X(.66),Y(.62)],[X(.36),Y(.80)],[X(-.36),Y(.90)],[X(-.9),Y(.985)],[X(-.62),Y(.86)],[X(-.1),Y(.76)],[X(.3),Y(.5)]],c);o.poly(g,[[X(.9),Y(.38)],[X(.1),Y(.48)],[X(-.7),Y(.62)],[X(-.82),Y(.38)]],c);}},
-      {y0:.58,y1:1.0,draw(g,X,Y){const c='#9a1c1e';o.poly(g,[[X(-.42),Y(.96)],[X(-.28),Y(.95)],[X(-.1),Y(.82)]],c);o.poly(g,[[X(.28),Y(.80)],[X(.64),Y(.82)],[X(.6),Y(.72)],[X(.36),Y(.72)]],c);o.poly(g,[[X(-.36),Y(.74)],[X(-.18),Y(.74)],[X(-.02),Y(.58)],[X(-.16),Y(.58)]],c);o.poly(g,[[X(-.82),Y(.69)],[X(-.4),Y(.69)],[X(-.2),Y(.58)],[X(-.7),Y(.60)]],c);}});},
-  pixie(o){const {p,K,K2,K3,CHROME,S}=o,{box,rod,ring,ball}=R6,TAIL=S.TAIL;
-    o.spots(4,.74,.088,.16);p.trim.push([box(1.16,.018,.02,0,1.49,-1.215),K]);
-    // round lamps, chrome bumper with overriders, one pipe, a drilled plate
-    for(const s of [1,-1]){const x=s*.60,y=.80,z=o.tailZ(.8,.8)-.02;p.trim.push([ring(.108,.016,x,y,z,22),CHROME]);const c=new THREE.CircleGeometry(.1,20).rotateY(Math.PI);c.translate(x,y,z-.004);p.trim.push([c,'#2a0707']);p.red.push([ring(.072,.018,x,y,z-.01,22)]);}
-    const bx=s=>[s*.84,.52,TAIL-.06];p.trim.push([rod([-.72,.52,TAIL-.13],[.72,.52,TAIL-.13],.042,10),CHROME]);o.pair(p.trim,s=>[[rod([s*.72,.52,TAIL-.13],bx(s),.042,10),CHROME],[box(.05,.2,.06,s*.42,.53,TAIL-.17),CHROME]]);
-    o.skirt(.36,.55,.02,K,.9);o.plate(-.12,.35,TAIL-.12,.5,.1,4);o.pipe(.36,.37,.05);o.dots(-.06,.455,TAIL-.14,5,3,true);
-    o.pair(p.trim,s=>[[box(.03,.12,.02,s*.36,.70,TAIL-.09),CHROME]]);
-    for(const s of [1,-1]){const z=o.front(.72)+.05;p.trim.push([ring(.125,.018,s*.60,.70,z,22),CHROME]);p.lamp.push([new THREE.CircleGeometry(.11,20).translate(s*.60,.70,z+.004)]);}
-    o.chin(.3,.46,.04,K2);p.trim.push([o.onNose(-.46,.46,.5,.68,.012),'#0b0d0e'],[rod([-.7,.47,1.93],[.7,.47,1.93],.034,10),CHROME]);o.plate(0,.33,1.95,.6,.07,4,true);
-    o.sheet({z0:-1.2,z1:1.2,y0:.4,y1:.72,draw(g,X,Y){for(let i=0;i<13;i++)for(let j=0;j<2;j++)if((i+j)%2===0){g.fillStyle='#c9cbc4';g.fillRect(X(-.6)+i*37,Y(.56)+j*50,37,50);}}},
-      {y0:.56,y1:1.04,draw(g,X,Y){g.fillStyle='#c9cbc4';g.fillRect(X(-.13),0,X(.13)-X(-.13),256);g.fillRect(X(-.215),0,X(.05)-X(0),256);g.fillRect(X(.165),0,X(.05)-X(0),256);g.strokeStyle='rgba(10,24,26,.8)';g.lineWidth=4;g.strokeRect(X(-.62),Y(1.025),X(.62)-X(-.62),Y(.59)-Y(1.025));}});
-    // the stripes run on over the bonnet
-    for(const [a,b] of [[-.13,.13],[-.215,-.165],[.165,.215]])p.trim.push([skin(8,2,(u,v)=>{const s=(a+(b-a)*v)/.74,z=o.A+.02+(o.front(s)-.06-o.A)*u;return [a+(b-a)*v,o.top(Math.min(z,S.NOSE))+S.crown*(1-s*s)-.05*R6.sm(u,.9,1)+.007,z];},false),'#c9cbc4']);}
+    o.sheet({z0:-1.5,z1:1.5,y0:.42,y1:.98,draw(g,X,Y){const c='#b9bdc0';o.poly(g,[[X(.72),Y(.52)],[X(.34),Y(.60)],[X(-.62),Y(.95)],[X(-.36),Y(.80)],[X(.0),Y(.66)]],c);o.poly(g,[[X(.5),Y(.44)],[X(.2),Y(.5)],[X(-.78),Y(.80)],[X(-.80),Y(.70)],[X(-.1),Y(.46)]],c);o.poly(g,[[X(.02),Y(.43)],[X(-.2),Y(.43)],[X(-.82),Y(.62)],[X(-.80),Y(.55)]],c);}});}
 };
 // the buggy has no body shell: tubes, a few folded panels, the engine in the open
 function buggy6(def){
@@ -2101,10 +2184,7 @@ const SEATS={ // eye = fixed driver's eyes. wheel = [to the right, down, forward
   raptor:{eye:[.27,1.67,.08],wheel:[-.17,.322,.475],r:.192,style:'truck'},
   dune:{eye:[.25,1.40,.06],wheel:[-.17,.32,.475],r:.18,style:'twin',accent:'#b7863c'},
   azure:{eye:[.26,1.49,.05],wheel:[-.17,.322,.475],r:.188,style:'truck',accent:'#2f74e0',label:'SNOW',mode:'SNOW'},
-  ridge:{eye:[.27,1.75,.05],wheel:[-.17,.325,.475],r:.195,style:'beam',accent:'#434c39'},
-  ember:{eye:[.27,1.50,-.16],wheel:[-.17,.322,.475],r:.18,style:'truck',accent:'#e0641f',label:'SAND',mode:'DUNE',pil:'#17191b'},
-  nord:{eye:[.25,1.41,.06],wheel:[-.17,.32,.475],r:.182,style:'twin',accent:'#c3222a'},
-  pixie:{eye:[.24,1.45,-.1],wheel:[-.17,.322,.475],r:.18,style:'beam',accent:'#2b5456'}};
+  ember:{eye:[.27,1.50,-.16],wheel:[-.17,.322,.475],r:.18,style:'truck',accent:'#e0641f',label:'SAND',mode:'DUNE',pil:'#17191b'}};
 const HIDDEN=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false}); // not drawn, but still throws the car's shadow
 const DASH=new THREE.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:.88,metalness:.05,envMapIntensity:.75}),LCD=new THREE.MeshBasicMaterial({vertexColors:true});
 const _v=new THREE.Vector3();
@@ -2771,6 +2851,7 @@ const fmtD=d=>(d<0?'-':'+')+Math.abs(d).toFixed(2);
 const ui=id=>document.getElementById(id);
 // the rival drives any car but the player's own
 const CARS=CAR_LIST.map(id=>CAR_DEFS[id]),isCar=id=>CAR_LIST.includes(id);
+const carShort=id=>isCar(id)&&CAR_DEFS[id]?CAR_DEFS[id].short:'이전 차량';
 const rivalOf=(carId,want)=>want!==carId&&isCar(want)?want:carId==='g63'?'defender':'g63';
 const S={state:'menu',mode:'ta',carId:'defender',diff:'normal',rivalId:'g63',paused:false,pSec:1,coach:true,autoGas:true};
 try{const p=JSON.parse(localStorage.getItem('alpinerush.sel')||'{}');if(['ta','rival','practice'].includes(p.mode))S.mode=p.mode;if(isCar(p.carId))S.carId=p.carId;S.rivalId=rivalOf(S.carId,p.rivalId);if(['easy','normal','hard'].includes(p.diff))S.diff=p.diff;if(p.pSec!=null)S.pSec=clamp(p.pSec|0,0,4);if(p.coach===false)S.coach=false;if(p.autoGas===false)S.autoGas=false;}catch(e){}
@@ -2947,7 +3028,7 @@ const waitServer=e=>/bad course|check constraint|violates/i.test(e.message||'');
 const sendRecord=x=>rpc('submit_record',{p_player:playerId(),p_nick:nickName(),p_course:x.course,p_car:x.car,p_total:+(+x.total).toFixed(2),p_splits:x.splits.map(v=>+(+v).toFixed(2)),p_ver:gameVer()});
 async function flushRank(){ // records that could not be sent yet (no internet, or set before the nickname)
   if(!nickName()||RANK.busy)return;RANK.busy=true;const done=new Set();
-  try{for(const x of rankQ()){try{await sendRecord(x);done.add(rqId(x));}catch(e){if(e.server&&!waitServer(e))done.add(rqId(x));}}}
+  try{for(const x of rankQ()){if(!isCar(x.car))continue;try{await sendRecord(x);done.add(rqId(x));}catch(e){if(e.server&&!waitServer(e))done.add(rqId(x));}}}
   finally{if(done.size)rankQSave(rankQ().filter(x=>!done.has(rqId(x))));RANK.busy=false;}}
 addEventListener('online',()=>flushRank());setInterval(()=>{if(rankQ().length&&navigator.onLine!==false)flushRank();},60000);
 function queueLocalBests(){ // once: the best times already on this phone go up too
@@ -2986,7 +3067,7 @@ async function submitShow(x){const box=ui('fRank');box.className='wait';box.text
 function showRankResult(j,x){const box=ui('fRank');box.className='ok';box.innerHTML='';
   const a=document.createElement('div'),s=document.createElement('strong');s.textContent=`코스 전체 ${j.rank}위`;
   a.append(s,document.createTextNode(` / ${j.players}명`+(j.rank===1?' · 이 코스 1위!':j.ahead!=null?` · ${j.rank-1}위까지 ${(j.course_best-j.ahead).toFixed(2)}초`:'')));
-  const c=document.createElement('div');c.textContent=`${CAR_DEFS[x.car].short} 중 ${j.rank_car}위`+(j.saved?' · 랭킹 기록 갱신':` · 랭킹 기록 ${fmt(j.best)}보다 느림`);
+  const c=document.createElement('div');c.textContent=`${carShort(x.car)} 중 ${j.rank_car}위`+(j.saved?' · 랭킹 기록 갱신':` · 랭킹 기록 ${fmt(j.best)}보다 느림`);
   const l=document.createElement('button');l.type='button';l.className='link';l.textContent='랭킹 보기';
   l.onclick=()=>{const c0=x.course;toMenu();RANK.course=c0;RANK.car='';openPage('rank');};
   box.append(a,c,l);}
@@ -3005,7 +3086,7 @@ async function loadRank(){const n=++RANK.req,list=ui('rList'),st=ui('rState');st
       if(w.rank>prev+1&&prev>=50){const g=document.createElement('li');g.className='gap';g.textContent='⋯';list.append(g);}
       const li=document.createElement('li');if(w.is_me)li.classList.add('me');if(w.rank<=3)li.classList.add('top');
       const b=document.createElement('b'),nm=document.createElement('span'),c=document.createElement('span'),t=document.createElement('span');
-      b.textContent=w.rank;nm.className='n';nm.textContent=w.nickname+(w.is_me?' (나)':'');c.className='c';c.textContent=(CAR_DEFS[w.car]||{}).short||w.car;t.className='t';t.textContent=fmt(+w.total);
+      b.textContent=w.rank;nm.className='n';nm.textContent=w.nickname+(w.is_me?' (나)':'');c.className='c';c.textContent=carShort(w.car);t.className='t';t.textContent=fmt(+w.total);
       li.append(b,nm,c,t);list.append(li);prev=w.rank;}
     if(!nickName())st.textContent=(st.textContent?st.textContent+' ':'')+'아래에 닉네임을 정하면 내 기록도 올라갑니다.';
   }catch(e){if(n!==RANK.req)return;st.textContent='랭킹을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.';}}
@@ -3164,7 +3245,7 @@ addEventListener('keydown',e=>{
   if(S.state==='techEnd'){if(e.code==='Escape'||e.code==='Backspace')techExit(true);return;}
   if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','Backspace'].includes(e.code))e.preventDefault();
   if(e.code==='KeyV'&&!e.repeat)nextView();
-  if(e.code==='KeyM'){AUD.on=!AUD.on;}
+  if(e.code==='KeyM'){setSound(!AUD.on);}
   if(e.code==='KeyN'){AUD.musicOn=!AUD.musicOn;}
   if(e.code==='KeyC'){S.coach=!S.coach;saveSel();if(S.state==='race'||S.state==='countdown')toast(S.coach?'코칭 켜짐':'코칭 꺼짐',S.mode==='practice'?'연습 모드에서는 항상 표시':'코너 팁 · 드리프트 게이지','#9fe0ff');}
   if(S.state==='finish'){if(e.code==='Enter'||e.code==='KeyT'||e.code==='Backspace')startRace();
@@ -3177,13 +3258,15 @@ addEventListener('keydown',e=>{
 });
 // main screen and its pages. While a page is open, Enter only works the focused control there.
 function menuKey(e){
-  if(e.code==='KeyM')AUD.on=!AUD.on;
+  if(e.code==='KeyM')setSound(!AUD.on);
   if(e.code==='KeyN')AUD.musicOn=!AUD.musicOn;
   if(e.code==='KeyC'){S.coach=!S.coach;refreshMenu();}
   if(page){if(e.code==='Escape'||page==='tips'&&e.code==='KeyH'){e.preventDefault();closePage();}return;}
   if(e.code==='KeyH'){openPage('tips');return;}
-  const f=document.activeElement;
-  if(e.code==='Enter'&&!e.repeat&&!ui('goBtn').disabled&&S.state==='menu'&&!(f&&f.tagName==='BUTTON'&&f!==ui('goBtn'))){e.preventDefault();startRace();}
+  const f=document.activeElement,onBtn=f&&f.tagName==='BUTTON';
+  if(homeView==='title'){if(e.code==='Enter'&&!e.repeat&&!onBtn&&!homeHold()){e.preventDefault();homeEnter();}return;}
+  if(e.code==='Escape'&&!e.repeat){e.preventDefault();homeLeave();return;}
+  if(e.code==='Enter'&&!e.repeat&&!homeHold()&&!ui('goBtn').disabled&&S.state==='menu'&&!(onBtn&&f!==ui('goBtn'))){e.preventDefault();startRace();}
 }
 addEventListener('keyup',e=>{keys[e.code]=false;});
 addEventListener('pointerdown',()=>{initAudio();if(AUD.ctx.state==='suspended')AUD.ctx.resume();});
@@ -3423,7 +3506,7 @@ function buildTech(){const box=ui('techList');box.innerHTML='';
     b.innerHTML=`<span><b></b><small></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>`;
     b.querySelector('b').textContent=q.name;b.querySelector('small').textContent=ok?q.sub:`이 코스에는 맞는 코너가 없어요. ${where.join('·')}에서 볼 수 있습니다.`;
     b.onclick=()=>{if(b.dataset.busy)return;b.dataset.busy=1;b.querySelector('small').textContent='시범 주행 준비 중…';
-      setTimeout(()=>{delete b.dataset.busy;b.querySelector('small').textContent=q.sub;try{if(history.state&&history.state.ar)history.replaceState(null,'');}catch(e){}showPage(null);techStart(k,true);},30);};box.append(b);}}
+      setTimeout(()=>{delete b.dataset.busy;b.querySelector('small').textContent=q.sub;try{if(history.state&&history.state.ar)history.replaceState(homeView==='ready'?{ar:'ready'}:null,'');}catch(e){}showPage(null);techStart(k,true);},30);};box.append(b);}}
 
 function readInput(){
   if(TUT.on&&TUT.demo)return tutInput();
@@ -3468,6 +3551,7 @@ function refreshMenu(){
   im.alt=d.name;ui('mName').textContent=d.name;ui('mName').dataset.car=d.id;
   const cid=nextCourse||COURSE_ID;
   if(typeof goState==='function')syncGo();
+  homeSync();
   ui('mSum').textContent=`${COURSES[cid].name} ${COURSES[cid].level} · ${modeName(S.mode,cid)}${S.mode==='rival'?` ${DIFFS[S.diff]} · ${CAR_DEFS[rivalOf(S.carId,S.rivalId)].short.replace(' ',' ')}`:S.mode==='practice'?` ${S.pSec+1}구간`:''}`;
 }
 /* race setup works on a draft (D); S changes only when it is applied */
@@ -3507,7 +3591,7 @@ function applySetup(){
   if(!D||leaving)return;
   S.mode=D.mode;S.carId=D.carId;S.diff=D.diff;S.rivalId=D.rivalId;S.pSec=D.pSec;saveSel();
   if(D.course!==COURSE_ID){ // a new course is built at load time, so it needs the reload
-    try{localStorage.setItem('alpinerush.course',D.course);}catch(e){}
+    try{localStorage.setItem('alpinerush.course',D.course);sessionStorage.setItem('alpinerush.home','ready');}catch(e){}
     nextCourse=D.course;goState('코스 불러오는 중',.3);setTimeout(()=>location.reload(),700);}
   closePage();
 }
@@ -3519,7 +3603,7 @@ let C=null,cWant='car';
 /* Bars. Top speed and grip come from the driving numbers. Braking, acceleration and steering depend on several of them at once,
    so these are measured in the game itself: metres from 120 to 0 km/h, seconds from 0 to 100 km/h (both paved), seconds to turn 34 degrees at 32 km/h.
    Measure again after changing phys. */
-const MEASURED={defender:[45.4,3.6,.733],g63:[44.5,3.07,.733],raptor:[48.7,3.73,.842],dune:[40.8,2.88,.708],azure:[46.2,3.62,.767],ridge:[49,4.04,.808],ember:[49.5,3.09,.742],nord:[43.7,3.36,.717],pixie:[43.3,3.55,.625]};
+const MEASURED={defender:[45.4,3.6,.733],g63:[44.5,3.07,.733],raptor:[48.7,3.73,.842],dune:[40.8,2.88,.708],azure:[46.2,3.62,.767],ember:[49.5,3.09,.742]};
 const meas=k=>(p,d)=>-(MEASURED[d.id]||MEASURED.defender)[k];
 const SPECS=[['최고속',p=>p.vmax],['가속',meas(1)],['제동',meas(0)],['조향 반응',meas(2)],['포장',p=>p.gripMul.paved],['자갈',p=>p.gripMul.gravel-.05*((p.slide?.gravel??1)-1)],['눈·빙판',p=>(p.gripMul.snow+p.gripMul.ice)/2+.12*((p.catch||1)-1)],['험로',(p,d)=>{const t=trailOf(d);return t.rough*.5+(2-t.mud)*.2+t.susp*.2+t.clear*.5;}]];
 const SPEC_R=SPECS.map(([,f])=>{const v=CARS.map(d=>f(d.phys,d));return [Math.min(...v),Math.max(...v)];});
@@ -3536,7 +3620,7 @@ function drawCar(){
   const d=CAR_DEFS[C.id],im=ui('cImg');if(im.dataset.car!==d.id){im.dataset.car=d.id;im.classList.add('wait');im.src=d.photo;}
   im.alt=d.name;ui('cName').textContent=d.name;ui('cKo').textContent=d.ko===d.name?d.role:d.ko+' · '+d.role;ui('cPlus').textContent=d.plus;ui('cMinus').textContent=d.minus;
   const a=specOf(d),b=C.id===C.now?null:specOf(CAR_DEFS[C.now]);
-  ui('cSpec').innerHTML='<dl>'+a.map(([n,v],k)=>`<dt>${n}</dt><dd class="${!b||Math.abs(v-b[k][1])<3?'':v>b[k][1]?'up':'dn'}" role="img" aria-label="${v}점"><u style="width:${v}%"></u>${b?`<s style="left:${b[k][1]}%"></s>`:''}</dd>`).join('')+`</dl><p>${b?'흰 선은 지금 차 '+CAR_DEFS[C.now].short+'의 성능':'게임 안에서 잰 값으로 9대를 비교한 막대'}</p>`;
+  ui('cSpec').innerHTML='<dl>'+a.map(([n,v],k)=>`<dt>${n}</dt><dd class="${!b||Math.abs(v-b[k][1])<3?'':v>b[k][1]?'up':'dn'}" role="img" aria-label="${v}점"><u style="width:${v}%"></u>${b?`<s style="left:${b[k][1]}%"></s>`:''}</dd>`).join('')+`</dl><p>${b?'흰 선은 지금 차 '+CAR_DEFS[C.now].short+'의 성능':'게임 안에서 잰 값으로 '+CARS.length+'대를 비교한 막대'}</p>`;
   ui('cStrip').querySelectorAll('.cT').forEach(e=>{const on=e.dataset.id===C.id;e.setAttribute('aria-checked',on);e.tabIndex=on?0:-1;});
 }
 function showCar(id,focus){if(!C||id===C.id)return;C.id=id;drawCar();const t=ui('cStrip').querySelector(`[data-id=${id}]`),s=ui('cStrip'),x=t.offsetLeft,w=t.offsetWidth;
@@ -3551,11 +3635,11 @@ ui('cStrip').onkeydown=e=>{const n={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowU
 ui('cMore').onclick=()=>{const on=ui('cars').classList.toggle('more');ui('cMore').setAttribute('aria-expanded',on);};
 ui('carOk').onclick=okCar;ui('carBtn').onclick=()=>openCars('car');ui('carRow').onclick=()=>openCars('car');ui('rivalRow').onclick=()=>openCars('rival');
 {let x0=null,y0=0;const p=ui('cPic');p.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY;});p.addEventListener('pointerup',e=>{if(x0===null||!C)return;const dx=e.clientX-x0;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(e.clientY-y0)*1.4)stepShown(dx<0?1:-1);x0=null;});p.addEventListener('pointercancel',()=>x0=null);}
-const PAGES=['setup','cars','settings','tips','rank','tech'];let page=null,leaving=false;const opener={};
+const PAGES=['setup','cars','settings','tips','rank','tech','login'];let page=null,leaving=false;const opener={};
 function showPage(id){
-  const from=page;page=id;
+  const from=page;page=id;try{fxWake();}catch(e){}
   for(const p of PAGES)ui(p).classList.toggle('on',p===id);
-  ui('menu').classList.toggle('on',!id&&S.state==='menu');
+  ui('menu').classList.toggle('on',(!id||id==='login')&&S.state==='menu');ui('menu').inert=id==='login';
   if(id==='setup'){if(!D)D={course:COURSE_ID,mode:S.mode,carId:S.carId,diff:S.diff,rivalId:S.rivalId,pSec:S.pSec};buildSetup();}else if(id!=='cars')D=null;
   if(id==='cars'){if(!C||from!=='cars')buildCars();}else C=null;
   if(id==='rank')buildRank();
@@ -3576,7 +3660,7 @@ function closePage(){
   if(history.state&&history.state.ar===page){leaving=true;history.back();setTimeout(()=>{if(leaving){leaving=false;showPage(null);}},500);}
   else showPage(null);
 }
-addEventListener('popstate',e=>{leaving=false;if(S.state!=='menu')return;let id=e.state&&e.state.ar;if(id==='cars'&&cWant==='rival'&&!D)id=null;showPage(PAGES.includes(id)&&!nextCourse?id:null);if(nextCourse)location.reload();});
+addEventListener('popstate',e=>{leaving=false;if(fx.go&&!(e.state&&e.state.ar==='ready'))fxCancel(false);if(S.state!=='menu')return;let id=e.state&&e.state.ar;if(id==='cars'&&cWant==='rival'&&!D)id=null;showPage(PAGES.includes(id)&&!nextCourse?id:null);if(!PAGES.includes(id)&&!nextCourse&&homeView==='ready'&&id!=='ready')homeShow('title');if(nextCourse)location.reload();});
 try{if(history.state&&history.state.ar)history.replaceState(null,'');}catch(e){} // reloaded while a page was open: start at the main screen
 document.querySelectorAll('.page .back').forEach(b=>b.onclick=closePage);
 ui('techBtn').onclick=()=>openPage('tech');ui('setBtn').onclick=()=>openPage('settings');
@@ -3584,24 +3668,176 @@ ui('tbPause').onclick=()=>togglePause();ui('tbReplay').onclick=()=>techStart(TUT
 ui('teTry').onclick=()=>techStart(TUT.kind,false);ui('teWatch').onclick=()=>techStart(TUT.kind,true);ui('teList').onclick=()=>techExit(true);ui('rankBtn').onclick=()=>{RANK.course=COURSE_ID;RANK.car='';openPage('rank');};ui('setupBtn').onclick=()=>openPage('setup');ui('tipsBtn').onclick=()=>openPage('tips');ui('applyBtn').onclick=applySetup;
 ui('optGas').onclick=()=>{S.autoGas=!S.autoGas;refreshMenu();};
 ui('optCoach').onclick=()=>{S.coach=!S.coach;refreshMenu();};
-// back to the main screen after a race: give the phone its portrait orientation back
+// back to the main screen after a race
 function toMenu(){
   const fromTech=TUT.on;stopTech();
   cleanupRace();S.state='menu';S.paused=false;ui('hud').classList.remove('on');showScreen('menu');refreshMenu();
-  try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock();}catch(e){}
   if(IS_TOUCH&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});
   if(fromTech)openPage('tech');
 }
-ui('goBtn').onclick=()=>{if(ui('goBtn').disabled||S.state!=='menu')return;goFullscreen();startRace();};ui('againBtn').onclick=startRace;
+ui('goBtn').onclick=()=>{if(ui('goBtn').disabled||S.state!=='menu'||homeView!=='ready'||homeHold())return;goFullscreen();startRace();};ui('againBtn').onclick=startRace;
 const nextSector=()=>{S.pSec=(S.pSec+1)%5;saveSel();startRace();};
 ui('nextBtn').onclick=nextSector;
 ui('menuBtn').onclick=toMenu;
 ui('resumeBtn').onclick=resumeRace;
 ui('pRestart').onclick=()=>again();
 ui('pMenu').onclick=toMenu;
-// phones that cannot turn the screen can still drive in portrait
 let rotatePaused=false; // paused during the countdown only because the phone was upright
-ui('portraitBtn').onclick=()=>{document.body.classList.add('portraitOk');rotatePaused=false;resumeRace();};
+
+/* ---------- v3.9 home screens ---------- */
+var homeView='title',homeGuard=0,homeNeedUp=false;
+const homeHold=()=>performance.now()<homeGuard||homeNeedUp;
+function homeShow(v,focus){
+  fxView(v);homeView=v;homeGuard=performance.now()+(focus===false?0:550);homeNeedUp=!!(keys.Enter||keys.NumpadEnter||keys.Space);
+  const m=ui('menu');m.classList.toggle('hT',v==='title');m.classList.toggle('hR',v==='ready');
+  ui('hTitle').inert=v!=='title';ui('hReady').inert=v!=='ready';
+  if(focus!==false){m.classList.add('guard');clearTimeout(homeShow.t);homeShow.t=setTimeout(()=>m.classList.remove('guard'),550);}
+  homeSync();
+  if(focus!==false)(v==='title'?ui('readyBtn'):ui('mAct')).focus({preventScroll:true});
+}
+function homeEnter(){if(fx.go||homeView==='ready'||page||S.state!=='menu')return;
+  try{history.pushState({ar:'ready'},'');}catch(e){}
+  if(!fx.ok||RM.matches){homeShow('ready');return;}
+  try{homeGuard=performance.now()+FXC.blizSwap*1000+60;ui('menu').classList.add('guard');fxBurst();fx.bz={t0:fxNow(),s:fxStreaks()};}
+  catch(e){fx.bz=null;homeShow('ready');return;}
+  fx.go=setTimeout(()=>{fx.go=0;if(homeView==='title'&&S.state==='menu'&&!page)homeShow('ready');},FXC.blizSwap*1000);
+  fxWake();}
+function homeLeave(){if(homeView!=='ready'||page)return;if(history.state&&history.state.ar==='ready')history.back();else homeShow('title');}
+function homeSync(){
+  const n=nickName();
+  ui('loginTxt').textContent=n||'LOG IN';ui('loginBtn').setAttribute('aria-label',n?'드라이버 이름 '+n+', 바꾸기':'LOG IN, 드라이버 이름 정하기');
+  ui('whoTxt').textContent=n||'게스트';ui('whoBtn').setAttribute('aria-label',n?'드라이버 이름 '+n+', 바꾸기':'게스트, 드라이버 이름 정하기');
+  const d=CAR_DEFS[S.carId],cid=nextCourse||COURSE_ID,c=COURSES[cid];
+  ui('vCar').textContent=d.name;ui('vCourse').textContent=c.name;
+  ui('vMode').textContent=modeName(S.mode,cid)+(S.mode==='rival'?' · '+DIFFS[S.diff]:S.mode==='practice'?' · '+(S.pSec+1)+'구간':'');
+  ui('vTech').textContent='시범 · 연습';
+}
+// keys held or repeated across a screen change do nothing (no race from a held Enter)
+addEventListener('keydown',e=>{
+  if(S.state!=='menu'||!(e.code==='Enter'||e.code==='NumpadEnter'||e.code==='Space'))return;
+  const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;
+  if(e.repeat||homeHold()){e.preventDefault();e.stopImmediatePropagation();}},true);
+addEventListener('keyup',e=>{if(e.code==='Enter'||e.code==='NumpadEnter'||e.code==='Space')homeNeedUp=false;},true);
+addEventListener('blur',()=>{homeNeedUp=false;});
+ui('readyBtn').onclick=()=>{if(homeHold())return;homeEnter();};
+ui('homeBack').onclick=homeLeave;
+function openSetup(only){ui('setup').dataset.only=only||'';ui('setupH').textContent=only==='course'?'코스 선택':only==='mode'?'경기 방식':'레이스 설정';openPage('setup');}
+ui('rowCar').onclick=()=>openCars('car');ui('rowCourse').onclick=()=>openSetup('course');ui('rowMode').onclick=()=>openSetup('mode');ui('setupBtn').onclick=()=>openSetup('');
+// driver name: nickname only, reusing the ranking rules (NICK_OK / saveNick). Nothing is saved or sent for a guest.
+let lgBusy=false,lgIme=false;
+function openLogin(){if(S.state!=='menu')return;const i=ui('lgIn');i.value=nickName();ui('lgMsg').textContent='';ui('lgMsg').className='';openPage('login');if(page==='login')setTimeout(()=>{if(page==='login')i.focus();},40);}
+ui('loginBtn').onclick=()=>{if(!homeHold())openLogin();};ui('whoBtn').onclick=openLogin;
+{const i=ui('lgIn');
+ i.addEventListener('compositionstart',()=>lgIme=true);i.addEventListener('compositionend',()=>setTimeout(()=>lgIme=false,0));
+ i.addEventListener('keydown',e=>{e.stopPropagation();
+   if(e.key==='Enter'&&(e.isComposing||e.keyCode===229||lgIme)){e.preventDefault();return;}
+   if(e.key==='Escape'){e.preventDefault();closePage();}});
+ i.addEventListener('keyup',e=>e.stopPropagation());
+ i.addEventListener('input',()=>{ui('lgMsg').textContent='';ui('lgMsg').className='';});}
+ui('lgForm').onsubmit=async e=>{e.preventDefault();if(lgBusy||lgIme||page!=='login')return;
+  lgBusy=true;ui('lgSave').disabled=true;const m=ui('lgMsg');
+  let ok=false;try{ok=await saveNick(ui('lgIn').value,(t,good)=>{m.textContent=t;m.className=good?'ok':'err';});}finally{lgBusy=false;ui('lgSave').disabled=false;}
+  homeSync();if(ok){flushRank();setTimeout(()=>{if(page==='login')closePage();},650);}};
+/* ---------- v3.12 title effects (all numbers in FXC) ---------- */
+const FXC={
+  snowMobile:[25,45],snowPC:[50,80],snowR:[.6,2.5],snowV:[15,50],snowSway:[4,16],      // flakes: count, radius px, fall px/s, sway px
+  tail:{W:1672,H:941,at:[[920,502],[1133,481]],d:96},                                  // tail lamps in home_title.webp, glow size in picture px
+  burst:[20,35],burstLife:[.25,.4],burstV:[110,280],burstG:1100,                        // GET READY snow puff
+  logoGap:[3,7],logoBits:[2,5],                                                         // logo snow: seconds between drops, pieces
+  blizStart:.1,blizSwap:.2,blizEnd:.52,blizN:[70,150],blizHaze:.28,                     // blizzard timeline (s from the tap), streaks, haze strength
+  dprMax:1.5,pxMax:2.4e6};                                                              // canvas resolution caps
+// top of the snow on each logo letter, in home_logo.webp pixels (725 x 300). The lime full stop and the empty margins have none.
+const LOGO_SNOW=[
+ [[61,37],[67,32],[73,30],[79,29],[85,26],[91,26],[97,28],[103,30],[109,32],[115,35],[121,39]],                                   // A
+ [[169,37],[175,33],[181,32],[187,29],[193,31],[199,33],[205,35],[211,39]],                                                          // L
+ [[275,37],[281,33],[287,32],[293,31],[299,28],[305,25],[311,25],[317,27],[323,28],[329,28],[335,27],[341,25],[347,26],[353,28],[359,32],[365,36]], // P
+ [[400,37],[406,33],[412,32],[418,29],[424,30],[430,31],[436,34]],                                                                   // I
+ [[452,37],[458,33],[464,32],[470,29],[476,29],[482,31],[488,34],[542,37],[548,34],[554,32],[560,29],[566,32],[572,33],[578,35]],    // N
+ [[591,38],[597,34],[603,33],[609,29],[615,29],[621,31],[627,33],[633,31],[639,30],[645,28],[651,26],[657,29],[663,30],[669,32],[675,31],[681,30],[687,29],[693,32],[699,34]], // E
+ [[21,162],[27,160],[33,159],[39,156],[45,157],[51,159],[57,160],[63,159],[69,159],[75,156],[81,155],[87,154],[93,156],[99,156],[105,158],[111,159],[117,158],[123,158],[129,158],[135,161],[141,165]], // R
+ [[177,166],[183,162],[189,162],[195,159],[201,159],[207,161],[213,161],[219,164],[279,164],[285,162],[291,160],[297,158],[303,160],[309,161],[315,163],[321,165]], // U
+ [[338,174],[344,169],[350,167],[356,163],[362,162],[368,160],[374,157],[380,155],[386,154],[392,156],[398,156],[404,157],[410,157],[416,157],[422,158],[428,160],[434,163],[440,163],[446,167]], // S
+ [[476,166],[482,162],[488,161],[494,158],[500,159],[506,161],[512,162],[518,164],[578,166],[584,162],[590,161],[596,158],[602,158],[608,160],[614,162],[620,164]]]; // H
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+var fx={ok:false,raf:0,last:0,go:0,w:0,h:0,flakes:[],parts:[],cl:null,bz:null,next:0,drew:false};
+let xb=null,xf=null;
+try{xb=ui('fxBack').getContext('2d');xf=ui('fxFront').getContext('2d');fx.ok=!!(xb&&xf);}catch(e){fx.ok=false;}
+const fxNow=()=>performance.now()/1000,fxR=(a,b)=>a+Math.random()*(b-a);
+const fxTitle=()=>homeView==='title'&&!page&&S.state==='menu'&&!document.hidden&&!RM.matches;
+function fxFlake(top){const z=Math.random(),q=z*z;
+  return {z,x:Math.random()*fx.w,y:top?-4:Math.random()*fx.h,r:FXC.snowR[0]+(FXC.snowR[1]-FXC.snowR[0])*q,v:FXC.snowV[0]+(FXC.snowV[1]-FXC.snowV[0])*z,
+    a:.22+.5*z,sw:fxR(...FXC.snowSway),f:fxR(.25,.7),ph:Math.random()*7};}
+function fxSize(){if(!fx.ok)return;
+  const m=ui('menu'),w=m.clientWidth||innerWidth,h=m.clientHeight||innerHeight;
+  let d=Math.min(devicePixelRatio||1,FXC.dprMax);if(w*h*d*d>FXC.pxMax)d=Math.sqrt(FXC.pxMax/(w*h));
+  fx.w=w;fx.h=h;for(const [c,x] of [[ui('fxBack'),xb],[ui('fxFront'),xf]]){c.width=Math.max(1,Math.round(w*d));c.height=Math.max(1,Math.round(h*d));x.setTransform(d,0,0,d,0,0);}
+  const mob=document.body.classList.contains('touch')||Math.min(w,h)<520,[a,b]=mob?FXC.snowMobile:FXC.snowPC;
+  const n=Math.round(Math.min(b,Math.max(a,b*w*h/(mob?900*420:1600*900))));
+  fx.flakes=fx.flakes.filter(f=>f.x<=w&&f.y<=h);while(fx.flakes.length<n)fx.flakes.push(fxFlake(false));fx.flakes.length=n;
+  fxTail();fx.drew=true;}
+// tail lamps follow #hTitle's own background-position and cover scale; a lamp cut off by the edge is hidden
+function fxTail(){const el=ui('hTitle'),w=el.clientWidth,h=el.clientHeight,T=FXC.tail,s=Math.max(w/T.W,h/T.H);
+  const p=(getComputedStyle(el).backgroundPosition||'').split(',')[0].trim().split(/\s+/).map(v=>/%$/.test(v)?parseFloat(v)/100:NaN);
+  const px=isNaN(p[0])?.62:p[0],py=isNaN(p[1])?.5:p[1],d=T.d*s;
+  document.querySelectorAll('#hTitle .tl').forEach((g,i)=>{const [x,y]=T.at[i],X=x*s+(w-T.W*s)*px,Y=y*s+(h-T.H*s)*py,in_=X-d*.2>=0&&X+d*.2<=w&&Y-d*.2>=0&&Y+d*.2<=h;
+    g.style.left=X+'px';g.style.top=Y+'px';g.style.setProperty('--d',d+'px');g.classList.toggle('on',in_);});}
+// the snow cap of GET READY (its ::before) gives the line the puff starts from
+function fxBurst(){const b=ui('readyBtn'),r=b.getBoundingClientRect(),m=ui('menu').getBoundingClientRect(),c=getComputedStyle(b,'::before');
+  let L=parseFloat(c.left),W=parseFloat(c.width),T=parseFloat(c.top),H=parseFloat(c.height);if(!(W>0)){L=0;W=r.width;}if(!(H>0)){T=-8;H=16;}
+  const n=Math.round(fxR(...FXC.burst));
+  for(let i=0;i<n;i++){const ang=fxR(-Math.PI*.92,-Math.PI*.08),v=fxR(...FXC.burstV);
+    fx.parts.push({x:r.left-m.left+L+Math.random()*W,y:r.top-m.top+T+H*fxR(.25,.6),vx:Math.cos(ang)*v*1.15,vy:Math.sin(ang)*v,g:FXC.burstG,r:fxR(1.1,3),age:0,life:fxR(...FXC.burstLife),a:1});}
+  b.classList.add('puff');}
+// streaks for one gust from the lower left to the upper right
+function fxStreaks(){const w=fx.w,h=fx.h,n=Math.round(Math.min(FXC.blizN[1],Math.max(FXC.blizN[0],FXC.blizN[1]*w*h/(1600*900)))),k=Math.max(1,Math.hypot(w,h)/1100),out=[];
+  for(let i=0;i<n;i++)out.push({x:fxR(-.55,.45)*w,y:fxR(.45,1.35)*h,v:fxR(1900,3100)*k,len:fxR(28,110)*k,lw:fxR(1,2.8),a:fxR(.35,.85),dl:fxR(0,.09)});return out;}
+function fxLogoDrop(){const img=document.querySelector('.tLogo img'),r=img&&img.getBoundingClientRect(),m=ui('menu').getBoundingClientRect();
+  if(!r||!r.width)return;const k=r.width/725,L=LOGO_SNOW[Math.floor(Math.random()*LOGO_SNOW.length)],p=L[Math.floor(Math.random()*L.length)];
+  fx.cl={x:r.left-m.left+(p[0]+fxR(-2,2))*k,y:r.top-m.top+(p[1]+4)*k,vy:0,r:Math.max(2,4.2*k),age:0,fall:fxR(.32,.5),k};}
+function fxView(v){if(v==='title')ui('readyBtn').classList.remove('puff');queueMicrotask(fxWake);}
+function fxCancel(back){clearTimeout(fx.go);fx.go=0;fx.bz=null;fx.parts.length=0;homeGuard=0;ui('menu').classList.remove('guard');ui('readyBtn').classList.remove('puff');
+  if(back&&history.state&&history.state.ar==='ready')history.back();fxWake();}
+function fxWake(){if(!fx.ok)return;ui('menu').classList.toggle('fxOff',!fxTitle());if(!fx.raf){fx.last=fxNow();fx.raf=requestAnimationFrame(fxFrame);}}
+function fxFrame(){fx.raf=0;const t=fxNow(),dt=Math.min(.05,Math.max(0,t-fx.last));fx.last=t;const title=fxTitle(),W=fx.w,H=fx.h;if(title===ui('menu').classList.contains('fxOff'))ui('menu').classList.toggle('fxOff',!title);
+  if(title){xb.clearRect(0,0,W,H);
+    for(const f of fx.flakes){f.y+=f.v*dt;if(f.y>H+4){Object.assign(f,fxFlake(true));}
+      const x=f.x+Math.sin(f.ph+t*f.f)*f.sw;xb.globalAlpha=f.a;xb.fillStyle='#eef4ff';xb.beginPath();xb.arc(x,f.y,f.r,0,7);xb.fill();}
+    xb.globalAlpha=1;
+    if(!fx.go&&!fx.cl){if(!fx.next)fx.next=t+fxR(...FXC.logoGap);else if(t>=fx.next){fx.next=t+fxR(...FXC.logoGap);fxLogoDrop();}}}
+  else fx.next=0;
+  // falling logo clump: hangs for a moment, drops, then breaks into a few pieces that fade slowly
+  if(fx.cl){const c=fx.cl;c.age+=dt;if(c.age>.12){c.vy+=240*dt;c.y+=c.vy*dt;}
+    if(c.age>=c.fall||!title){if(title){const n=Math.round(fxR(...FXC.logoBits));for(let i=0;i<n;i++)fx.parts.push({x:c.x+fxR(-2,2)*c.k,y:c.y,vx:fxR(-26,26)*c.k,vy:fxR(-20,30),g:150,r:c.r*fxR(.35,.6),age:0,life:fxR(.6,1),a:.95});}fx.cl=null;}}
+  const live=fx.parts.length||fx.cl||fx.bz;
+  if(live||fx.drew){xf.clearRect(0,0,W,H);fx.drew=false;}
+  if(fx.cl){xf.globalAlpha=Math.min(1,fx.cl.age/.12);xf.fillStyle='#f4f8ff';xf.beginPath();xf.arc(fx.cl.x,fx.cl.y,fx.cl.r,0,7);xf.fill();fx.drew=true;}
+  for(let i=fx.parts.length-1;i>=0;i--){const p=fx.parts[i];p.age+=dt;if(p.age>=p.life){fx.parts.splice(i,1);continue;}
+    p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;const q=p.age/p.life;xf.globalAlpha=p.a*(1-q*q);xf.fillStyle='#f6f9ff';xf.beginPath();xf.arc(p.x,p.y,p.r,0,7);xf.fill();fx.drew=true;}
+  // blizzard: thickest at the switch, clear again by FXC.blizEnd. A light blue-grey haze, never a white flash.
+  if(fx.bz){const u=t-fx.bz.t0,S0=FXC.blizStart,S1=FXC.blizSwap,S2=FXC.blizEnd;
+    if(u>=S2)fx.bz=null;else if(u>=S0){const env=u<S1?(u-S0)/(S1-S0):1-(u-S1)/(S2-S1);
+      const g=xf.createLinearGradient(0,H,W,0);g.addColorStop(0,'rgba(214,226,242,'+(FXC.blizHaze*env)+')');g.addColorStop(.6,'rgba(214,226,242,'+(FXC.blizHaze*env*.6)+')');g.addColorStop(1,'rgba(214,226,242,0)');
+      xf.globalAlpha=1;xf.fillStyle=g;xf.fillRect(0,0,W,H);
+      const dx=.88,dy=-.48;xf.lineCap='round';xf.strokeStyle='#f2f7ff';
+      for(const s of fx.bz.s){const a=u-S0-s.dl;if(a<0)continue;const x=s.x+dx*s.v*a,y=s.y+dy*s.v*a;xf.globalAlpha=s.a*env;xf.lineWidth=s.lw;xf.beginPath();xf.moveTo(x,y);xf.lineTo(x-dx*s.len,y-dy*s.len);xf.stroke();}
+      fx.drew=true;}}
+  xf.globalAlpha=1;
+  if(title||fx.parts.length||fx.cl||fx.bz||fx.drew)fx.raf=requestAnimationFrame(fxFrame);
+  else ui('menu').classList.toggle('fxOff',true);}
+if(fx.ok){fxSize();let rz=0;addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(fxSize);});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&fx.go)fxCancel(true);fxWake();});
+  try{RM.addEventListener('change',fxWake);}catch(e){}}
+window.__fx={get state(){return {raf:!!fx.raf,go:!!fx.go,bz:!!fx.bz,parts:fx.parts.length,cl:!!fx.cl,flakes:fx.flakes.length,off:ui('menu').classList.contains('fxOff'),tl:[...document.querySelectorAll('#hTitle .tl')].map(g=>g.classList.contains('on')?[Math.round(parseFloat(g.style.left)),Math.round(parseFloat(g.style.top))]:null)};},C:FXC,drop:()=>fxLogoDrop(),f0:()=>fx.flakes[0]&&{y:fx.flakes[0].y,v:fx.flakes[0].v}};
+// start: a fresh launch always shows the title; only a course-change reload comes back to the ready screen
+{let back=null;try{back=sessionStorage.getItem('alpinerush.home');sessionStorage.removeItem('alpinerush.home');}catch(e){}
+ if(back==='ready'){try{history.pushState({ar:'ready'},'');}catch(e){}homeShow('ready',false);}else homeShow('title',false);}
+window.__home={show:homeShow,get view(){return homeView;}};
+function setSound(on,start=true){AUD.on=!!on;try{localStorage.setItem('alpinerush.sound',on?'1':'0');}catch(e){}
+  for(const id of ['sndT','sndR']){const b=ui(id);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'소리 켜짐, 누르면 끄기':'소리 꺼짐, 누르면 켜기');}
+  if(on&&start){initAudio();if(AUD.ctx&&AUD.ctx.state==='suspended')AUD.ctx.resume();}}
+try{setSound(localStorage.getItem('alpinerush.sound')!=='0',false);}catch(e){setSound(true,false);}
+for(const id of ['sndT','sndR'])ui(id).onclick=()=>setSound(!AUD.on);
+window.__AUD=AUD; // read-only look for the tests
 refreshMenu();
 function goState(txt,p){const b=ui('goBtn');b.disabled=p<1;ui('goTxt').textContent=txt;ui('goFill').style.width=p*100+'%';}
 syncGo();
@@ -3785,14 +4021,14 @@ function frame(now){
   if(GFX.fps===30&&now-lastDraw<29){requestAnimationFrame(frame);return;}lastDraw=now;
   document.body.classList.toggle('racing',S.state==='race'||S.state==='countdown');
   const upright=innerHeight>innerWidth;
-  if(IS_TOUCH&&upright&&(S.state==='race'||S.state==='countdown')&&!S.paused&&!document.body.classList.contains('portraitOk')){rotatePaused=S.state==='countdown';togglePause();}
+  if(IS_TOUCH&&upright&&(S.state==='race'||S.state==='countdown')&&!S.paused){rotatePaused=S.state==='countdown';togglePause();}
   else if(rotatePaused&&!upright){rotatePaused=false;if(S.paused&&S.state==='countdown')togglePause();} // turned to landscape: carry on with the countdown
   requestAnimationFrame(frame);
   const gap=(now-last)/1000;last=now;let dt=Math.min(0.05,gap);
   // only a running race is held: a long first frame (shaders being prepared) during the countdown is simply skipped
   if(S.state==='race'&&!S.paused&&gap>STALL&&S.mode!=='tech')holdRace('화면이 잠시 멈춰서 일시정지했습니다. 멈춘 시간은 기록에 들어가지 않습니다.');
   const simDt=S.paused||gap>STALL?0:gap;
-  if(S.state==='menu'){if(warm>0){warm--;menuCamera(menuT);renderer.render(scene,camera);}return;} // hidden behind the menu: only warm up the shaders, then rest
+  if(S.state==='menu'){updateAudio(null,false,dt);if(warm>0){warm--;menuCamera(menuT);renderer.render(scene,camera);}return;} // hidden behind the menu: only warm up the shaders, then rest
   if(!S.paused){
     TUT.slow+=((TUT.on&&TUT.demo&&S.state==='race'&&(TUT.phase==='turn'||TUT.phase==='exit')?.5:1)-TUT.slow)*Math.min(1,simDt*6);
   acc+=simDt*TUT.slow;while(acc>=DT){simStep(DT);acc-=DT;}
