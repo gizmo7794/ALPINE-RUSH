@@ -170,7 +170,7 @@ body.touch #countTip{font-size:12px;top:56%}
 #menu,.page{position:fixed;top:0;left:0;width:100%;height:100vh;height:100dvh;display:none;background:var(--coal);color:var(--snow);overflow:hidden;word-break:keep-all}
 :where(#menu,.page) button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #menu :focus-visible,.page :focus-visible,.page input:focus-visible+*{outline:3px solid var(--snow);outline-offset:3px}
-:root{--ver:"v3.5"} /* 업데이트 번호: 새 버전마다 여기만 바꿈 (버전 보관 폴더, 업데이트 기록.md와 같은 번호) */
+:root{--ver:"v3.6"} /* 업데이트 번호: 새 버전마다 여기만 바꿈 (버전 보관 폴더, 업데이트 기록.md와 같은 번호) */
 .ver::after{content:var(--ver)}.ver{font-size:14px;font-weight:700;letter-spacing:.03em;color:#fff;opacity:.6;text-shadow:0 1px 3px rgba(0,0,0,.8);pointer-events:none}
 #mTop .ver{margin-left:auto;align-self:flex-start;height:48px;line-height:48px;padding-right:10px}#pause .ver{margin-top:22px;text-align:center}
 #menu.on{display:grid;grid-template:"top" auto "car" minmax(0,1fr) "act" auto/minmax(0,1fr)}
@@ -3105,13 +3105,14 @@ function unlockAudio(){initAudio();if(AUD.ctx&&AUD.ctx.state==='suspended')AUD.c
 function goFullscreen(){if(!IS_TOUCH||document.fullscreenElement)return;const d=document.documentElement;
   const p=d.requestFullscreen?d.requestFullscreen({navigationUI:'hide'}):d.webkitRequestFullscreen?d.webkitRequestFullscreen():null;
   Promise.resolve(p).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{});}
-const DEMO={on:false,prev:null,fast:1,crawlV:3,timer:0}; // crawlV: course 3 demo speed (m/s); faster gets stuck on rocks
+const DEMO={on:false,prev:null,fast:1,crawlV:3,timer:0,f:2.4,drift:.9,cf:1,line:.6,tries:30,budget:2500,learned:null,cstart:1.6,ctries:16,cbudget:3500}; // f: speed against the normal autopilot, line: share of the rival's racing line, tries/budget(ms): practice laps before the demo // crawlV: course 3 demo speed (m/s); faster gets stuck on rocks
 function setDemoFast(f){DEMO.fast=f;for(const b of document.querySelectorAll('#demoBar [data-f]'))b.setAttribute('aria-pressed',+b.dataset.f===f);}
 function startDemo(){clearTimeout(DEMO.timer);DEMO.prev=S.mode;DEMO.on=true;S.mode='ta';setDemoFast(1);document.body.classList.add('demo');
-  ui('demoTxt').textContent=`시범 주행 · ${COURSES[COURSE_ID].name} · ${CAR_DEFS[S.carId].short}`;goFullscreen();startRace();}
+  ui('demoTxt').textContent=`시범 주행 · ${COURSES[COURSE_ID].name} · ${CAR_DEFS[S.carId].short}`;goFullscreen();startRace();learnDemo();}
 function stopDemo(){if(!DEMO.on)return;DEMO.on=false;S.mode=DEMO.prev;document.body.classList.remove('demo');clearTimeout(DEMO.timer);}
 function endDemo(){updateHUD();S.state='demoEnd';toast('시범 주행 끝',`${fmt(raceT)} · 이제 직접 달려 보세요!`,'#ffb02e');DEMO.timer=setTimeout(()=>{if(S.state==='demoEnd')toMenu();},2600);}
-ui('demoBtn').onclick=startDemo;
+ui('demoBtn').onclick=()=>{const b=ui('demoBtn');if(b.disabled)return;b.disabled=true;const old=b.innerHTML;b.lastChild.textContent='준비 중';
+  setTimeout(()=>{try{startDemo();}finally{b.innerHTML=old;b.disabled=false;}},40);};
 for(const b of document.querySelectorAll('#demoBar [data-f]'))b.onclick=()=>setDemoFast(+b.dataset.f);
 ui('demoView').onclick=()=>nextView();ui('demoStop').onclick=()=>toMenu();
 function readInput(){
@@ -3123,13 +3124,49 @@ function readInput(){
 }
 // autopilot (testing): follows centerline with the car's own speed profile, normal steering only
 let apProf=null,apFor=null;
+let apLineC=null;const racingLine=()=>{if(!apLineC||apLineC.id!==car.def.id)apLineC={id:car.def.id,off:makeBot(car.def,'hard').off};return apLineC.off;};
+let apCrawl=null,apRev=0,apWedge=0,apLearnT=-1,apWedges=0;
+function crawlPace(f){if(!apCrawl||apCrawl.id!==car.def.id){apCrawl={id:car.def.id,prof:makeBot(car.def,'hard').prof};}
+  let m=9;for(let k=car.idx;k<Math.min(T.N,car.idx+6);k++)m=Math.min(m,apCrawl.prof[k]);return Math.max(1.6,m/.85*f*(apCrawl.mul?apCrawl.mul[car.idx]:1));}
+function crawlFast(){ // wedged against a rock: back off a little, then try again
+  const now=apLearnT>=0?apLearnT:raceT;if(car.wall>0&&Math.abs(car.v)<.4){apWedge+=1/120;if(apWedge>.25){apRev=now+.7;apWedge=0;apWedges++;}}else apWedge=Math.max(0,apWedge-1/240);
+  if(now<apRev)return{throttle:false,brake:false,noReverse:false,steer:0,drift:true};
+  return null;}
+function learnCrawl(){ // course 3: start brisk, slow down where it rolled over or got wedged; keep the fastest lap without a roll-over
+  const def=car.def,me=car,t0=performance.now();crawlPace(1);const mul=apCrawl.mul=new Float32Array(T.N).fill(DEMO.cstart),mark=new Uint8Array(T.N);
+  let laps=0,bad=[],t=0,bestT=1e9,bestMul=null,log=[];
+  try{for(;laps<DEMO.ctries&&performance.now()-t0<DEMO.cbudget;laps++){
+    const c=newCar(def);placeCarAt(c,4);c.maxIdx=4;c.vx=c.vz=0;car=c;bad=[];t=0;apRev=0;apWedge=0;let was=false,w0=apWedges=0,flips=0;
+    while(c.maxIdx<T.finishIdx&&t<400&&flips<6){apLearnT=t;stepCar(c,autopilot(),DT,type=>{if(type==='flipEnd'){let i=Math.max(4,c.idx-7);placeCarAt(c,i);}});t+=DT;
+      const f=c.flipT>0;if(f&&!was){bad.push(c.idx);flips++;}was=f;if(apWedges>w0){bad.push(c.idx);w0=apWedges;}}
+    log.push(Math.round(t)+(flips?'f'+flips:'')+'w'+bad.length+'@'+bad.slice(0,4).join('/'));if(!flips&&t<bestT){bestT=t;bestMul=mul.slice();}
+    const failed=c.maxIdx<T.finishIdx;
+    for(const i of bad)for(let k=Math.max(0,i-30);k<=Math.min(T.N-1,i+4);k++){mul[k]=Math.max(.5,mul[k]*.86);mark[k]=1;}
+    // failed lap: a little slower everywhere else too; clean lap: try the trouble-free parts a little faster
+    if(failed)for(let k=0;k<T.N;k++){if(!mark[k])mul[k]*=.93;}else if(!bad.length)for(let k=0;k<T.N;k++){if(!mark[k])mul[k]*=1.05;}}
+  }finally{car=me;apLearnT=-1;apRev=0;apWedge=0;if(bestMul){apCrawl.mul=bestMul;t=bestT;}}
+  DEMO.learned={laps,hits:bad.length,lap:+t.toFixed(2),ms:Math.round(performance.now()-t0),log};}
+function learnDemo(){if(CRAWL)return learnCrawl();
+  const def=car.def,F=DEMO.f,prof=speedProfile(def,F,false),me=car,t0=performance.now();apProf=prof;apFor=def.id+'/'+F;
+  let laps=0,hits=[],t=0;
+  try{for(;laps<DEMO.tries&&performance.now()-t0<DEMO.budget;laps++){
+    const c=newCar(def);placeCarAt(c,4);c.maxIdx=4;c.vx=c.vz=0;c.grip=SURF[SURF_KEYS[T.S[4]]].grip;car=c;hits=[];t=0;let was=false,w0=apWedges=0,flips=0;
+    while(c.maxIdx<T.finishIdx&&t<600){let crash=false;stepCar(c,autopilot(),DT,type=>{if(type==='crash')crash=true;});t+=DT;
+      const w=(c.contact||0)>0||crash;if(w&&!was)hits.push(c.idx);was=w;
+      if(crash){placeCarAt(c,Math.max(4,CPS.filter(k=>k<=c.maxIdx).pop()||4));t+=3;}}
+    if(!hits.length)break;
+    for(const i of hits)for(let k=Math.max(0,i-70);k<=Math.min(T.N-1,i+6);k++)prof[k]*=k>i-30?.93:.965;}
+  }finally{car=me;}
+  DEMO.learned={laps,hits:hits.length,lap:+t.toFixed(2),ms:Math.round(performance.now()-t0)};}
 function autopilot(){
-  if(CRAWL){const v=window.__AR.apV||(DEMO.on?DEMO.crawlV:2.2),o=window.__AR.apOff||0,la=Math.min(T.N-2,car.idx+3);const tx=T.X[la]+Math.cos(T.H[la])*(LINE[la]*(o?0:1)+o),tz=T.Z[la]-Math.sin(T.H[la])*(LINE[la]*(o?0:1)+o);let dh=((Math.atan2(tx-car.x,tz-car.z)-car.h+Math.PI*3)%(Math.PI*2))-Math.PI;
+  if(CRAWL){const fast=window.__AR.apCF||(DEMO.on?DEMO.cf:0);
+    if(fast&&!window.__AR.apV){const r=crawlFast(fast);if(r)return r;}
+    const v=window.__AR.apV||(fast?crawlPace(fast):2.2),o=window.__AR.apOff||0,la=Math.min(T.N-2,car.idx+3);const tx=T.X[la]+Math.cos(T.H[la])*(LINE[la]*(o?0:1)+o),tz=T.Z[la]-Math.sin(T.H[la])*(LINE[la]*(o?0:1)+o);let dh=((Math.atan2(tx-car.x,tz-car.z)-car.h+Math.PI*3)%(Math.PI*2))-Math.PI;
     return{throttle:car.v<v,brake:car.v>v*1.1+.1,noReverse:true,steer:clamp(dh*2.2,-1,1),drift:false};}
-  if(apFor!==car.def.id){apProf=speedProfile(car.def,0.9,false);apFor=car.def.id;}
+  {const F=window.__AR.apF||(DEMO.on?DEMO.f:0.9),key=car.def.id+'/'+F;if(apFor!==key){apProf=speedProfile(car.def,F,false);apFor=key;}}
   const sp=Math.hypot(car.vx,car.vz);const la=Math.min(T.N-1,car.idx+Math.round(6+sp*0.5));
-  const tx=T.X[la],tz=T.Z[la];const ang=Math.atan2(tx-car.x,tz-car.z);let dh=((ang-car.h+Math.PI*3)%(Math.PI*2))-Math.PI;
-  const D=window.__AR.apDrift;
+  const LN=(window.__AR.apLine||(DEMO.on&&DEMO.line))?racingLine():null,lo=LN?LN[la]*(window.__AR.apLine||DEMO.line):0,tx=T.X[la]+Math.cos(T.H[la])*lo,tz=T.Z[la]-Math.sin(T.H[la])*lo;const ang=Math.atan2(tx-car.x,tz-car.z);let dh=((ang-car.h+Math.PI*3)%(Math.PI*2))-Math.PI;
+  const D=window.__AR.apDrift||(DEMO.on?DEMO.drift:0);
   let mv=1e9;for(let k=car.idx;k<Math.min(T.N,car.idx+Math.round(sp*1.2)+5);k++){let v=apProf[k];if(D&&Math.abs(T.K[k])>1/30)v*=D;mv=Math.min(mv,v);}
   // drift: in tight corners, hold drift while the car still needs to rotate; steering toward the target countersteers automatically
   let drift=false;
