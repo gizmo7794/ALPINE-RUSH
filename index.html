@@ -160,7 +160,7 @@ body.touch #countTip{font-size:12px;top:56%}
 #menu,.page{position:fixed;top:0;left:0;width:100%;height:calc(var(--vh) * 100);height:calc(var(--dvh) * 100);display:none;background:var(--coal);color:var(--snow);overflow:hidden;word-break:keep-all}
 :where(#menu,.page) button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #menu :focus-visible,.page :focus-visible,.page input:focus-visible+*{outline:3px solid var(--snow);outline-offset:3px}
-:root{--ver:"v3.13"} /* 업데이트 번호: 새 버전마다 여기만 바꿈 (버전 보관 폴더, 업데이트 기록.md와 같은 번호) */
+:root{--ver:"v3.14"} /* 업데이트 번호: 새 버전마다 여기만 바꿈 (버전 보관 폴더, 업데이트 기록.md와 같은 번호) */
 .ver::after{content:var(--ver)}.ver{font-size:14px;font-weight:700;letter-spacing:.03em;color:#fff;opacity:.6;text-shadow:0 1px 3px rgba(0,0,0,.8);pointer-events:none}
 #mTop .ver{margin-left:auto;align-self:flex-start;height:48px;line-height:48px;padding-right:10px}#pause .ver{margin-top:22px;text-align:center}
 #menu.on{display:grid;grid-template:"top" auto "car" minmax(0,1fr) "act" auto/minmax(0,1fr)}
@@ -533,23 +533,105 @@ body.touch #hud #techBar{bottom:calc(var(--saB) + 4px);padding:3px}
 body.touch #hud #techBar button{height:32px;min-width:40px;padding:0 8px;font-size:12px}
 body.touch #hud #techName{display:none}
 body.touch #hud #tutCap{top:calc(var(--saT) + 106px);font-size:12px;padding:3px 10px;max-width:calc(var(--vw) * 52)}
-/* volume (v3.13) */
-.snd[data-lv=low] .w2{display:none}
-#volPop{position:absolute;z-index:45;display:flex;align-items:center;gap:10px;padding:5px 14px 5px 5px;border-radius:30px;
-  background:rgba(8,18,40,.86);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25),0 8px 22px rgba(0,0,0,.35);color:#fff}
-#volPop[hidden]{display:none}
-#volPop .snd{width:40px;height:40px;background:rgba(255,255,255,.08);box-shadow:none}
-#volPop .snd svg{width:22px;height:22px}
-#volR{-webkit-appearance:none;appearance:none;width:150px;height:28px;background:transparent;margin:0;cursor:pointer;touch-action:none;--p:100%}
-#volR::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--lime) 0 var(--p),rgba(255,255,255,.25) var(--p))}
-#volR::-moz-range-track{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--lime) 0 var(--p),rgba(255,255,255,.25) var(--p))}
-#volR::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;border-radius:50%;background:#fff;border:0;box-shadow:0 1px 4px rgba(0,0,0,.4)}
-#volR::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:0}
-#volR.off::-webkit-slider-runnable-track{background:rgba(255,255,255,.25)}
-#volR.off::-moz-range-track{background:rgba(255,255,255,.25)}
-#volR:focus-visible{outline:2px solid var(--lime);outline-offset:4px;border-radius:4px}
-#volN{min-width:42px;font-size:14px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
-body.touch #volR{width:130px}
+/* sound (v3.14) */
+#optSound{padding:14px 0 6px;border-bottom:1px solid var(--line)}
+#optSound h3{font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--lime,#c9f23d);margin:0 0 2px}
+#optSound .sw{border-bottom:0;padding-top:6px}
+#optSound .vRow{display:grid;grid-template-columns:minmax(0,1fr) 52px;grid-template-areas:"l n" "r r";align-items:end;gap:2px 10px;padding:10px 0 4px}
+#optSound .vRow label{grid-area:l;display:block}#optSound .vRow label b{display:block;font-size:16px;font-weight:800}
+#optSound .vRow label small{display:block;font-size:12px;line-height:1.45;color:var(--ice)}
+#optSound .vRow output{grid-area:n;text-align:right;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+#optSound .vRow input{grid-area:r}
+#optSound input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer;touch-action:none;--p:0%}
+#optSound input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#fff 0 var(--p),rgba(255,255,255,.22) var(--p))}
+#optSound input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#fff 0 var(--p),rgba(255,255,255,.22) var(--p))}
+#optSound input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#fff;border:3px solid var(--navy,#0e1f40);box-shadow:0 0 0 1.5px #fff,0 2px 6px rgba(0,0,0,.4)}
+#optSound input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--navy,#0e1f40)}
+#optSound input[type=range]:focus-visible{outline:2px solid var(--lime,#c9f23d);outline-offset:2px;border-radius:6px}
+#optSound.muted .vRow{opacity:.55}
+#optSound .vReset{display:block;margin:12px 0 8px auto;min-height:44px;padding:0 18px;border-radius:6px;border:1.5px solid rgba(255,255,255,.5);background:none;color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+#optSound .vReset:focus-visible{outline:2px solid var(--lime,#c9f23d);outline-offset:2px}
+#sndDlg{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(4,10,22,.62)}
+#sndDlg[hidden]{display:none}
+#sndDlg .sdBox{width:min(520px,calc(100% - 32px));max-height:calc(100% - 24px);overflow-y:auto;overscroll-behavior:contain;padding:6px 20px 8px;border-radius:10px;background:var(--navy,#0e1f40);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18),0 18px 50px rgba(0,0,0,.5);color:#fff;text-align:left}
+#sndDlg header{display:flex;align-items:center;justify-content:space-between}
+#sndDlg h2{font-size:20px;font-weight:800}
+#sndDlg .icon{width:48px;height:48px;display:grid;place-items:center;border:0;background:none;color:#fff;cursor:pointer}
+#sndDlg .icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+#sndDlg #optSound{border-bottom:0}
+#sndDlg #optSound h3{display:none}
+body.touch #sndDlg .sdBox{padding:2px 14px 4px}
+body.touch #sndDlg #optSound .vRow{padding:4px 0 0}
+body.touch #sndDlg #optSound .vRow label small{display:none}
+/* ===== pages in the main-screen look (v3.14) ===== */
+.page{--coal:#0b1730;--slate:#14294f;--line:rgba(214,228,255,.16);--ice:#b9c8e0;--amber:var(--lime);--ink:var(--navy);
+  background:#0b1730;background-image:radial-gradient(110% 70% at 85% -15%,rgba(98,146,224,.30),rgba(98,146,224,0) 62%),linear-gradient(180deg,#10244a 0%,#0b1730 55%,#08122a 100%)}
+.page header{border-bottom:0;background:linear-gradient(180deg,rgba(6,14,32,.55),rgba(6,14,32,0))}
+.page header h2{font-family:"Arial Black","Segoe UI Black","Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-weight:900;font-style:italic;font-size:26px;letter-spacing:.01em;
+  color:#fff;text-shadow:0 -2px 0 rgba(200,226,255,.5),0 4px 12px rgba(0,0,0,.35)}
+.page header .icon{color:#fff}
+.page footer{border-top:0;background:linear-gradient(0deg,rgba(8,18,40,.96) 55%,rgba(8,18,40,0));padding-top:18px}
+.page legend,#optSound h3{color:var(--lime);font-size:13px;font-weight:800;letter-spacing:.08em}
+.page .note,.page .tIntro{color:var(--ice)}
+/* white snow buttons: 적용 / 이 차로 선택 */
+.page #applyBtn.pSnow,.page #carOk.pSnow{border-radius:0;background:none;color:var(--navy)}
+.page .pSnow{--sk:16px;--cap:16px;position:relative;isolation:isolate;max-width:560px;height:56px;border:0;border-radius:0;background:none;color:var(--navy);
+  font-family:"Arial Black","Segoe UI Black","Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-weight:900;font-style:italic;font-size:22px;letter-spacing:.02em;
+  filter:drop-shadow(0 6px 14px rgba(0,8,26,.45));cursor:pointer}
+.page .pSnow::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#fff,#e6eef6);clip-path:polygon(var(--sk) 0,100% 0,calc(100% - var(--sk)) 100%,0 100%)}
+.page .pSnow::before{content:"";position:absolute;z-index:2;left:calc(var(--sk) * .55);right:calc(var(--sk) * -.1);top:calc(var(--cap) * -.5);height:var(--cap);background:url(assets/home_snow.webp) 0 0/100% 100% no-repeat;pointer-events:none}
+.page .pSnow:focus-visible{outline:3px solid var(--lime);outline-offset:5px}
+.page .pSnow:active{transform:translateY(1px)}
+/* list rows that open something (주행 기술 list, 주행 팁): white snow cards like the 러쉬 준비 rows */
+.page .go{--sk:14px;--cap:12px;position:relative;isolation:isolate;margin:0 0 16px;padding:10px calc(var(--sk) + 16px) 10px calc(var(--sk) + 14px);border:0;color:var(--navy);
+  filter:drop-shadow(0 5px 12px rgba(0,8,26,.4));cursor:pointer}
+.page .go::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#fff,#e6eef6);clip-path:polygon(var(--sk) 0,100% 0,calc(100% - var(--sk)) 100%,0 100%)}
+.page .go::before{content:"";position:absolute;z-index:2;left:calc(var(--sk) * .55);right:calc(var(--sk) * -.1);top:calc(var(--cap) * -.5);height:var(--cap);background:url(assets/home_snow.webp) 0 0/100% 100% no-repeat;pointer-events:none}
+.page .go b{font-weight:900;font-style:italic;color:var(--navy)}
+.page .go small{color:#41557a}
+.page .go svg{stroke:var(--navy);stroke-width:3}
+.page .go:focus-visible{outline:3px solid var(--lime);outline-offset:4px}
+#techList{padding-top:8px}
+/* choices (코스, 경기 방식, 난이도, 구간): slanted glass cards, the chosen one turns into a white card */
+.page .pick>div{border-radius:0;background:rgba(214,228,255,.07);box-shadow:none;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:background .15s}
+.page .pick:hover>div{background:rgba(214,228,255,.13)}
+.page .pick input:checked+div{background:linear-gradient(#fff,#e6eef6);color:var(--navy);box-shadow:none}
+.page .pick input:checked+div b{font-weight:900;font-style:italic}
+.page .pick input:checked+div .lv{color:#2b4a85}
+.page .pick input:checked+div svg{stroke:var(--navy)}
+.page .pick:has(input:focus-visible){outline:3px solid var(--lime);outline-offset:3px}
+/* settings */
+#settings .seg button{border-radius:0;border:0;background:rgba(214,228,255,.08);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+#settings .seg button[aria-checked="true"]{background:linear-gradient(#fff,#e6eef6);color:var(--navy);font-style:italic;font-weight:900}
+.page .sw[aria-checked=true] i{background:var(--lime)}
+/* cars */
+.page #cPic{background:transparent}
+.page #cPic::after{background:linear-gradient(0deg,#0b1730,rgba(11,23,48,0))}
+.page #cName{font-family:"Arial Black","Segoe UI Black","Malgun Gothic",sans-serif;font-weight:900;font-style:italic;text-shadow:0 -2px 0 rgba(200,226,255,.45)}
+.page .cT{border-radius:0;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);background:rgba(214,228,255,.07)}
+.page .cT[aria-checked=true]{background:rgba(255,255,255,.95);box-shadow:none;color:var(--navy)}
+.page .cT[aria-checked=true] span{color:var(--navy);font-weight:900}
+.page .cT[aria-checked=true]::after{background-color:var(--lime);border-radius:0}
+.page #carBtn:active span{background:rgba(201,242,61,.16)}
+/* ranking */
+.page .rSeg button{border-radius:0;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);background:rgba(214,228,255,.08)}
+.page .rSeg button[aria-pressed=true]{background:linear-gradient(#fff,#e6eef6);box-shadow:none;color:var(--navy);font-weight:900;font-style:italic}
+.page .rChips button[aria-pressed=true]{border-color:var(--lime);color:var(--lime)}
+.page #rList li.me{background:rgba(201,242,61,.12);box-shadow:inset 0 0 0 1.5px var(--lime)}
+.page #rList li.top b{color:var(--lime)}
+.page #rNick button{background:#fff;color:var(--navy);border-radius:0;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);font-style:italic}
+.page #rNick input{background:rgba(214,228,255,.08)}
+/* pause + finish screens: same white slanted buttons, navy text; the secondary ones are frosted glass */
+#pause,#finish{--sk:12px}
+#pause .btn,#finish .btn{border-radius:0;border:0;background:linear-gradient(#fff,#e6eef6);color:var(--navy);font-family:"Arial Black","Segoe UI Black","Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-style:italic;font-weight:900;letter-spacing:.02em;
+  clip-path:polygon(var(--sk) 0,100% 0,calc(100% - var(--sk)) 100%,0 100%);box-shadow:none;padding-left:calc(var(--sk) + 26px);padding-right:calc(var(--sk) + 26px)}
+#pause .btn.ghost,#finish .btn.ghost{background:rgba(214,228,255,.16);color:#fff;border:0}
+#pause .btn.ghost:hover,#finish .btn.ghost:hover{background:rgba(214,228,255,.26)}
+#pause .btn:focus-visible,#finish .btn:focus-visible{outline:3px solid var(--lime);outline-offset:3px;clip-path:none}
+#pause{background:rgba(8,18,40,.72)}
+#sndDlg .sw[aria-checked=true] i{background:var(--lime)}
+#fxT{position:fixed;left:0;top:0;width:calc(var(--vw) * 100);height:calc(var(--vh) * 100);z-index:2147483000;pointer-events:none;display:none}
+#fxT.on{display:block}
 </style>
 <script>
 (function(){var d=document.documentElement;
@@ -573,12 +655,12 @@ var tried=false;addEventListener('pointerdown',function(){if(tried||!d.classList
 <canvas id="c"></canvas>
 
 <!-- MENU: main screen -->
-<div id="menu" class="on hT"><div id="volPop" role="dialog" aria-label="소리 크기" hidden><button id="volMute" class="snd" type="button" aria-pressed="true" aria-label="소리 끄기"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.500h3.500L12 5.500v13l-4.500-4H4z"/><path class="wv w1" d="M15.500 9a4 4 0 0 1 0 6"/><path class="wv w2" d="M18 6.500a7.500 7.500 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button><input id="volR" type="range" min="0" max="100" step="5" value="100" aria-label="소리 크기"><output id="volN" for="volR">100%</output></div>
+<div id="menu" class="on hT">
   <canvas id="fxFront" aria-hidden="true"></canvas>
   <section id="hTitle" aria-label="ALPINE RUSH 타이틀">
     <canvas id="fxBack" aria-hidden="true"></canvas><i class="tl" aria-hidden="true"></i><i class="tl" aria-hidden="true"></i>
     <h1 class="tLogo"><img src="assets/home_logo.webp" width="725" height="300" alt="ALPINE RUSH" draggable="false"></h1>
-    <button id="sndT" class="snd" type="button" aria-pressed="true" aria-label="소리" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.500h3.500L12 5.500v13l-4.500-4H4z"/><path class="wv w1" d="M15.500 9a4 4 0 0 1 0 6"/><path class="wv w2" d="M18 6.500a7.500 7.500 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+    <button id="sndT" class="snd" type="button" aria-pressed="true" aria-label="소리"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.500h3.500L12 5.500v13l-4.500-4H4z"/><path class="wv" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
     <button id="loginBtn" class="snow" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7"/></svg><span id="loginTxt">LOG IN</span></button>
     <button id="readyBtn" class="snow" type="button"><span>GET READY</span><svg class="dbl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5l7 7-7 7M13 5l7 7-7 7"/></svg></button>
     <span class="ver"></span>
@@ -591,7 +673,7 @@ var tried=false;addEventListener('pointerdown',function(){if(tried||!d.classList
       <span class="ver"></span>
       <button id="rankBtn" class="hb" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 20h8"/></svg><span>랭킹</span></button>
       <button id="whoBtn" class="hb" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7"/></svg><span id="whoTxt">게스트</span></button>
-      <button id="sndR" class="snd" type="button" aria-pressed="true" aria-label="소리" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.500h3.500L12 5.500v13l-4.500-4H4z"/><path class="wv w1" d="M15.500 9a4 4 0 0 1 0 6"/><path class="wv w2" d="M18 6.500a7.500 7.500 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+      <button id="sndR" class="snd" type="button" aria-pressed="true" aria-label="소리"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.500h3.500L12 5.500v13l-4.500-4H4z"/><path class="wv" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
       <button class="icon" id="setBtn" type="button" aria-label="환경설정"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg></button>
     </div>
     <div id="mCar"><div id="mStage"><img id="mImg" width="1672" height="941" alt="" draggable="false"></div><div id="mName">DEFENDER OCTA</div><button id="carBtn" type="button" hidden aria-label="차량 변경"></button></div>
@@ -640,7 +722,7 @@ var tried=false;addEventListener('pointerdown',function(){if(tried||!d.classList
     <fieldset id="fsDiff"><legend>라이벌 난이도</legend><div class="seg" id="fDiff"></div></fieldset>
     <fieldset id="fsSec"><legend>연습 구간</legend><div class="stack two" id="fSec"></div></fieldset>
   </div></div>
-  <footer><button id="applyBtn">적용</button></footer>
+  <footer><button id="applyBtn" class="pSnow">적용</button></footer>
 </div>
 
 <!-- CAR SELECTION: one screen for the player's car (main, race setup) and for the rival -->
@@ -651,7 +733,7 @@ var tried=false;addEventListener('pointerdown',function(){if(tried||!d.classList
     <div class="pm"><i aria-hidden="true"></i><span id="cPlus"></span></div><div class="pm"><i aria-hidden="true"></i><span id="cMinus"></span></div>
     <button id="cMore" aria-expanded="false" aria-controls="cSpec">성능 자세히<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div id="cSpec"></div></div>
   <div id="cStrip" role="radiogroup" aria-label="차량"></div>
-  <footer><button id="carOk">이 차로 선택</button></footer>
+  <footer><button id="carOk" class="pSnow">이 차로 선택</button></footer>
 </div>
 
 <!-- SETTINGS -->
@@ -669,6 +751,13 @@ var tried=false;addEventListener('pointerdown',function(){if(tried||!d.classList
     <button class="sw" id="optCoach" role="switch"><span><b>코칭</b><small>주행 중 코너 안내와 게이지를 보여줍니다.</small></span><i></i></button>
     <div class="seg" id="optGfx" role="radiogroup" aria-labelledby="gfxT"><b id="gfxT">화질</b><small>저사양은 그림자를 끄고 화면을 덜 세밀하게 그립니다. 주행과 기록은 그대로입니다.</small><div><button type="button" role="radio" data-q="low">저사양</button><button type="button" role="radio" data-q="mid">기본</button><button type="button" role="radio" data-q="high">고품질</button></div></div>
 <div class="seg" id="optFps" role="radiogroup" aria-labelledby="fpsT"><b id="fpsT">화면 속도</b><small>초당 30장은 배터리와 발열을 줄입니다.</small><div><button type="button" role="radio" data-fps="30">30</button><button type="button" role="radio" data-fps="60">60</button></div></div>
+<span id="sndHome" hidden></span><section id="optSound" aria-labelledby="sndH"><h3 id="sndH">사운드</h3>
+  <button class="sw" id="optMute" type="button" role="switch" aria-checked="true"><span><b>전체 소리</b><small>끄면 음악·엔진·효과음이 모두 멈춥니다. 아래 크기는 그대로 기억합니다.</small></span><i></i></button>
+  <div class="vRow" data-ch="music"><label for="vMusic"><b>배경음악</b><small>메뉴와 경기 음악</small></label><output id="vMusicN" for="vMusic">0%</output><input id="vMusic" type="range" min="0" max="100" step="5" value="0" aria-valuetext="0%"></div>
+  <div class="vRow" data-ch="engine"><label for="vEngine"><b>엔진음</b><small>내 차와 라이벌의 엔진·시동·배기음</small></label><output id="vEngineN" for="vEngine">0%</output><input id="vEngine" type="range" min="0" max="100" step="5" value="0" aria-valuetext="0%"></div>
+  <div class="vRow" data-ch="sfx"><label for="vSfx"><b>효과음</b><small>타이어·노면·드리프트·바람·충돌·카운트다운</small></label><output id="vSfxN" for="vSfx">0%</output><input id="vSfx" type="range" min="0" max="100" step="5" value="0" aria-valuetext="0%"></div>
+  <button class="vReset" id="sndReset" type="button">사운드 기본값 복원</button>
+</section>
 <button class="go" id="tipsBtn"><span><b>주행 팁</b><small>터치·키보드 조작법, 드리프트와 험로 요령</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     <p class="credit">메인 화면 랩터 사진: Ethan Llamas, <a href="https://commons.wikimedia.org/wiki/File:Ford_Ranger_Raptor_P703_2.0_Bi-Turbo_Code_Orange_01.jpg" target="_blank" rel="noopener">위키미디어 공용</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko" target="_blank" rel="noopener">CC BY-SA 4.0</a>. 차만 오려 내고 밤 색감을 입혀 고쳤으며, 고친 그림도 같은 조건으로 씁니다.</p>
   </div></div>
@@ -799,10 +888,13 @@ var tried=false;addEventListener('pointerdown',function(){if(tried||!d.classList
   <div class="row" style="margin-top:24px">
     <button class="btn" id="resumeBtn">계속 (Esc)</button>
     <button class="btn ghost" id="pRestart">재시작 (T)</button>
+    <button class="btn ghost" id="pSound">사운드</button>
     <button class="btn ghost" id="pMenu">메뉴</button>
   </div>
   <div class="ver"></div>
 </div>
+
+<div id="sndDlg" role="dialog" aria-modal="true" aria-labelledby="sndDlgH" hidden><div class="sdBox"><header><h2 id="sndDlgH">사운드</h2><button class="icon" id="sndDlgX" type="button" aria-label="닫고 일시정지 화면으로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div class="sdSlot"></div></div></div>
 
 <!-- FINISH -->
 <div id="finish" class="screen">
@@ -940,6 +1032,7 @@ Object.assign(CAR_DEFS.g63,{photo:'assets/g63_front.webp',ko:'AMG G 63',role:'�
 <script src="assets/engine.js"></script>
 <script src="assets/three.r160.js"></script>
 <script type="module">
+addEventListener('keydown',e=>{if(window.__sndKey)window.__sndKey(e);},true);
 const THREE=window.THREE,{GLTFLoader}=window.THREE_ADDONS;
 
 /* =====================================================================
@@ -2584,7 +2677,7 @@ class RecEngine{
     this.lp.frequency.setTargetAtTime((700+l*1900*R.tone+rn*2600*R.tone)*(seat?.5:1),t,.05);this.low.gain.setTargetAtTime(seat?2:-1,t,.1);}
   stop(){for(const q of this.L)for(const s of q.s)try{s.stop();}catch(e){}}
 }
-function oneShot(k,vol,delay=0,rate=1){const c=AUD.ctx;if(!c||!AUD.on||!REC.buf||!REC.buf[k])return;const s=c.createBufferSource(),g=c.createGain();s.buffer=REC.buf[k];s.playbackRate.value=rate;g.gain.value=vol;s.connect(g);g.connect(AUD.bus);s.start(c.currentTime+delay);duck(MUSIC.duck.engine,.7);return s;}
+function oneShot(k,vol,delay=0,rate=1){const c=AUD.ctx;if(!c||!AUD.on||!REC.buf||!REC.buf[k])return;const s=c.createBufferSource(),g=c.createGain();s.buffer=REC.buf[k];s.playbackRate.value=rate;g.gain.value=vol;s.connect(g);g.connect(AUD.engBus);s.start(c.currentTime+delay);duck(MUSIC.duck.engine,.7);return s;}
 class EngineSound{
   constructor(ctx,def,dest){
     const P=def.sound;this.P=P;this.ctx=ctx;this.def=def;
@@ -2659,14 +2752,17 @@ function musicChain(ctx,dest){const g=ctx.createGain();g.gain.value=0;let n=g;
   const eq=[['lowshelf',170],['peaking',2400],['highshelf',4500]].map(([t,f])=>{const b=ctx.createBiquadFilter();b.type=t;b.frequency.value=f;if(t==='peaking')b.Q.value=.6;n.connect(b);n=b;return b;});n.connect(dest);return {g,eq};}
 function initAudio(){
   if(AUD.ctx)return;const ctx=new (window.AudioContext||window.webkitAudioContext)();AUD.ctx=ctx;
-  const master=ctx.createGain();master.gain.value=0.55*(AUD.vol==null?1:AUD.vol);master.connect(ctx.destination);AUD.master=master;
-  const comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;comp.connect(master);AUD.bus=comp;
+  const out=ctx.createGain();out.gain.value=AUD.on?1:0;out.connect(ctx.destination);AUD.out=out;
+  const master=ctx.createGain();master.gain.value=0.55;master.connect(out);AUD.master=master;
+  const chM=ctx.createGain(),chE=ctx.createGain(),chS=ctx.createGain();AUD.chM=chM;AUD.chE=chE;AUD.chS=chS;mixApply(true);
+  const comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;comp.connect(master);
+  chE.connect(comp);chS.connect(comp);AUD.engBus=chE;AUD.bus=chS; // AUD.bus = effects (hits, beeps); engines use AUD.engBus
   // noise
   const buf=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);const d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;AUD.noiseBuf=buf;
-  const mk=(type,f,q)=>{const s=ctx.createBufferSource();s.buffer=buf;s.loop=true;const fl=ctx.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=ctx.createGain();g.gain.value=0;s.connect(fl);fl.connect(g);g.connect(comp);s.start();return {fl,g};};
+  const mk=(type,f,q)=>{const s=ctx.createBufferSource();s.buffer=buf;s.loop=true;const fl=ctx.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=ctx.createGain();g.gain.value=0;s.connect(fl);fl.connect(g);g.connect(chS);s.start();return {fl,g};};
   AUD.wind=mk('bandpass',500,0.6);AUD.tire=mk('bandpass',1200,2);AUD.roll=mk('lowpass',400,0.7);
   // background music (made on this PC with ACE-Step 1.5) — embedded base64 so it also works from file://
-  AUD.duckGain=ctx.createGain();AUD.duckGain.connect(ctx.destination);{const m=musicChain(ctx,AUD.duckGain);AUD.musicGain=m.g;AUD.musicEq=m.eq;}loadEngineRec(ctx);
+  AUD.duckGain=ctx.createGain();AUD.duckGain.connect(chM);chM.connect(out);{const m=musicChain(ctx,AUD.duckGain);AUD.musicGain=m.g;AUD.musicEq=m.eq;}loadEngineRec(ctx);
   if(window.BGM_DATA){const bin=atob(window.BGM_DATA.data);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
     ctx.decodeAudioData(u.buffer).then(b=>{const s=ctx.createBufferSource();s.buffer=b;s.loop=true;
       s.loopStart=window.BGM_DATA.loopStart||0;s.loopEnd=window.BGM_DATA.loopEnd||b.duration;s.connect(AUD.musicGain);s.start();AUD.music=s;}).catch(e=>console.warn('bgm decode failed',e));}
@@ -2675,8 +2771,8 @@ function initAudio(){
 function startEngines(again){
   if(!AUD.ctx)return;stopEngines();
   if(!REC.buf&&!again){const p=loadEngineRec(AUD.ctx);if(p)p.then(ok=>{if(ok&&ENGINES.player&&!ENGINES.player.rec)startEngines(true);});}
-  ENGINES.player=new EngineSound(AUD.ctx,car.def,AUD.bus);
-  if(bot)ENGINES.bot=new EngineSound(AUD.ctx,bot.def,AUD.bus);
+  ENGINES.player=new EngineSound(AUD.ctx,car.def,AUD.engBus);
+  if(bot)ENGINES.bot=new EngineSound(AUD.ctx,bot.def,AUD.engBus);
 }
 function stopEngines(){for(const k in ENGINES){if(ENGINES[k])ENGINES[k].stop();ENGINES[k]=null;}}
 function hitSound(v){if(!AUD.ctx||!AUD.on)return;duck(MUSIC.duck.hit*Math.min(1,.35+v*.06),.22);const c=AUD.ctx;const o=c.createOscillator();o.type='triangle';o.frequency.value=90;const g=c.createGain();g.gain.setValueAtTime(Math.min(0.8,v*0.06),c.currentTime);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+0.35);o.connect(g);g.connect(AUD.bus);o.start();o.stop(c.currentTime+0.4);}
@@ -3162,7 +3258,7 @@ async function loadRank(){const n=++RANK.req,list=ui('rList'),st=ui('rState');st
 ui('rNick').onsubmit=async e=>{e.preventDefault();const m=ui('rNickMsg');const ok=await saveNick(ui('rNickIn').value,(t,good)=>{m.textContent=t;m.className=good?'ok':'';});if(ok){flushRank();setTimeout(loadRank,600);}};
 ui('rNickIn').addEventListener('keydown',e=>e.stopPropagation());ui('rNickIn').addEventListener('keyup',e=>e.stopPropagation());
 if(nickName()){queueLocalBests();setTimeout(flushRank,4000);}
-function showScreen(id){if(id!=='finish'){const b=ui('fRank');if(b){b.className='';b.textContent='';}}for(const s of ['menu','finish','pause'])ui(s).classList.toggle('on',s===id);}
+function showScreen(id){if(!['menu','finish','pause'].some(s=>s===id&&ui(s).classList.contains('on')))fxTrans();if(id!=='finish'){const b=ui('fRank');if(b){b.className='';b.textContent='';}}for(const s of ['menu','finish','pause'])ui(s).classList.toggle('on',s===id);}
 let toastT=0;
 const touchText=s=>IS_TOUCH&&!CRAWL?s.replace(/Space(를|는|가)?/g,(_,p)=>'DRIFT 버튼'+({를:'을',는:'은',가:'이'}[p]||'')):s; // a phone has no space bar
 function toast(a,b='',col='#fff'){a=touchText(a);b=touchText(b);ui('toast').textContent=a;ui('toast').style.color=col;ui('toast2').textContent=b;ui('toast').style.opacity=1;ui('toast2').style.opacity=b?1:0;toastT=1.6;}
@@ -3317,8 +3413,8 @@ addEventListener('keydown',e=>{
   if(S.state==='techEnd'){if(e.code==='Escape'||e.code==='Backspace')techExit(true);return;}
   if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','Backspace'].includes(e.code))e.preventDefault();
   if(e.code==='KeyV'&&!e.repeat)nextView();
-  if(e.code==='KeyM'){setSound(!AUD.on);}
-  if(e.code==='KeyN'){AUD.musicOn=!AUD.musicOn;}
+  if(e.code==='KeyM'&&!e.repeat){setSound(!AUD.on);}
+  if(e.code==='KeyN'&&!e.repeat){toggleMusic();}
   if(e.code==='KeyC'){S.coach=!S.coach;saveSel();if(S.state==='race'||S.state==='countdown')toast(S.coach?'코칭 켜짐':'코칭 꺼짐',S.mode==='practice'?'연습 모드에서는 항상 표시':'코너 팁 · 드리프트 게이지','#9fe0ff');}
   if(S.state==='finish'){if(e.code==='Enter'||e.code==='KeyT'||e.code==='Backspace')startRace();
     if(e.code==='ArrowRight'&&S.mode==='practice')nextSector();if(e.code==='Escape')toMenu();}
@@ -3330,8 +3426,8 @@ addEventListener('keydown',e=>{
 });
 // main screen and its pages. While a page is open, Enter only works the focused control there.
 function menuKey(e){
-  if(e.code==='KeyM')setSound(!AUD.on);
-  if(e.code==='KeyN')AUD.musicOn=!AUD.musicOn;
+  if(e.code==='KeyM'&&!e.repeat)setSound(!AUD.on);
+  if(e.code==='KeyN'&&!e.repeat)toggleMusic();
   if(e.code==='KeyC'){S.coach=!S.coach;refreshMenu();}
   if(page){if(e.code==='Escape'||page==='tips'&&e.code==='KeyH'){e.preventDefault();closePage();}return;}
   if(e.code==='KeyH'){openPage('tips');return;}
@@ -3346,7 +3442,7 @@ addEventListener('pointerdown',()=>{initAudio();if(AUD.ctx.state==='suspended')A
 const TS={steer:0,gas:false,brake:false,drift:false};
 function togglePause(){if(S.state!=='race'&&S.state!=='countdown')return;if(S.paused)resumeRace();else holdRace('');}
 function holdRace(why){if(S.paused||(S.state!=='race'&&S.state!=='countdown'))return;releaseInput();S.paused=true;acc=0;ui('pauseWhy').textContent=why||'';showScreen('pause');}
-function resumeRace(){if(!S.paused)return;releaseInput();S.paused=false;acc=0;last=performance.now();ui('pauseWhy').textContent='';showScreen(null);}
+function resumeRace(){if(!S.paused)return;sndDlgClose();releaseInput();S.paused=false;acc=0;last=performance.now();ui('pauseWhy').textContent='';showScreen(null);}
 function releaseInput(){for(const k in keys)keys[k]=false;clearTS();}
 // Touch: every touch event recomputes the whole control state from the fingers currently on screen,
 // so a button can never stay "pressed" after its finger is lifted (lost pointerup, iOS long-press, etc.).
@@ -3709,7 +3805,7 @@ ui('carOk').onclick=okCar;ui('carBtn').onclick=()=>openCars('car');ui('carRow').
 {let x0=null,y0=0;const p=ui('cPic');p.addEventListener('pointerdown',e=>{x0=__rot()?e.clientY:e.clientX;y0=__rot()?e.clientX:e.clientY;});p.addEventListener('pointerup',e=>{if(x0===null||!C)return;const dx=(__rot()?e.clientY:e.clientX)-x0;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs((__rot()?e.clientX:e.clientY)-y0)*1.4)stepShown(dx<0?1:-1);x0=null;});p.addEventListener('pointercancel',()=>x0=null);}
 const PAGES=['setup','cars','settings','tips','rank','tech','login'];let page=null,leaving=false;const opener={};
 function showPage(id){
-  const from=page;page=id;try{fxWake();}catch(e){}
+  const from=page;page=id;if(from!==id)fxTrans();try{fxWake();}catch(e){}
   for(const p of PAGES)ui(p).classList.toggle('on',p===id);
   ui('menu').classList.toggle('on',(!id||id==='login')&&S.state==='menu');ui('menu').inert=id==='login';
   if(id==='setup'){if(!D)D={course:COURSE_ID,mode:S.mode,carId:S.carId,diff:S.diff,rivalId:S.rivalId,pSec:S.pSec};buildSetup();}else if(id!=='cars')D=null;
@@ -3760,7 +3856,7 @@ let rotatePaused=false; // paused during the countdown only because the phone wa
 var homeView='title',homeGuard=0,homeNeedUp=false;
 const homeHold=()=>performance.now()<homeGuard||homeNeedUp;
 function homeShow(v,focus){
-  fxView(v);homeView=v;homeGuard=performance.now()+(focus===false?0:550);homeNeedUp=!!(keys.Enter||keys.NumpadEnter||keys.Space);
+  if(homeView!==v&&!fx.bz)fxTrans();fxView(v);homeView=v;homeGuard=performance.now()+(focus===false?0:550);homeNeedUp=!!(keys.Enter||keys.NumpadEnter||keys.Space);
   const m=ui('menu');m.classList.toggle('hT',v==='title');m.classList.toggle('hR',v==='ready');
   ui('hTitle').inert=v!=='title';ui('hReady').inert=v!=='ready';
   if(focus!==false){m.classList.add('guard');clearTimeout(homeShow.t);homeShow.t=setTimeout(()=>m.classList.remove('guard'),550);}
@@ -3908,33 +4004,57 @@ function setSound(on,start=true){AUD.on=!!on;try{localStorage.setItem('alpinerus
   for(const id of ['sndT','sndR']){const b=ui(id);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'소리 켜짐, 누르면 끄기':'소리 꺼짐, 누르면 켜기');}
   if(on&&start){initAudio();if(AUD.ctx&&AUD.ctx.state==='suspended')AUD.ctx.resume();}}
 try{setSound(localStorage.getItem('alpinerush.sound')!=='0',false);}catch(e){setSound(true,false);}
-{try{const v=parseFloat(localStorage.getItem('alpinerush.vol'));AUD.vol=isFinite(v)?Math.min(1,Math.max(0,v)):1;}catch(e){AUD.vol=1;}
- const pop=ui('volPop'),rng=ui('volR');let popFor=null;
- const volSync=()=>{const on=AUD.on&&AUD.vol>0,lv=!on?'off':AUD.vol<.5?'low':'high',pc=Math.round(AUD.vol*100);
-   for(const id of ['sndT','sndR','volMute']){const b=ui(id);b.dataset.lv=lv;b.setAttribute('aria-pressed',on);}
-   for(const id of ['sndT','sndR'])ui(id).setAttribute('aria-label',on?`소리 ${pc}%, 누르면 크기 조절`:'소리 꺼짐, 누르면 크기 조절');
-   ui('volMute').setAttribute('aria-label',on?'소리 끄기':'소리 켜기');
-   rng.value=pc;rng.style.setProperty('--p',pc+'%');rng.classList.toggle('off',!on);ui('volN').textContent=on?pc+'%':'꺼짐';};
- const volApply=()=>{const m=AUD.master;if(m&&AUD.ctx)m.gain.setTargetAtTime(.55*AUD.vol,AUD.ctx.currentTime,.03);};
- window.setVolume=v=>{AUD.vol=Math.min(1,Math.max(0,v));try{localStorage.setItem('alpinerush.vol',String(AUD.vol));}catch(e){}
-   volApply();if(AUD.vol===0&&AUD.on)setSound(false);else if(AUD.vol>0&&!AUD.on)setSound(true);volSync();};
- const _set=setSound;setSound=(on,start=true)=>{if(on&&AUD.vol===0){AUD.vol=.5;try{localStorage.setItem('alpinerush.vol','0.5');}catch(e){}volApply();}_set(on,start);volSync();};
- const volClose=()=>{if(pop.hidden)return;pop.hidden=true;if(popFor){popFor.setAttribute('aria-expanded','false');}popFor=null;};
- const volOpen=b=>{popFor=b;b.setAttribute('aria-expanded','true');pop.hidden=false;
-   const m=__lr(ui('menu')),r=__lr(b),W=m.width,pw=pop.offsetWidth;
-   let x=r.left-m.left;if(x+pw>W-8)x=r.right-m.left-pw;pop.style.left=Math.max(8,x)+'px';pop.style.top=(r.bottom-m.top+8)+'px';rng.focus({preventScroll:true});};
- for(const id of ['sndT','sndR'])ui(id).onclick=e=>{const b=ui(id);if(!pop.hidden&&popFor===b){volClose();return;}volClose();volOpen(b);};
- ui('volMute').onclick=()=>setSound(!(AUD.on&&AUD.vol>0));
- rng.addEventListener('input',()=>setVolume(rng.value/100));
- // on the turned page the browser reads the slider along the wrong axis: work it out from the touch along the game's x
- const volTouch=e=>{if(!__rot())return;e.preventDefault();const t=e.touches[0];if(!t)return;const b=__lr(rng),pad=10;
-   const v=Math.round(Math.min(1,Math.max(0,(t.clientY-b.left-pad)/(b.width-2*pad)))*20)/20;if(v!==AUD.vol)setVolume(v);};
- rng.addEventListener('touchstart',volTouch,{passive:false});rng.addEventListener('touchmove',volTouch,{passive:false});
- addEventListener('pointerdown',e=>{if(pop.hidden)return;if(pop.contains(e.target)||popFor&&popFor.contains(e.target))return;volClose();},true);
- addEventListener('keydown',e=>{if(!pop.hidden&&e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();const b=popFor;volClose();b&&b.focus();}},true);
- addEventListener('popstate',volClose);document.addEventListener('visibilitychange',volClose);
- window.__vol={open:()=>!pop.hidden,close:volClose};
- volSync();}
+const MIX_KEY='alpinerush.audio.v1',MIX_DEF={music:40,engine:80,sfx:70},MIX_CH=['music','engine','sfx'];
+const r5=v=>Math.min(100,Math.max(0,Math.round(v/5)*5));
+AUD.musicOn=true; // N now changes the music level itself
+AUD.mix=(()=>{let j=null;try{j=JSON.parse(localStorage.getItem(MIX_KEY)||'null');}catch(e){}
+  const m={...MIX_DEF,musicBack:MIX_DEF.music};
+  if(j&&j.v===1){for(const k of MIX_CH)if(isFinite(+j[k]))m[k]=r5(+j[k]);if(isFinite(+j.musicBack)&&+j.musicBack>0)m.musicBack=r5(+j.musicBack);return m;}
+  // first run on v3.14: v3.13 kept one level for engine + effects (alpinerush.vol, 0..1). Use it once, never multiply again.
+  let old=NaN;try{old=parseFloat(localStorage.getItem('alpinerush.vol'));}catch(e){}
+  if(isFinite(old)){old=Math.min(1,Math.max(0,old));if(old>0){m.engine=r5(old*100);m.sfx=r5(old*100);}else if(AUD.on)setSound(false,false);}
+  try{localStorage.setItem(MIX_KEY,JSON.stringify({v:1,...m}));}catch(e){}
+  return m;})();
+function mixSave(){try{localStorage.setItem(MIX_KEY,JSON.stringify({v:1,...AUD.mix}));}catch(e){}}
+// user level → channel gains, smoothed (~35 ms)
+function mixApply(now){const c=AUD.ctx;if(!c||!AUD.chM)return;const t=c.currentTime;
+  for(const [k,n] of [['music',AUD.chM],['engine',AUD.chE],['sfx',AUD.chS]]){const v=AUD.mix[k]/100;if(now){n.gain.value=v;}else{n.gain.cancelScheduledValues(t);n.gain.setTargetAtTime(v,t,.012);}}
+  if(AUD.out){const v=AUD.on?1:0;if(now)AUD.out.gain.value=v;else{AUD.out.gain.cancelScheduledValues(t);AUD.out.gain.setTargetAtTime(v,t,.012);}}}
+function setMix(k,v){v=r5(v);if(AUD.mix[k]===v)return;AUD.mix[k]=v;if(k==='music'&&v>0)AUD.mix.musicBack=v;mixApply();mixSave();sndSync();}
+function toggleMusic(){const m=AUD.mix;if(m.music>0){m.musicBack=m.music;m.music=0;}else m.music=m.musicBack>0?m.musicBack:MIX_DEF.music;mixApply();mixSave();sndSync();}
+{const _set=setSound;setSound=(on,start=true)=>{
+  // turning sound on with every level at 0 would still be silent: bring the defaults back
+  if(on&&!MIX_CH.some(k=>AUD.mix[k]>0)){Object.assign(AUD.mix,{music:MIX_DEF.music,engine:MIX_DEF.engine,sfx:MIX_DEF.sfx});mixSave();}
+  _set(on,start);mixApply();sndSync();};}
+function sndSync(){if(!ui('optSound'))return;
+  ui('optMute').setAttribute('aria-checked',AUD.on);
+  for(const [k,id] of [['music','vMusic'],['engine','vEngine'],['sfx','vSfx']]){const v=AUD.mix[k],i=ui(id);
+    if(+i.value!==v)i.value=v;i.style.setProperty('--p',v+'%');i.setAttribute('aria-valuetext',v+'%');ui(id+'N').textContent=v+'%';}
+  ui('optSound').classList.toggle('muted',!AUD.on);}
+// one tap = one toggle (a stray second click within 350 ms is ignored)
+{let lastT=0;for(const id of ['sndT','sndR'])ui(id).onclick=()=>{const n=performance.now();if(n-lastT<350)return;lastT=n;setSound(!AUD.on);};}
+ui('optMute').onclick=()=>setSound(!AUD.on);
+ui('sndReset').onclick=()=>{for(const k of MIX_CH)AUD.mix[k]=MIX_DEF[k];AUD.mix.musicBack=MIX_DEF.music;mixApply();mixSave();sndSync();};
+for(const [k,id] of [['music','vMusic'],['engine','vEngine'],['sfx','vSfx']]){const i=ui(id);
+  i.addEventListener('input',()=>setMix(k,+i.value));i.addEventListener('change',()=>setMix(k,+i.value));
+  // the turned page (upright phone) reads the slider along the wrong axis: work it out from the finger along the game's x
+  const tch=e=>{if(!__rot())return;e.preventDefault();const t=e.touches[0];if(!t)return;const b=__lr(i),pad=12;
+    setMix(k,(t.clientY-b.left-pad)/(b.width-2*pad)*100);};
+  i.addEventListener('touchstart',tch,{passive:false});i.addEventListener('touchmove',tch,{passive:false});}
+// pause screen panel: moves the same section in, and back to 환경설정 when closed
+function sndDlgOpen(){if(!S.paused)return;const d=ui('sndDlg');d.querySelector('.sdSlot').appendChild(ui('optSound'));d.hidden=false;releaseInput();sndSync();ui('optMute').focus({preventScroll:true});}
+function sndDlgClose(){const d=ui('sndDlg');if(d.hidden)return;d.hidden=true;ui('sndHome').after(ui('optSound'));releaseInput();ui('pSound').focus({preventScroll:true});}
+ui('pSound').onclick=sndDlgOpen;ui('sndDlgX').onclick=sndDlgClose;
+ui('sndDlg').addEventListener('pointerdown',e=>{if(e.target===ui('sndDlg'))sndDlgClose();});
+// keys on the sound controls stay there: Enter/Space/arrows never start, restart or steer. Esc closes the pause panel first.
+window.__sndKey=e=>{const dlg=!ui('sndDlg').hidden;
+  if(dlg&&e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)sndDlgClose();return;}
+  const t=e.target,inSnd=t&&t.closest&&t.closest('#optSound');
+  if(!(dlg||inSnd)||e.code==='Escape'||e.code==='Tab')return;
+  e.stopImmediatePropagation();keys[e.code]=false;
+  if(t&&t.type==='range'&&(e.code==='Enter'||e.code==='NumpadEnter'||e.code==='Space'))e.preventDefault();};
+window.__snd={get mix(){return {...AUD.mix};},setMix,toggleMusic,open:sndDlgOpen,close:sndDlgClose,get dlg(){return !ui('sndDlg').hidden;}};
+sndSync();
 window.__AUD=AUD; // read-only look for the tests
 refreshMenu();
 function goState(txt,p){const b=ui('goBtn');b.disabled=p<1;ui('goTxt').textContent=txt;ui('goFill').style.width=p*100+'%';}
@@ -4150,6 +4270,28 @@ window.__AR={TUT,TECHS,techStart,proLearn,proRun,proLine,proProf,PRO_PLANS,techS
   // fast-forward simulation (no rendering)
   sim(sec){const n=Math.round(sec/DT);for(let k=0;k<n&&S.state!=='finish'&&S.state!=='menu';k++)simStep(DT);return {state:S.state,t:raceT,idx:car?.maxIdx,fin:T.finishIdx};},
   clearRecords(){for(const c in COURSES)for(const id of Object.keys(CAR_DEFS))localStorage.removeItem(REC_KEY(id,c));refreshMenu();},COURSE_ID};
+</script>
+<canvas id="fxT" aria-hidden="true"></canvas>
+<script>
+(()=>{const cv=document.getElementById('fxT'),x=cv.getContext('2d'),RMq=matchMedia('(prefers-reduced-motion: reduce)');
+  const S0=.03,S1=.16,S2=.5,HAZE=.2;let st=null,raf=0,last=0,w=0,h=0;
+  const R=(a,b)=>a+Math.random()*(b-a);
+  function size(){const W=window.__IW?__IW():innerWidth,H=window.__IH?__IH():innerHeight,d=Math.min(devicePixelRatio||1,1.5);
+    if(W!==w||H!==h){w=W;h=H;cv.width=Math.round(w*d);cv.height=Math.round(h*d);x.setTransform(d,0,0,d,0,0);}}
+  function frame(){raf=0;const u=(performance.now()-st.t0)/1000;x.clearRect(0,0,w,h);
+    if(u>=S2){st=null;cv.classList.remove('on');window.__fxT.n++;return;}
+    const env=u<S1?Math.max(0,(u-S0)/(S1-S0)):1-(u-S1)/(S2-S1);
+    const g=x.createLinearGradient(0,h,w,0);g.addColorStop(0,'rgba(214,226,242,'+HAZE*env+')');g.addColorStop(.6,'rgba(214,226,242,'+HAZE*env*.6+')');g.addColorStop(1,'rgba(214,226,242,0)');
+    x.globalAlpha=1;x.fillStyle=g;x.fillRect(0,0,w,h);
+    const dx=.88,dy=-.48;x.lineCap='round';x.strokeStyle='#f2f7ff';
+    for(const s of st.s){const a=u-S0-s.dl;if(a<0)continue;const px=s.x+dx*s.v*a,py=s.y+dy*s.v*a;x.globalAlpha=s.a*env;x.lineWidth=s.lw;x.beginPath();x.moveTo(px,py);x.lineTo(px-dx*s.len,py-dy*s.len);x.stroke();}
+    x.globalAlpha=1;raf=requestAnimationFrame(frame);}
+  window.fxTrans=function(){if(RMq.matches||document.hidden)return;const now=performance.now();if(st&&now-st.t0<200)return;
+    size();const k=Math.max(1,Math.hypot(w,h)/1100),n=Math.round(Math.min(150,Math.max(60,150*w*h/(1600*900)))),s=[];
+    for(let i=0;i<n;i++)s.push({x:R(-.55,.45)*w,y:R(.45,1.35)*h,v:R(1900,3100)*k,len:R(28,110)*k,lw:R(1,2.8),a:R(.35,.85),dl:R(0,.08)});
+    st={t0:now,s};cv.classList.add('on');if(!raf)raf=requestAnimationFrame(frame);};
+  window.__fxT={n:0,get on(){return !!st}};
+})();
 </script>
 </body>
 </html>
