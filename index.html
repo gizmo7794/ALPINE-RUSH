@@ -160,7 +160,7 @@ body.touch #countTip{font-size:12px;top:56%}
 #menu,.page{position:fixed;top:0;left:0;width:100%;height:calc(var(--vh) * 100);height:calc(var(--dvh) * 100);display:none;background:var(--coal);color:var(--snow);overflow:hidden;word-break:keep-all}
 :where(#menu,.page) button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #menu :focus-visible,.page :focus-visible,.page input:focus-visible+*{outline:3px solid var(--snow);outline-offset:3px}
-:root{--ver:"v3.15"} /* 업데이트 번호: 새 버전마다 여기만 바꿈 (버전 보관 폴더, 업데이트 기록.md와 같은 번호) */
+:root{--ver:"v3.16"} /* 업데이트 번호: 새 버전마다 여기만 바꿈 (버전 보관 폴더, 업데이트 기록.md와 같은 번호) */
 .ver::after{content:var(--ver)}.ver{font-size:14px;font-weight:700;letter-spacing:.03em;color:#fff;opacity:.6;text-shadow:0 1px 3px rgba(0,0,0,.8);pointer-events:none}
 #mTop .ver{margin-left:auto;align-self:flex-start;height:48px;line-height:48px;padding-right:10px}#pause .ver{margin-top:22px;text-align:center}
 #menu.on{display:grid;grid-template:"top" auto "car" minmax(0,1fr) "act" auto/minmax(0,1fr)}
@@ -645,6 +645,8 @@ body.touch #sndDlg #optSound .vRow label small{display:none}
 #rushBox.full #rushBar i{background:var(--lime)}#rushBox.full .rl b,#rushBox.full #rushT,#rushBox.full #rushN{color:var(--lime)}
 #rushBox.on #rushBar i{background:#3fa9ff;box-shadow:0 0 10px #3fa9ff}#rushBox.on .rl b,#rushBox.on #rushT,#rushBox.on #rushN{color:#7cc8ff}
 #rushBox.low #rushT{color:#ffd0a8}
+#rushBox.rdy{animation:rushRdy .9s ease-out}@keyframes rushRdy{0%{box-shadow:0 0 0 0 rgba(255,255,255,.9)}100%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
+@media (prefers-reduced-motion:reduce){#rushBox.rdy{animation:none}}
 #rushPop{position:absolute;right:24px;bottom:214px;text-align:right;pointer-events:none;opacity:0;text-shadow:0 2px 6px rgba(0,0,0,.85)}
 #rushPop b{display:block;font:900 italic 21px/1.15 system-ui,sans-serif}#rushPop small{display:block;font-size:13px;font-weight:700;color:#ffe08a}
 #rushPop.on{animation:rushPop 1.6s ease-out forwards}
@@ -720,6 +722,66 @@ body.touch.rush.autogas #tRush{right:calc(max(14px,var(--saR)) + 146px);bottom:1
 body.touch #chExt{top:calc(var(--rushTop,114px) + 64px)}body.touch #chExt small{font-size:22px}body.touch #chExt b{font-size:13px}
 body.touch #chCnt{font-size:72px}body.touch #chCnt.up{font-size:56px}
 @media (prefers-reduced-motion:reduce){#chExt.on{animation-duration:2.4s}}
+/* v3.16 course conditions */
+#fCourse .env{display:block;font-size:11px;font-weight:700;opacity:.8;margin-top:2px;white-space:nowrap}
+#lookInfo{margin:0;font-weight:800;font-size:16px}
+#envTip{position:absolute;left:50%;top:calc(50% + 74px);transform:translateX(-50%);padding:6px 14px;background:rgba(8,16,32,.6);color:#fff;font-weight:800;font-size:15px;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none;border-left:3px solid var(--lime)}
+#envTip.on{opacity:1}
+body.touch #envTip{font-size:13px;top:calc(50% + 50px)}
+body.night #spd{text-shadow:0 0 10px rgba(120,200,255,.55),0 1px 4px rgba(0,0,0,.9)}body.night #spdN{color:#e9f6ff}
+body.night #timeBox{text-shadow:0 0 8px rgba(120,200,255,.4),0 1px 4px rgba(0,0,0,.9)}
+/* v3.16 championship result: stage clear and the champion screen */
+#chRes{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 90% at 30% 20%,#173262 0%,#0b1a38 55%,#060f22 100%);color:#fff;overflow:hidden}
+#chRes[hidden]{display:none}
+#chRes .crIn{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(14px,calc(var(--vw) * 3),44px);width:min(1060px,calc(var(--vw) * 94));max-height:calc(var(--vh) * 94);align-items:center}
+#chRes .crL{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+#chRes .cup{display:none;width:clamp(48px,calc(var(--vh) * 8),84px);height:auto;margin-bottom:4px}
+#chRes .cup path{fill:#f2c94c}#chRes .cup .h{fill:none;stroke:#f2c94c;stroke-width:4;stroke-linecap:round}#chRes .cup .sh{fill:none;stroke:#fff3c2;stroke-width:3;stroke-linecap:round;opacity:.8}
+#chRes[data-mode=champ] .cup{display:block}
+#crKick{margin:0;font-weight:800;font-size:clamp(12px,calc(var(--vw) * 1.5),15px);opacity:.85;letter-spacing:.02em}
+#crTitle{margin:2px 0 4px;font:900 italic clamp(30px,calc(var(--vw) * 5.4),64px)/1 system-ui,sans-serif;letter-spacing:.01em;outline:none}
+#chRes[data-mode=champ] #crTitle{color:#f2c94c;text-shadow:0 4px 24px rgba(242,201,76,.35)}
+#chRes[data-mode=stage] #crTitle{color:var(--lime)}
+#crSub{margin:0 0 10px;font-weight:700;font-size:clamp(13px,calc(var(--vw) * 1.5),16px);display:flex;align-items:center;gap:10px}
+#crSub .pips{display:inline-flex;gap:5px}#crSub .pips i{width:22px;height:7px;background:rgba(255,255,255,.22);transform:skewX(-20deg)}#crSub .pips i.on{background:var(--lime)}
+.medal{display:inline-block;padding:3px 10px;font:900 italic 13px/1.2 system-ui,sans-serif;letter-spacing:.04em;color:#0b1a38;transform:skewX(-10deg)}
+.medal.mGOLD{background:#f2c94c}.medal.mSILVER{background:#cfd8dc}.medal.mBRONZE{background:#d08b4f}
+#crBig{font:900 italic clamp(40px,calc(var(--vw) * 7.6),92px)/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+#crBig small{display:block;font:700 clamp(11px,calc(var(--vw) * 1.3),14px)/1.4 system-ui,sans-serif;opacity:.75;letter-spacing:0}
+#crMeta{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:10px}
+#crMeta div{display:flex;flex-direction:column}#crMeta span{font-size:12px;opacity:.7}#crMeta b{font-size:clamp(14px,calc(var(--vw) * 1.7),18px);font-variant-numeric:tabular-nums}
+#chRes .crR{display:flex;flex-direction:column;gap:10px;min-width:0;max-height:calc(var(--vh) * 90)}
+#crScroll{overflow:auto;min-height:0;flex:0 1 auto;max-height:calc(var(--vh) * 90 - 190px);background:rgba(255,255,255,.06);border-left:3px solid rgba(255,255,255,.25)}
+#crTable{width:100%;min-width:0;margin:0;border-collapse:collapse;font-size:clamp(12px,calc(var(--vw) * 1.4),15px)}
+#crTable th{text-align:left;letter-spacing:.04em;font-size:11px;font-weight:800;opacity:.7;padding:7px 10px 4px}
+#crTable td{padding:6px 10px;border-top:1px solid rgba(255,255,255,.1);font-variant-numeric:tabular-nums;white-space:nowrap}
+#crTable td:first-child{white-space:normal;font-weight:700}#crTable td small{display:block;font-weight:600;font-size:11px;opacity:.75}
+#crTable td:nth-child(n+2),#crTable th:nth-child(n+2){text-align:right}#crTable td:first-child{word-break:keep-all;overflow-wrap:anywhere}#crTable tr.next td{color:var(--lime)}#crTable tr.sum td{font-weight:900;border-top:2px solid rgba(255,255,255,.35)}
+#crInfo{font-size:13px;line-height:1.5;opacity:.9}#crInfo em{color:#ffb39a;font-style:normal}
+#crOnline{font-size:14px;line-height:1.5;color:#dce8f5}#crOnline:empty{display:none}#crOnline strong{color:#f2c94c;font-size:17px}
+#crOnline.wait{color:#b7c9d8}#crOnline.err{color:#ffb39a}
+#crOnline form{display:flex;gap:8px;margin-top:6px}#crOnline input{flex:1;min-width:0;height:40px;border:1.5px solid rgba(255,255,255,.5);background:rgba(10,24,52,.6);color:#fff;font:inherit;font-size:16px;padding:0 10px}
+#crOnline button{height:40px;padding:0 14px;border:0;background:#fff;color:var(--navy);font-weight:800;font-family:inherit}#crOnline .err{color:#ffb39a;font-size:13px}
+#crBtns{display:flex;flex-wrap:wrap;gap:10px}
+#crBtns .crB{font-weight:800;font-size:clamp(13px,calc(var(--vw) * 1.4),16px);font-family:inherit;padding:11px 20px;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer;transform:skewX(-12deg);opacity:.45;pointer-events:none;transition:opacity .2s}
+#crBtns .crB.main{background:#fff;color:var(--navy);border-color:#fff}
+#chRes.arm #crBtns .crB{opacity:1;pointer-events:auto}
+#crBtns .crB:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+#crSnow{position:absolute;inset:0;pointer-events:none}
+#crSnow i{position:absolute;top:-4%;width:calc(7px*var(--s));height:calc(7px*var(--s));border-radius:50%;background:#fff;opacity:.8;animation:crFall linear infinite}
+@keyframes crFall{to{transform:translate(30px,calc(var(--vh) * 108))}}
+@media (prefers-reduced-motion:reduce){#crSnow{display:none}}
+@media (max-height:520px){:where(html:not(.rot)) #chRes .crIn{gap:16px}:where(html:not(.rot)) #crScroll{max-height:calc(var(--vh) * 94 - 150px)}:where(html:not(.rot)) #crMeta{margin-top:6px}}
+@media (max-width:520px){:where(html.rot) #chRes .crIn{gap:16px}:where(html.rot) #crScroll{max-height:calc(var(--vh) * 94 - 150px)}}
+#rChamp.rNote{margin:8px 0 0;font-size:12.5px;line-height:1.45;opacity:.8}
+#rChamp.rCh{margin:8px 0 4px;display:grid;gap:6px}
+#rChamp.rCh .rule{margin:0;font-size:12.5px;line-height:1.45;opacity:.85}
+#rChamp.rCh div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:8px 10px;background:rgba(255,255,255,.07);border-left:3px solid var(--lime)}
+#rChamp.rCh div span{font-size:12px;opacity:.8}#rChamp.rCh div b{font-size:18px;font-variant-numeric:tabular-nums}#rChamp.rCh div small{flex-basis:100%;font-size:12px;opacity:.75}
+#rList li.cr{grid-template-columns:2.4em minmax(0,1fr) auto auto 5.6em;row-gap:0;padding-top:6px;padding-bottom:6px}
+#rList li.cr .d{grid-column:2/-1;font-size:11.5px;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#champ #chBestL b{font-size:20px;font-variant-numeric:tabular-nums}#champ #chBestL small{display:block;font-size:12px;opacity:.75;margin-top:2px}
+#champ #chOld{margin:0 0 8px;font-size:13px;line-height:1.45;color:#ffd7a8}#champ #chHistL em{font-style:normal;font-size:11px;opacity:.7}
 </style>
 <script>
 (function(){var d=document.documentElement;
@@ -806,7 +868,8 @@ var tried=false;addEventListener('pointerdown',function(){if(tried||!d.classList
   <div class="pBody"><div class="pIn">
     <fieldset><legend>진행 경로</legend><ol id="chPath"></ol></fieldset>
     <fieldset><legend>대회 규칙</legend><dl id="chRules"></dl></fieldset>
-    <fieldset id="fsChHist"><legend>지난 대회</legend><ul id="chHistL"></ul></fieldset>
+    <fieldset id="fsChBest"><legend>내 최고 기록</legend><div id="chBestL"></div></fieldset>
+    <fieldset id="fsChHist"><legend>지난 대회</legend><p id="chOld" hidden></p><ul id="chHistL"></ul></fieldset>
   </div></div>
   <footer><button id="chQuit" type="button">대회 포기</button><button id="chStart" class="pSnow" type="button">대회 시작</button></footer>
 </div>
@@ -816,7 +879,7 @@ var tried=false;addEventListener('pointerdown',function(){if(tried||!d.classList
   <header><button class="icon back" aria-label="뒤로가기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="setupH">레이스 설정</h2></header>
   <div class="pBody"><div class="pIn">
     <fieldset id="fsCourse"><legend>코스</legend><div class="stack" id="fCourse"></div><p class="note" id="courseNote" aria-live="polite"></p></fieldset>
-    <fieldset id="fsLook"><legend>시간대 · 날씨</legend><div class="seg" id="fTod"></div><div class="seg" id="fWx"></div><p class="note" id="lookNote"></p></fieldset>
+    <fieldset id="fsLook"><legend>코스 환경</legend><p id="lookInfo"></p><p class="note" id="lookNote"></p></fieldset>
     <fieldset id="fsMode"><legend>경기 방식</legend><div class="seg" id="fMode"></div><p class="note" id="modeNote"></p></fieldset>
     <fieldset id="fsTa"><legend>타임어택 종류</legend><div class="seg" id="fTa"></div><p class="note" id="taNote"></p></fieldset>
     <fieldset id="fsCar"><legend>내 차량</legend><button class="cRow" id="carRow"></button></fieldset>
@@ -871,7 +934,7 @@ var tried=false;addEventListener('pointerdown',function(){if(tried||!d.classList
   <div class="pBody"><div class="pIn">
     <div id="rCourse" class="rSeg" role="group" aria-label="코스"></div>
     <div id="rCars" class="rChips" role="group" aria-label="차"></div>
-    <p id="rState" aria-live="polite"></p>
+    <div id="rChamp" hidden></div><p id="rState" aria-live="polite"></p>
     <ol id="rList"></ol>
   </div></div>
   <footer><form id="rNick" autocomplete="off"><label for="rNickIn">닉네임</label><input id="rNickIn" maxlength="12" enterkeyhint="done" placeholder="2~12자"><button type="submit">저장</button></form><p id="rNickMsg" aria-live="polite"></p></footer>
@@ -948,7 +1011,7 @@ var tried=false;addEventListener('pointerdown',function(){if(tried||!d.classList
   <div id="tutCap" role="status" aria-live="polite"></div>
   <div id="techBar" role="toolbar" aria-label="주행 기술 시범"><span id="techName"></span><span id="tKeys" aria-hidden="true"><i data-k="l">←</i><i data-k="r">→</i><i data-k="gas">↑ 가속</i><i data-k="brake">↓ 브레이크</i><i data-k="drift">Space 드리프트</i></span><button id="tbPause">일시정지</button><button id="tbReplay">다시 보기</button><button id="tbView">시점</button><button id="tbExit">나가기</button></div>
   <div id="count"></div>
-  <div id="countTip"></div>
+  <div id="countTip"></div><div id="envTip" aria-live="polite"></div>
   <div id="touch">
     <div id="tSteer"><div class="half" id="tL"><svg viewBox="0 0 80 80"><path d="M52 12 22 40 52 68"/></svg></div><div class="half" id="tR"><svg viewBox="0 0 80 80"><path d="M28 12 58 40 28 68"/></svg></div></div>
     <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="pdS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".45" stop-color="#a9b0b8"/><stop offset="1" stop-color="#5d646d"/></linearGradient><linearGradient id="pdA" x1="0" x2="1"><stop offset="0" stop-color="#3a4048"/><stop offset=".5" stop-color="#8b939c"/><stop offset="1" stop-color="#2d3239"/></linearGradient></defs></svg>
@@ -1000,6 +1063,20 @@ var tried=false;addEventListener('pointerdown',function(){if(tried||!d.classList
   <div class="ver"></div>
 </div>
 
+<div id="chRes" role="dialog" aria-modal="true" aria-labelledby="crTitle" hidden><div id="crSnow" aria-hidden="true"></div>
+  <div class="crIn">
+    <div class="crL">
+      <svg class="cup" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 8h28v10c0 10-6 17-14 18-8-1-14-8-14-18z"/><path class="h" d="M18 12H9c0 8 4 12 10 13M46 12h9c0 8-4 12-10 13"/><path d="M28 36h8v8h-8zM21 46h22l2 8H19z"/><path class="sh" d="M24 13c0 7 2 12 6 15"/></svg>
+      <p id="crKick"></p><h2 id="crTitle" tabindex="-1"></h2><p id="crSub"></p>
+      <div id="crBig"></div><div id="crMeta"></div>
+    </div>
+    <div class="crR">
+      <div id="crScroll"><table id="crTable"></table></div>
+      <div id="crInfo"></div><div id="crOnline" aria-live="polite"></div>
+      <div id="crBtns"></div>
+    </div>
+  </div>
+</div>
 <div id="chDlg" role="alertdialog" aria-modal="true" aria-labelledby="chDlgT" hidden><div class="cdBox"><p id="chDlgT"></p><div class="cdBtns"><button type="button" id="chDlgNo">취소</button><button type="button" id="chDlgOk"></button></div></div></div>
 <div id="sndDlg" role="dialog" aria-modal="true" aria-labelledby="sndDlgH" hidden><div class="sdBox"><header><h2 id="sndDlgH">사운드</h2><button class="icon" id="sndDlgX" type="button" aria-label="닫고 일시정지 화면으로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div class="sdSlot"></div></div></div>
 
@@ -1294,6 +1371,23 @@ const COURSE_ID=(()=>{try{const c=localStorage.getItem('alpinerush.course');retu
 const COURSE=COURSES[COURSE_ID];
 const SECTORS=COURSE.sectors;
 const CRAWL=!!COURSE.crawl,CRAWL_SEED=20261213; // course 3: slow cross-country driving
+/* v3.16 COURSE_ENV — tod: day/night (looks only, never grip). wx: clear/snow/rain, amt: 1 normal, >1 heavy (shorter sight).
+   grip/brake: multipliers for that surface on this course only. Course 2 is already a snow-and-ice course: its snow and ice are
+   the weather, nothing is added twice. Course 5: snow lying on gravel makes it a little looser, it does not turn into ice.
+   crawlMu (unused on course 3): even ×.97 on dry soil left RAPTOR and DUNE unable to climb the slope at 474 m, so rain on course 3 only lengthens braking. */
+const COURSE_ENV={
+  '1':{tod:'day',wx:'clear',lv:'EASY',star:2},
+  '4':{tod:'night',wx:'clear',lv:'NORMAL',star:3},
+  '5':{tod:'day',wx:'snow',amt:1,lv:'HARD',star:4,grip:{gravel:.92,dirt:.92,paved:.9},brake:{gravel:.9,dirt:.9,paved:.88}},
+  '2':{tod:'night',wx:'snow',amt:1.8,lv:'EXPERT',star:5},
+  '3':{tod:'day',wx:'rain',lv:'험로',star:4,crawlBrake:.85}};
+const CENV=COURSE_ENV[COURSE_ID],TRAIL_M=[];let REFL_MAT=null; // wet trail materials, night reflectors (set while building)
+for(const k in CENV.grip||{})SURF[k]={...SURF[k],grip:SURF[k].grip*CENV.grip[k],brakeMul:SURF[k].brakeMul*((CENV.brake||{})[k]??CENV.grip[k])};
+for(const k in COURSE_ENV)COURSES[k].level='★'.repeat(COURSE_ENV[k].star)+'☆'.repeat(5-COURSE_ENV[k].star);
+const ENV_TOD={day:'주간',night:'야간'},ENV_WX={clear:'맑음',snow:'눈',rain:'비'};
+const envIcon=e=>e.wx==='rain'?'🌧':e.wx==='snow'?(e.amt>1?'🌨':'❄'):e.tod==='night'?'🌙':'☀';
+const envName=c=>{const e=COURSE_ENV[c];return ENV_TOD[e.tod]+' · '+(e.amt>1?'폭설':ENV_WX[e.wx]);};
+const envText=(c,lv=true)=>{const e=COURSE_ENV[c];return envIcon(e)+' '+envName(c)+(lv?' · '+e.lv+' '+COURSES[c].level:'');};
 COURSES['1'].segs=[
   // sector 0
   {t:'S',len:70,s:'paved',w:12,sec:0,gr:0},
@@ -1683,7 +1777,7 @@ const FXT={value:0}; // seconds, for ripples and fading marks
 // and mixed by slow noise, so no pattern repeats at a regular distance
 function trailMat(){
   const wt=new THREE.DataTexture(WET.data,WET.W,WET.H,THREE.RGBAFormat);wt.magFilter=wt.minFilter=THREE.LinearFilter;wt.needsUpdate=true;
-  const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,side:THREE.DoubleSide,envMapIntensity:.8});
+  const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,side:THREE.DoubleSide,envMapIntensity:.8});TRAIL_M.push(m);
   m.onBeforeCompile=q=>{Object.assign(q.uniforms,{uDry:{value:TEX.dirt},uMud:{value:TEX.mud},uGrs:{value:TEX.grass},uRck:{value:TEX.rock},uHgt:{value:TEX.hgt},uWet:{value:wt},uT:FXT});
     q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aSO;varying vec4 vSO;varying vec2 vXZ;').replace('#include <begin_vertex>','#include <begin_vertex>\nvSO=aSO;vXZ=position.xz;');
     q.fragmentShader=q.fragmentShader.replace('#include <common>',`#include <common>
@@ -1935,6 +2029,8 @@ if(!CRAWL){
   const sg=new THREE.CylinderGeometry(.045,.055,1.9,5);sg.translate(0,.95,0);const pc=[],pp=sg.attributes.position;for(let k=0;k<pp.count;k++){const t=pp.getY(k)>1;pc.push(...(t?[1,1,1]:[.9,.9,.9]));}sg.setAttribute('color',new THREE.Float32BufferAttribute(pc,3));
   instances(sg,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.7}),pole,{colors:poleC,cast:false});
   const tg=new THREE.CylinderGeometry(.06,.06,.22,5);tg.translate(0,1.62,0);instances(tg,new THREE.MeshStandardMaterial({color:0xf4f7f9,roughness:.6}),pole,{cast:false});
+  {const rf=[];for(const sd of [1,-1])for(let s=2;s<T.N;s+=6){if(!open(s)||!hot(s,sd))continue;const [x,z]=sideXZ(s,sd*(T.W[s]/2+RE-.03));rf.push(mat4(x,T.Y[s]+.62,z,T.H[s],1,1,1));}
+   REFL_MAT=new THREE.MeshStandardMaterial({color:0xd9822b,emissive:0xffa53a,emissiveIntensity:0,roughness:.4});const rg=new THREE.BoxGeometry(.03,.1,.16);instances(rg,REFL_MAT,rf,{cast:false});}
 }
 // tunnel: arched lining inside, a concrete portal at each end, and a rock mass over it
 const TOP_HIDE=[],TOP_ONLY=[]; // seen from above, a tunnel loses its roof and shows low walls instead
@@ -2713,7 +2809,7 @@ function trailFx(dt,sp){
       if(R()<pool*Math.min(1,av/7)*9*dt)emitPuff(x+lx*s*.3,y,z+lz*s*.3,c.vx*.3+lx*s*av*.2,c.vz*.3+lz*s*av*.2,'#b7a48b',.35+av*.05,.35+R()*.2);}
   }
   // dry ground: a little dust, more when fast or scraping
-  const i=c.idx,[m0]=wetAt(c.x,c.z,i);if(m0<.2&&!inRange(CC_STREAM,i)&&(sp>2.5||c.scrape>0)&&Math.random()<(sp*1.1+c.slide*8+(c.scrape>0?8:0))*dt){const s=Math.random()<.5?1:-1;emitPuff(c.x-fx*1.3+lx*s*.8,c.y+.12,c.z-fz*1.3+lz*s*.8,c.vx*.2+lx*s*.6,c.vz*.2+lz*s*.6,'#b0946f',.45+sp*.07,.5+Math.random()*.35);}
+  const i=c.idx,[m0]=wetAt(c.x,c.z,i);if(m0<.2&&!inRange(CC_STREAM,i)&&(sp>2.5||c.scrape>0)&&Math.random()<(sp*1.1+c.slide*8+(c.scrape>0?8:0))*dt){const s=Math.random()<.5?1:-1;emitPuff(c.x-fx*1.3+lx*s*.8,c.y+.12,c.z-fz*1.3+lz*s*.8,c.vx*.2+lx*s*.6,c.vz*.2+lz*s*.6,CENV.wx==='rain'?'#8d8a82':'#b0946f',CENV.wx==='rain'?.3+sp*.05:.45+sp*.07,CENV.wx==='rain'?.35+Math.random()*.25:.5+Math.random()*.35);}
 }
 
 const CAR_ENV=1.6; // the overcast sky lifts the dark bodywork a little, so the car keeps its shape against the snow
@@ -2737,8 +2833,9 @@ function updateRain(dt){if(!RAIN.visible)return;const a=RAIN.geometry.attributes
 const headL=new THREE.SpotLight(0xfff0d8,0,150,.5,.55,1.6);headL.visible=false;headL.castShadow=false;scene.add(headL);scene.add(headL.target);
 /* time of day and weather. The championship always runs in daylight with the course's own weather */
 const LOOK_TOD={day:'낮',night:'밤'},LOOK_WX={auto:'코스 기본',clear:'맑음',snow:'눈',rain:'비'};
-const lookNow=()=>S.game==='champ'?{tod:'day',wx:'auto'}:{tod:LOOK_TOD[S.tod]?S.tod:'day',wx:LOOK_WX[S.wx]?S.wx:'auto'};
-const lookTag=()=>{const L=lookNow();return (L.tod==='night'?' · 밤':'')+(L.wx!=='auto'?' · '+LOOK_WX[L.wx]:'');};
+const lookNow=()=>({tod:CENV.tod,wx:CENV.wx,amt:CENV.amt||1}); // v3.16: fixed per course (COURSE_ENV)
+function envNote(c){const e=COURSE_ENV[c];return '코스마다 시간대와 날씨가 정해져 있고 난이도에 포함됩니다. '+(e.wx==='snow'&&e.amt>1?'폭설로 시야가 짧습니다. 노면의 눈과 빙판은 원래 코스 그대로입니다.':e.wx==='snow'?'자갈 위에 눈이 덮여 접지와 제동이 조금 약해집니다 (빙판은 아님).':e.wx==='rain'?'비로 제동 거리가 길어집니다. 오르막 견인력, 진흙과 물길은 원래대로입니다.':'')+(e.tod==='night'?' 밤에는 전조등과 코너 반사판에 의지해 달립니다.':'');}
+const lookTag=()=>' · '+envIcon(CENV)+' '+envName(COURSE_ID);
 let lookKey='',ENVMAP={};
 function applyLook(){const L=lookNow(),key=L.tod+'|'+L.wx;if(key===lookKey)return;lookKey=key;
   const night=L.tod==='night',wx=L.wx==='auto'?(ENV0.snow?'snow':'clear'):L.wx;
@@ -2746,6 +2843,7 @@ function applyLook(){const L=lookNow(),key=L.tod+'|'+L.wx;if(key===lookKey)retur
   if(wx==='snow'&&!ENV0.snow){near*=.55;far*=.5;fc.lerp(new THREE.Color(0xd3dbe2),.4);sunI*=.72;glow*=.3;mtnA=.55;}
   if(wx==='clear'&&ENV0.snow){near*=1.6;far*=1.8;sunI*=1.15;}
   if(wx==='rain'){near*=.6;far*=.55;fc.lerp(new THREE.Color(0x8b949c),.55);top=top.map(x=>x*.72);sunI*=.5;hemiI*=.92;glow=0;cloud*=1.3;exp*=.96;mtn=[.8,.82,.85];mtnA=.6;}
+  if(wx==='snow'&&L.amt>1){near*=.7;far*=.62;fc.lerp(new THREE.Color(0xcfd8e0),.25);}
   if(night){fc.lerp(new THREE.Color(0x0d1522),.88);near*=.4;far=Math.min(far,wx==='clear'?560:320);top=[.01,.018,.04];sunI=.3;hemiI*=.17;exp*=1.3;cloud*=.22;glow=0;mtn=mtn.map((x,k)=>x*[.13,.16,.24][k]);}
   scene.fog.color.copy(fc);scene.fog.near=near;scene.fog.far=far;
   const hz=fc.getRGB({},THREE.SRGBColorSpace),U=skyMat.uniforms;U.uHor.value.set(hz.r,hz.g,hz.b);U.uTop.value.set(...top);U.uCloud.value=cloud;U.uSun.value=glow;U.uStar.value=night&&wx==='clear'?1:0;
@@ -2758,7 +2856,9 @@ function applyLook(){const L=lookNow(),key=L.tod+'|'+L.wx;if(key===lookKey)retur
   scene.environment=ENVMAP[key];
   // wet road: darker, smoother, so it picks up the sky
   if(MAT.paved){MAT.paved.roughness=wx==='rain'?.34:.88;MAT.paved.color.setScalar(wx==='rain'?.66:1);MAT.paved.envMapIntensity=wx==='rain'?1.1:.55;}
-  if(MAT.gravel){MAT.gravel.roughness=wx==='rain'?.78:1;MAT.gravel.color.setScalar(wx==='rain'?.78:1);}
+  if(MAT.gravel){MAT.gravel.roughness=wx==='rain'?.78:1;MAT.gravel.color.setScalar(wx==='rain'?.78:1);if(wx==='snow'&&!ENV0.snow)MAT.gravel.color.setRGB(1.12,1.14,1.18);}
+  for(const m of TRAIL_M){m.color.setScalar(wx==='rain'?.78:1);m.roughness=wx==='rain'?.62:1;}
+  if(REFL_MAT)REFL_MAT.emissiveIntensity=night?2.4:0;document.body.classList.toggle('night',night);SNOW.material.size=.35*(L.amt>1?1.3:1);
   SNOW.visible=wx==='snow';RAIN.visible=wx==='rain';RAIN.geometry.setDrawRange(0,RAIN.geometry.attributes.position.count*(GFX.q==='low'?.4:1));
   headL.visible=night;headL.intensity=night?520:0;PUFF_LIT.value=night?.3:wx==='rain'?.8:1;SNOW.material.color.setScalar(night?.4:1);RAIN.material.color.set(night?0x4a5563:0xb4c3d2);}
 
@@ -2986,7 +3086,7 @@ const TIP_AT=0.54; // about 31 deg of side tilt: beyond this the car falls over
 /* Course 3 drive limits (m/s) and the one roll-over state.
    c.risk = side tilt now or about to come, as a share of TIP_AT. Ground slope, bumps, speed and steering all end up in it.
    The warning text, the tilt gauge, the tyre sound and the fall itself all read c.risk, nothing else. */
-const HAND={build:3.4,back:9,min:.06},STEER_CURVE=1.45,shapeSteer=s=>Math.sign(s)*Math.pow(Math.abs(s),STEER_CURVE); // curve: half input gives a third of the turn
+const HAND={build:3.4,back:9,min:.06},HAND_USER={build:3.7,curve:1.40},shapeUser=s=>Math.sign(s)*Math.pow(Math.abs(s),HAND_USER.curve),STEER_CURVE=1.45,shapeSteer=s=>Math.sign(s)*Math.pow(Math.abs(s),STEER_CURVE); // curve: half input gives a third of the turn
 const CRAWL_STEER={build:2.3,back:6,speed:14}; // course 3: wheel speed in / back (1/s); turning fades with speed (at this m/s it is halved) // how fast the wheel turns in / returns (1/s), and what a first touch gives at once
 const CC_V={top:11,creep:2.2,rough:6}; // top: good ground, creep: automatic throttle without the pedal, rough: where the wheels work hard
 const TRAIL0={mud:1,top:1,rough:1,tip:1,clear:CLEAR,susp:1,steer:1,pull:1},trailOf=d=>d.trail6||(d.trail6={...TRAIL0,...d.phys.trail});
@@ -2999,12 +3099,12 @@ function stepCrawl(c,inp,dt,ev){
     c.flipT+=dt;c.roll+=(c.flipDir*1.62-c.roll)*Math.min(1,dt*4.2);c.vx*=1-3*dt;c.vz*=1-3*dt;c.v=0;c.thr=0;c.brk=1;c.off=[0,0,0,0];
     const i=c.idx,nx=Math.cos(T.H[i]),nz=-Math.sin(T.H[i]);c.x-=nx*c.flipDir*.5*dt;c.z-=nz*c.flipDir*.5*dt;c.idx=nearestIdx(c.x,c.z,c.idx);c.y+=(groundY(c.x,c.z,c.idx)-c.y)*Math.min(1,dt*6);
     if(c.flipT>1.6)ev&&ev('flipEnd',0);return;}
-  const Q=trailOf(c.def),TIP=TIP_AT*Q.tip,VT=CC_V.top*Q.top,WB=baseOf(c),wet=inRange(CC_STREAM,c.idx),mud=wet?0:wetAt(c.x,c.z,c.idx)[0],mu=wet?.7:.88-.36*mud*Q.mud;
+  const Q=trailOf(c.def),TIP=TIP_AT*Q.tip,VT=CC_V.top*Q.top,WB=baseOf(c),wet=inRange(CC_STREAM,c.idx),mud=wet?0:wetAt(c.x,c.z,c.idx)[0],mu=wet?.7:.88*(1-(1-(CENV.crawlMu||1))*(1-Math.min(1,mud)))-.36*mud*Q.mud;
   c.steer+=(inp.steer-c.steer)*Math.min(1,dt*(Math.abs(inp.steer)>Math.abs(c.steer)?CRAWL_STEER.build:CRAWL_STEER.back));
   // low range: the pedal sets a speed, gravity and grip decide whether the car can keep it
   let v=c.v||0,tv=0,rate=5;c.thr=0;c.brk=0;const rev=inp.drift||(inp.brake&&!inp.noReverse&&v<.15);
   if(rev){tv=-1.7;rate=3;c.thr=1;}
-  else if(inp.brake){tv=0;rate=8;c.brk=1;}
+  else if(inp.brake){tv=0;rate=8*(CENV.crawlBrake||1);c.brk=1;}
   else if(inp.throttle){tv=inp.creep?CC_V.creep:VT-(VT-Math.min(VT,CC_V.rough*Q.rough))*clamp(c.rough,0,1);rate=2.8*Q.pull*(1-.55*clamp(v/VT,0,1));c.thr=1;}
   else rate=2.2; // engine braking
   const gs=G*Math.sin(-c.pitch); // >0 = uphill
@@ -3053,63 +3153,83 @@ function stepCrawl(c,inp,dt,ev){
    drift = [q from, +%, name] for a drift that ends in GOOD EXIT, clean/perfect = corner taken without a drift.
    cleanDeg/perfectDeg = most angle between the car's path and the road at the exit, perfectSpd/minSpd = share of the recommended exit speed.
    combo = multipliers for 1,2,3,4,5+ corners in a row. wall/flip/respawn = % taken away, chain = s in which one accident counts once. */
+/* v3.16: rewards up (two clean corners from 0 % pass the 20 % start line), accidents cost less, a light wall touch costs nothing.
+   wallHit = m/s into the rail before a touch counts as a crash. reDeg/reWin = a car that was slow at the apex still earns CLEAN EXIT
+   if, within reWin m after the exit line, it has straightened to reDeg and picked up the speed. corner = which bends count
+   (radius under rIn m to start, stays a corner while under rOut m, turns at least turn rad). chain 1.5 → 3 s: a roll-over and
+   the restart that follows 1.6 s later count as one accident. */
 const RUSH_CFG={min:20,use:25,cd:.5,drive:1.35,top:1.15,
-  drift:[[.8,15,'PERFECT DRIFT'],[.5,10,'GOOD DRIFT'],[0,5,'DRIFT']],clean:8,perfect:12,
-  cleanDeg:15,perfectDeg:8,perfectSpd:.85,minSpd:.55,minMs:8,wallT:.25,
-  combo:[1,1.2,1.4,1.6,2],wall:10,flip:25,respawn:30,chain:1.5};
+  drift:[[.8,20,'PERFECT DRIFT'],[.5,15,'GOOD DRIFT'],[0,10,'DRIFT']],clean:12,perfect:16,
+  cleanDeg:20,perfectDeg:8,perfectSpd:.85,minSpd:.45,minMs:6,wallT:.25,wallHit:4,reDeg:12,reWin:30,
+  corner:{rIn:80,rOut:110,turn:.5},
+  combo:[1,1.2,1.4,1.6,2],wall:5,flip:15,respawn:20,chain:3};
 const RUSH={on:false,g:0,act:false,armed:false,prev:false,cd:0,combo:0,best:0,list:[],k:0,cur:null,acc:{t:-9,amt:0},prof:null,st:null,fx:0};
 // corners for RUSH: the coaching corners, with neighbours that turn the same way merged into one, so a long bend pays once
-function rushCorners(){if(rushCorners.v)return rushCorners.v;const L=[];
-  for(const c of CORNERS){const p=L[L.length-1];if(p&&p.dir===c.dir&&c.s-p.e<22){p.e=c.e;p.turn+=c.turn;}else L.push({s:c.s,e:c.e,dir:c.dir,turn:c.turn});}
+function rushCorners(){if(rushCorners.v)return rushCorners.v;const L=[],C=RUSH_CFG.corner,N=T.finishIdx,raw=[];let i=0;
+  while(i<N){if(Math.abs(T.Ks[i])>1/C.rIn){const s=i,dir=Math.sign(T.Ks[i]);let turn=0;
+      while(i<N&&Math.abs(T.Ks[i])>1/C.rOut&&Math.sign(T.Ks[i])===dir){turn+=T.K[i];i++;}
+      if(Math.abs(turn)>=C.turn)raw.push({s,e:i,dir,turn:Math.abs(turn)});}else i++;}
+  for(const c of raw){const p=L[L.length-1];if(p&&p.dir===c.dir&&c.s-p.e<22){p.e=c.e;p.turn+=c.turn;}else L.push({s:c.s,e:c.e,dir:c.dir,turn:c.turn});}
   L.forEach((c,k)=>c.id=k);return rushCorners.v=L;}
 const rushFor=()=>!CRAWL&&(typeof CHR!=='undefined'&&CHR.on||S.game!=='champ'&&S.mode==='ta'&&S.ta==='rush');
 function rushBegin(){RUSH.on=rushFor();document.body.classList.toggle('rush',RUSH.on);
   Object.assign(RUSH,{g:0,act:false,armed:false,prev:false,cd:0,combo:0,best:0,cur:null,acc:{t:-9,amt:0},fx:0,
-    st:{n:0,used:0,useT:0,got:0,lost:0,ok:0,miss:0}});RUSH.list=RUSH.on?rushCorners():[];RUSH.k=0;
+    st:{n:0,used:0,useT:0,got:0,raw:0,lost:0,ok:0,miss:0,first:null,why:{},give:[]}});RUSH.list=RUSH.on?rushCorners():[];RUSH.k=0;
   while(RUSH.k<RUSH.list.length&&RUSH.list[RUSH.k].s<(typeof pStart==='number'?pStart:4)+6)RUSH.k++;
   rushFxSet(false);rushPop('');}
 function rushStop(rearm){if(RUSH.act){RUSH.act=false;RUSH.cd=RUSH_CFG.cd;rushFxSet(false);}if(rearm)RUSH.armed=false;if(car)car.rush=false;}
 // one physics tick: start / keep / end the boost, spend the gauge
 function rushTick(dt,inp){if(!RUSH.on){if(car)car.rush=false;return;}
   RUSH.cd=Math.max(0,RUSH.cd-dt);const want=!!inp.rush;
-  if(want&&!RUSH.prev){RUSH.armed=true;if(RUSH.g<RUSH_CFG.min)RUSH.low=1.2;}
+  if(want&&!RUSH.prev){if(RUSH.g>=RUSH_CFG.min)RUSH.armed=true;else RUSH.low=1.2;}
   if(!want)RUSH.armed=false;RUSH.prev=want;
   const vF=car.vx*Math.sin(car.h)+car.vz*Math.cos(car.h),go=inp.throttle&&!inp.brake&&vF>.5;
   if(RUSH.act&&(!want||!go))rushStop(want); // let go: keeps the rest; braked or backing: press again
   else if(!RUSH.act&&RUSH.armed&&go&&RUSH.cd<=0&&RUSH.g>=RUSH_CFG.min){RUSH.act=true;RUSH.st.used++;rushFxSet(true);}
-  if(RUSH.act){RUSH.g=Math.max(0,RUSH.g-RUSH_CFG.use*dt);RUSH.st.useT+=dt;if(RUSH.g<=0)rushStop(true);}
   car.rush=RUSH.act;}
+function rushSpend(dt){if(!RUSH.on||!RUSH.act)return;if(car.rushPaid){RUSH.g=Math.max(0,RUSH.g-RUSH_CFG.use*dt);RUSH.st.useT+=dt;}if(RUSH.g<=0)rushStop(true);}
 // accidents: the biggest one counts when several follow each other
 function rushHurt(kind){if(!RUSH.on)return;const amt=RUSH_CFG[kind];rushStop(true);
   if(RUSH.cur)RUSH.cur.bad=true;const lost=RUSH.combo>1;RUSH.combo=0;
   const A=RUSH.acc,fresh=raceT-A.t>RUSH_CFG.chain,take=fresh?amt:Math.max(0,amt-A.amt);A.t=raceT;A.amt=fresh?amt:Math.max(A.amt,amt);
   if(take>0){const b=RUSH.g;RUSH.g=Math.max(0,RUSH.g-take);RUSH.st.lost+=b-RUSH.g;rushPop((kind==='wall'?'벽 충돌':kind==='flip'?'전복':'복귀')+' −'+Math.round(b-RUSH.g)+'%','#ff8a65',lost?'콤보 끊김':'');}}
 function rushEv(type,v,d){if(!RUSH.on)return;const c=RUSH.cur;
-  if(type==='hit'){if(raceT-(RUSH.wallAt??-9)>.6)rushHurt('wall');RUSH.wallAt=raceT;}
+  if(type==='hit'){if(v>=RUSH_CFG.wallHit){if(raceT-(RUSH.wallAt??-9)>.6)rushHurt('wall');RUSH.wallAt=raceT;}}
   else if(type==='flip')rushHurt('flip');
   else if(type==='exit'&&c&&c.drift==null)c.drift=v;
   else if(type==='drift'&&c)c.fail=true;}
 function rushGive(c,base,name){const k=Math.min(RUSH.combo,RUSH_CFG.combo.length-1),mul=RUSH_CFG.combo[k],add=base*mul,b=RUSH.g;
-  RUSH.g=Math.min(100,RUSH.g+add);RUSH.combo++;RUSH.best=Math.max(RUSH.best,RUSH.combo);RUSH.st.ok++;RUSH.st.got+=RUSH.g-b;
-  rushPop(name+' +'+(Math.round(add*10)/10)+'%',name.startsWith('PERFECT')?'#c9f23d':'#ffffff',RUSH.combo>1?'COMBO ×'+RUSH.combo+(mul>1?' · '+mul.toFixed(1)+'배':''):'');}
-function rushMiss(c){RUSH.st.miss++;if(RUSH.combo>1)rushPop('','#ffb36b','콤보 끊김');RUSH.combo=0;}
+  RUSH.g=Math.min(100,RUSH.g+add);RUSH.combo++;RUSH.best=Math.max(RUSH.best,RUSH.combo);const got=RUSH.g-b,q=RUSH.st;q.ok++;q.got+=got;q.raw+=add;
+  q.why[name]=(q.why[name]||0)+1;q.give.push({id:c.id,name,add:+add.toFixed(2),got:+got.toFixed(2),t:+raceT.toFixed(2)});
+  const ready=b<RUSH_CFG.min&&RUSH.g>=RUSH_CFG.min;if(ready&&!q.first)q.first={t:+raceT.toFixed(2),m:car.maxIdx,corner:c.id};
+  const shown=Math.round(got);
+  rushPop(name+' +'+shown+'%'+(got<add-.5?' (가득)':''),name.startsWith('PERFECT')?'#c9f23d':'#ffffff',
+    ready?'RUSH 사용 가능 · '+(IS_TOUCH?'RUSH 버튼':'Shift'):RUSH.combo>1?'COMBO ×'+RUSH.combo+(mul>1?' · '+mul.toFixed(1)+'배':''):'');
+  if(ready){const box=ui('rushBox');box.classList.remove('rdy');void box.offsetWidth;box.classList.add('rdy');}}
+function rushMiss(c,why){const q=RUSH.st;q.miss++;q.why[why]=(q.why[why]||0)+1;if(RUSH.combo>1)rushPop('','#ffb36b','콤보 끊김');RUSH.combo=0;}
 // follows the corner in front of the car: entry, the exit check, the payout once the car is clear of it
+// one corner at a time, each paid at most once, only by moving forward past its exit (maxIdx never goes back, a restart does not
+// reopen a corner). After the exit line the car has reWin m to straighten and pick up speed; a drift that did not earn a drift
+// reward falls back to CLEAN EXIT (never both, never PERFECT)
 function rushCorner(dt){if(!RUSH.on||S.state!=='race')return;const L=RUSH.list;if(RUSH.k>=L.length)return;
-  const c=L[RUSH.k],i=car.idx,m=car.maxIdx;
-  if(!RUSH.cur){if(m<c.s-6)return;RUSH.cur={c,bad:false,drift:null,fail:false,drifted:false,wall:0,ang:null};}
+  const c=L[RUSH.k],i=car.idx,m=car.maxIdx,F=RUSH_CFG;
+  if(!RUSH.cur){if(m<c.s-6)return;const nx=L[RUSH.k+1];RUSH.cur={c,bad:null,drift:null,fail:false,drifted:false,wall:0,ang:null,top:0,
+    end:Math.max(c.e+6,Math.min(c.e+F.reWin,nx?nx.s-8:1e9))};}
   const q=RUSH.cur,sp=Math.hypot(car.vx,car.vz),fx=Math.sin(T.H[i]),fz=Math.cos(T.H[i]);
-  if(car.drifting)q.drifted=true;if(car.contact>0)q.wall+=dt;if(q.wall>RUSH_CFG.wallT)q.bad=true;
-  if(sp>1.5&&(car.vx*fx+car.vz*fz)/sp<-.2)q.bad=true; // going the wrong way
+  const ang=()=>sp>1?Math.abs(wrapA(Math.atan2(car.vx,car.vz)-T.H[i]))*57.3:180;
+  if(car.drifting)q.drifted=true;if(car.contact>0)q.wall+=dt;if(q.wall>F.wallT)q.bad=q.bad||'wall';
+  if(sp>1.5&&(car.vx*fx+car.vz*fz)/sp<-.2)q.bad=q.bad||'wrong'; // going the wrong way
   if(q.ang==null&&m>=c.e){ // the exit line: path against road, speed against the recommended one
-    const a=sp>1?Math.abs(wrapA(Math.atan2(car.vx,car.vz)-T.H[i])):Math.PI,rec=RUSH.prof?RUSH.prof[Math.min(T.N-1,c.e)]:sp;q.ang=a*57.3;q.spd=sp;q.rec=rec;}
-  const done=m>=c.e+6&&!car.drifting&&!car.lastDrift||m>=c.e+45;if(!done)return;
-  RUSH.cur=null;RUSH.k++;
-  if(q.bad){rushMiss(c);return;}
-  if(q.drifted||q.drift!=null){if(q.drift==null){rushMiss(c);return;}const t=RUSH_CFG.drift.find(x=>q.drift>=x[0]);rushGive(c,t[1],t[2]);return;}
-  const A=q.ang??99,okSpd=q.spd>=Math.max(RUSH_CFG.minMs,q.rec*RUSH_CFG.minSpd);
-  if(A<=RUSH_CFG.perfectDeg&&q.spd>=q.rec*RUSH_CFG.perfectSpd)rushGive(c,RUSH_CFG.perfect,'PERFECT EXIT');
-  else if(A<=RUSH_CFG.cleanDeg&&okSpd)rushGive(c,RUSH_CFG.clean,'CLEAN EXIT');
-  else rushMiss(c);}
+    const rec=RUSH.prof?RUSH.prof[Math.min(T.N-1,c.e)]:sp;q.ang=ang();q.spd=sp;q.rec=rec;q.need=Math.max(F.minMs,rec*F.minSpd);}
+  if(q.ang!=null){q.top=Math.max(q.top,sp);if(q.ang2==null||m<q.end)q.ang2=Math.min(q.ang2??180,ang());}
+  if(q.ang==null||car.drifting||car.lastDrift)return;
+  const final=m>=q.end||m>=c.e+45,end=()=>{RUSH.cur=null;RUSH.k++;};
+  if(q.bad){end();rushMiss(c,q.bad);return;}
+  if(q.drift!=null){end();const t=F.drift.find(x=>q.drift>=x[0]);rushGive(c,t[1],t[2]);return;}
+  if(!q.drifted&&q.ang<=F.perfectDeg&&q.spd>=q.rec*F.perfectSpd){end();rushGive(c,F.perfect,'PERFECT EXIT');return;}
+  const line=q.ang<=F.cleanDeg||q.ang2<=F.reDeg,fast=q.spd>=q.need||(q.top>=q.need&&q.top>q.spd+.5);
+  if(line&&fast&&(m>=c.e+6||q.ang<=F.cleanDeg&&q.spd>=q.need)){end();rushGive(c,F.clean,'CLEAN EXIT');return;}
+  if(final){end();rushMiss(c,!line?'angle':'speed');}}
 /* ---------- picture and sound ---------- */
 function rushPop(a,col='#fff',b=''){const p=ui('rushPop');if(!p)return;if(!a&&!b){p.classList.remove('on');return;}p.firstChild.textContent=a;p.lastChild.textContent=b;p.style.color=col;p.classList.remove('on');void p.offsetWidth;p.classList.add('on');}
 function rushFxSet(on){document.body.classList.toggle('rushOn',on);if(on)rushSound();}
@@ -3132,7 +3252,7 @@ function stepCar(c,inp,dt,ev){
   const speed=Math.hypot(vF,vL);
   const hand=inp.hand&&!inp.drift&&c.driftBlend<.3; // in a slide the quick wheel stays: catching the car must not be slower
   if(hand&&inp.steer&&c.steer*inp.steer<HAND.min)c.steer+=(inp.steer*HAND.min-c.steer)*Math.min(1,dt*14);
-  c.steer+=(inp.steer-c.steer)*Math.min(1,dt*(hand?(inp.steer?HAND.build*(c.steer*inp.steer<0?2:1):HAND.back):Math.abs(inp.steer)>Math.abs(c.steer)?7:10));
+  c.steer+=(inp.steer-c.steer)*Math.min(1,dt*(hand?(inp.steer?(inp.user?HAND_USER.build:HAND.build)*(c.steer*inp.steer<0?2:1):HAND.back):Math.abs(inp.steer)>Math.abs(c.steer)?7:10));
   // --- drift state
   const want=inp.drift&&speed>6&&vF>0;
   if(want&&!c.drifting){c.drifting=true;c.driftT=0;c.driftMax=0;c.yawRate+=c.steer*1.05;}
@@ -3151,7 +3271,7 @@ function stepCar(c,inp,dt,ev){
   ax-=db*0.85;
   ax-=Math.sign(vF)*(S.roll+0.0011*vF*vF);
   ax-=G*T.GR[c.idx]*0.9;
-  {const ex=c.boostT>0?c.boost:0;if(c.boostT>0)c.boostT-=dt;ax+=Math.max(ex,rushAdd);}
+  {const ex=c.boostT>0?c.boost:0;if(c.boostT>0)c.boostT-=dt;c.rushPaid=rushAdd>ex;ax+=Math.max(ex,rushAdd);}
   const prevF=vF;vF+=ax*dt;
   if(inp.brake&&prevF>0&&vF<0&&!(prevF<0.6))vF=0;
   if(inp.brake&&inp.noReverse&&vF<0.5)vF=0; // auto-accelerate: brake only stops, never reverses
@@ -3173,7 +3293,7 @@ function stepCar(c,inp,dt,ev){
   const sp=Math.max(speed,3);
   const gripYaw=g*G*nose/sp;
   let target;
-  if(db<0.5){const us=sk==='paved'?1.08:0.98;const most=gripYaw*us;target=inp.hand?shapeSteer(c.steer)*Math.min(most,Math.abs(vF*Math.tan(P.steerMax)/(P.wb||2.85)))*Math.sign(vF||1):clamp(geom,-most,most);}
+  if(db<0.5){const us=sk==='paved'?1.08:0.98;const most=gripYaw*us;target=inp.hand?(inp.user?shapeUser(c.steer):shapeSteer(c.steer))*Math.min(most,Math.abs(vF*Math.tan(P.steerMax)/(P.wb||2.85)))*Math.sign(vF||1):clamp(geom,-most,most);}
   else{const lim2=Math.min(Math.abs(vF*Math.tan(P.steerMax)/(P.wb||2.85)),gripYaw*2.5+0.7);target=c.steer*lim2;}
   const align=((2.6*g+0.4)*(1-db)+(0.7+3.2*Math.max(0,ab-0.38))*db)*(P.catch||1); // spin guard: pulls back harder as the angle grows
   target+=-beta*align*(vF>0?1:0);
@@ -3256,27 +3376,42 @@ function saveBest(id,r){try{localStorage.setItem(REC_KEY(id),JSON.stringify(r));
    stages: the order (not by course number), level name and time multiplier. base: seconds per sector (5 per course) that the
    multiplier is applied to, rounded up to 0.1 s. retries: for the whole championship. warn: seconds left at which the clock turns
    yellow / red. The base times are the slowest of the six cars driven by the autopilot (no RUSH, no drift) in v3.15 — not yet checked by hand. */
-const CHAMP_CFG={rules:1,retries:2,warn:[20,10],
+const CHAMP_CFG={rules:2,retries:2,warn:[20,10],
   stages:[{course:'1',lv:'EASY',mul:1.5},{course:'4',lv:'NORMAL',mul:1.35},{course:'5',lv:'HARD',mul:1.2},{course:'2',lv:'EXPERT',mul:1.1}],
-  base:{'1':[16.3,21.7,22.6,21.9,14.6],'4':[17,30.8,14.2,15.2,16.7],'5':[19.1,25.5,24,17.3,13.9],'2':[21.6,38.1,24.9,33.8,16.8]},
-  baseNote:'자동 주행 6대의 구간별 가장 느린 기록 (수동 검증 전)',grade:['GOLD','SILVER','BRONZE']};
-const CH_KEY='alpinerush.champ.v1',CH_HIST='alpinerush.champ.hist.v1';
+  base:{'1':[16.3,21.7,22.6,21.9,14.6],'4':[17,30.8,14.2,15.2,16.7],'5':[19.9,26.5,25,18,14.1],'2':[21.6,38.1,24.9,33.8,16.8]},
+  baseNote:'v3.16 코스 환경에서 다시 잰 자동 주행 6대의 구간별 가장 느린 기록 (사람 주행 검증 전)',grade:['GOLD','SILVER','BRONZE']};
+const CH_KEY='alpinerush.champ.v1',CH_HIST='alpinerush.champ.hist.v1',CH_BEST='alpinerush.champ.best.v1',CHQ_KEY='alpinerush.champq.v2';
 const chGrantOf=(st,k)=>Math.ceil(CHAMP_CFG.base[st.course][k]*st.mul*10-1e-6)/10;
 const chTotalOf=st=>[0,1,2,3,4].reduce((a,k)=>a+chGrantOf(st,k),0);
 function chRead(){try{const v=JSON.parse(localStorage.getItem(CH_KEY)||'null');return v&&v.v===1?v:null;}catch(e){return null;}}
 // writes only over the version it was read from: a second tab or an old page cannot add time, rewards or retries twice
 let CH=chRead();
 function chWrite(next){const cur=chRead();if((cur?cur.rev:0)!==(CH?CH.rev:0)){CH=cur;chConflict();return false;}
-  next.rev=(cur?cur.rev:0)+1;try{localStorage.setItem(CH_KEY,JSON.stringify(next));}catch(e){return false;}CH=next;return true;}
+  next.rev=(cur?cur.rev:0)+1;try{localStorage.setItem(CH_KEY,JSON.stringify(next));chWrite.err=false;}catch(e){next.rev--;chWrite.err=true;}CH=next;return true;}
 function chConflict(){try{chAsk('다른 창에서 챔피언십 진행이 바뀌었습니다. 최신 진행으로 다시 불러옵니다.','다시 불러오기',()=>location.reload(),null);}catch(e){}}
 const chActive=()=>!!(CH&&CH.status==='active');
 const chStage=()=>CHAMP_CFG.stages[Math.min(3,CH?CH.stage:0)];
 const chHist=()=>{try{const h=JSON.parse(localStorage.getItem(CH_HIST)||'[]');return Array.isArray(h)?h:[];}catch(e){return [];}};
 // a race that was running when the page closed: offered again on return, nothing taken away
+// v3.16: a championship begun under the v3.15 rules (other weather, other time limits) cannot go on. It is closed, kept in the
+// history marked as the old rules, and never mixed into the new ranking
+if(CH&&CH.status==='active'&&(CH.rules||1)!==CHAMP_CFG.rules){const n={...CH,run:null,status:'old',end:Date.now()};
+  if(chWrite(n)){const h=chHist();h.push({date:n.end,car:n.car,times:(n.times||[]).map(x=>+(+x.t).toFixed(2)),stage:n.stage,out:true,old:true,rules:CH.rules||1});try{localStorage.setItem(CH_HIST,JSON.stringify(h.slice(-20)));}catch(e){}}}
 if(CH&&CH.status==='active'&&CH.run){const n={...CH,run:null,broken:CH.run.stage};CH.rev=CH.rev;chWrite(n);}
+const uuid4=()=>{const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);};
+// best result per rules version, overall and per car: kept apart from the history list (20 entries), so it is never cut off
+const chBestAll=()=>{try{const v=JSON.parse(localStorage.getItem(CH_BEST)||'null');return v&&v.v===1?v:{v:1,r:{}};}catch(e){return {v:1,r:{}};}};
+const chBetter=(a,b)=>!b||a.total<b.total||a.total===b.total&&a.used<b.used;
+const chBest=(car,rules=CHAMP_CFG.rules)=>{const r=chBestAll().r[rules];return r?(car?r.car[car]:r.all)||null:null;};
+function chBestPut(x){const B=chBestAll(),r=B.r[x.rules]||(B.r[x.rules]={all:null,car:{}});let ch=false;
+  if(chBetter(x,r.all)){r.all=x;ch=true;}if(chBetter(x,r.car[x.car])){r.car[x.car]=x;ch=true;}
+  if(ch)try{localStorage.setItem(CH_BEST,JSON.stringify(B));}catch(e){return false;}return true;}
 const CHR={on:false,stage:0,att:0,grant:0,next:1,gr:[],upT:0,beepS:-1,cntS:-1,extT:0};
 const RUSH_KEY=(id,c=COURSE_ID)=>'alpinerush.rush.c'+c+'.best.'+id; // free RUSH time attack (local only)
-const recKey=id=>S.game==='champ'?null:S.mode==='ta'&&RUSH.on?RUSH_KEY(id):REC_KEY(id);
+const REC2_KEY=(id,c=COURSE_ID)=>'alpinerush.r2.c'+c+'.best.'+id,RUSH2_KEY=(id,c=COURSE_ID)=>'alpinerush.r2.rush.c'+c+'.best.'+id;
+const recKey=id=>S.game==='champ'?null:S.mode==='ta'&&RUSH.on?RUSH2_KEY(id):REC2_KEY(id);
+const recOldKey=id=>S.game==='champ'?null:S.mode==='ta'&&RUSH.on?RUSH_KEY(id):REC_KEY(id);
+function recLegacy(id){const k=recOldKey(id);if(!k)return null;try{const v=JSON.parse(localStorage.getItem(k)||'null');return v&&v.total>0?{...v,legacy:true}:null;}catch(e){return null;}}
 function recLoad(id){const k=recKey(id);if(!k)return null;try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
 function recSave(id,v){const k=recKey(id);if(!k)return;try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 const fmt=t=>{if(t==null||!isFinite(t))return '--:--.--';const m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(2);};
@@ -3290,9 +3425,9 @@ const ui=id=>document.getElementById(id);
 const CARS=CAR_LIST.map(id=>CAR_DEFS[id]),isCar=id=>CAR_LIST.includes(id);
 const carShort=id=>isCar(id)&&CAR_DEFS[id]?CAR_DEFS[id].short:'이전 차량';
 const rivalOf=(carId,want)=>want!==carId&&isCar(want)?want:carId==='g63'?'defender':'g63';
-const S={tod:'day',wx:'auto',game:'free',ta:'classic',state:'menu',mode:'ta',carId:'defender',diff:'normal',rivalId:'g63',paused:false,pSec:1,coach:true,autoGas:true};
-try{const p=JSON.parse(localStorage.getItem('alpinerush.sel')||'{}');if(['ta','rival','practice'].includes(p.mode))S.mode=p.mode;if(isCar(p.carId))S.carId=p.carId;S.rivalId=rivalOf(S.carId,p.rivalId);if(['easy','normal','hard'].includes(p.diff))S.diff=p.diff;if(p.pSec!=null)S.pSec=clamp(p.pSec|0,0,4);if(p.coach===false)S.coach=false;if(p.autoGas===false)S.autoGas=false;if(p.ta==='rush')S.ta='rush';if(p.game==='champ')S.game='champ';if(p.tod==='night')S.tod='night';if(['clear','snow','rain'].includes(p.wx))S.wx=p.wx;}catch(e){}
-const saveSel=()=>{if(S.mode==='tech')return;try{localStorage.setItem('alpinerush.sel',JSON.stringify({mode:S.mode,carId:S.carId,diff:S.diff,rivalId:S.rivalId,pSec:S.pSec,coach:S.coach,autoGas:S.autoGas,ta:S.ta,game:S.game,tod:S.tod,wx:S.wx}));}catch(e){}};
+const S={game:'free',ta:'classic',state:'menu',mode:'ta',carId:'defender',diff:'normal',rivalId:'g63',paused:false,pSec:1,coach:true,autoGas:true};
+try{const p=JSON.parse(localStorage.getItem('alpinerush.sel')||'{}');if(['ta','rival','practice'].includes(p.mode))S.mode=p.mode;if(isCar(p.carId))S.carId=p.carId;S.rivalId=rivalOf(S.carId,p.rivalId);if(['easy','normal','hard'].includes(p.diff))S.diff=p.diff;if(p.pSec!=null)S.pSec=clamp(p.pSec|0,0,4);if(p.coach===false)S.coach=false;if(p.autoGas===false)S.autoGas=false;if(p.ta==='rush')S.ta='rush';if(p.game==='champ')S.game='champ';}catch(e){}
+const saveSel=()=>{if(S.mode==='tech')return;try{localStorage.setItem('alpinerush.sel',JSON.stringify({mode:S.mode,carId:S.carId,diff:S.diff,rivalId:S.rivalId,pSec:S.pSec,coach:S.coach,autoGas:S.autoGas,ta:S.ta,game:S.game}));}catch(e){}};
 let pStart=4,pEnd=0,pStats=null;
 let car=null,carModel=null,bot=null,botModel=null,ghostModel=null,ghost=null,best=null;
 let raceT=0,countT=0,rec=[],recAcc=0,playerTimes=null,splits=[],lastCP=0,penalty=0,sectorIdx=0,leadState=0,overtakes=[];
@@ -3391,7 +3526,7 @@ function startRace(){
   pStats={n:0,good:0,perfect:0,fail:{short:0,long:0,shallow:0,deep:0,align:0},angSum:0,crash:0,scrape:0};
   car=newCar(def);placeCarAt(car,pStart);car.maxIdx=pStart;car.vx=car.vz=0;car.grip=SURF[SURF_KEYS[T.S[pStart]]].grip;
   carModel=makeCarModel(def);closeSeam(carModel.userData.body||carModel,def);addCockpit(carModel,def);scene.add(carModel);
-  best=PR||S.mode==='tech'?null:recLoad(S.carId);RUSH.prof=RUSH.on?speedProfile(def,0.95,false):null;
+  best=PR||S.mode==='tech'?null:(recLoad(S.carId)||recLegacy(S.carId));RUSH.prof=RUSH.on?speedProfile(def,0.95,false):null;
   ghost=null;bot=null;
   if(S.mode==='ta'&&best&&best.ghost){ghost=best.ghost;ghostModel=makeCarModel(def,true);scene.add(ghostModel);}
   if(S.mode==='rival'){S.rivalId=rivalOf(S.carId,S.rivalId);const rd=CAR_DEFS[S.rivalId];bot=makeBot(rd,S.diff);bot.s=4;
@@ -3403,7 +3538,7 @@ function startRace(){
   S.state='countdown';mmH=car.h;S.paused=false;toastT=0;ui('toast').style.opacity=0;ui('toast2').style.opacity=0;
   showScreen(null);ui('hud').classList.add('on');
   buildProgTicks();
-  const ct=ui('countTip');ct.textContent='TIP · '+touchText(COUNT_TIPS[Math.floor(Math.random()*COUNT_TIPS.length)]);ct.style.display=(S.coach||PR)?'block':'none';
+  const ct=ui('countTip');ct.textContent='TIP · '+touchText(COUNT_TIPS[Math.floor(Math.random()*COUNT_TIPS.length)]);ct.style.display=(S.coach||PR)?'block':'none';ui('envTip').textContent=envText(COURSE_ID);ui('envTip').classList.add('on');
   coachIdx=-2;gMsgT=0;ui('gMsg').textContent='';
 }
 function resetToCP(manual){
@@ -3455,28 +3590,106 @@ function chTimeUp(){S.state='timeup';rushStop(true);releaseInput();CHR.upT=0;ui(
 function chCoast(dt){CHR.upT+=dt;stepCar(car,{hand:true,throttle:false,brake:true,steer:0,drift:false,noReverse:true},dt,null);if(CHR.upT>=1.3){S.state='finish';chFail('time');}}
 function chDone(){ui('chCnt').textContent='';ui('chCnt').classList.remove('up');ui('hud').classList.remove('on');}
 function chHistAdd(x){const h=chHist();h.push(x);try{localStorage.setItem(CH_HIST,JSON.stringify(h.slice(-20)));}catch(e){}}
-// stage cleared
-function chFinish(){chDone();const total=raceT,left=CHR.grant-raceT,st=chStage();
-  const same=CH&&CH.status==='active'&&CH.stage===CHR.stage&&CH.run&&CH.run.att===CHR.att;
-  if(!same){chConflict();return;}
-  const n={...CH,run:null,failed:false,broken:null,times:[...CH.times]};n.times[CHR.stage]={t:total,left,splits:[...splits],att:CHR.att};n.stage=CHR.stage+1;
-  const won=n.stage>=4;if(won){n.status='won';n.end=Date.now();}
-  if(!chWrite(n))return;
-  const used=CHAMP_CFG.retries-n.retries,sum=n.times.reduce((a,x)=>a+x.t,0);
-  if(won)chHistAdd({date:n.end,car:n.car,times:n.times.map(x=>+x.t.toFixed(2)),total:+sum.toFixed(2),used,grade:CHAMP_CFG.grade[Math.min(2,used)],rules:CHAMP_CFG.rules});
-  ui('fTitle').textContent=won?'ALPINE CHAMPION':'STAGE CLEAR';
-  ui('fTime').textContent=fmt(total);
-  ui('fBadge').textContent=won?CHAMP_CFG.grade[Math.min(2,used)]+' · 성공 주행 합계 '+fmt(sum)+' · 재도전 '+used+'회 사용':'STAGE '+(CHR.stage+1)+' '+st.lv+' · 남은 시간 '+left.toFixed(1)+'초 · 재도전권 '+n.retries+'회';
-  let h='<tr><th>'+(won?'스테이지':'구간')+'</th><th>기록</th><th>'+(won?'남은 시간':'받은 시간')+'</th></tr>';
-  if(won)n.times.forEach((x,k)=>{const s=CHAMP_CFG.stages[k];h+='<tr><td>'+(k+1)+'. '+s.lv+' '+COURSES[s.course].name+'</td><td>'+fmt(x.t)+'</td><td class="neg">'+x.left.toFixed(1)+'초</td></tr>';});
-  else splits.forEach((x,k)=>{h+='<tr><td>'+(k+1)+'. '+SECTORS[k]+'</td><td>'+x.toFixed(2)+'</td><td>+'+(CHR.gr[k]||0).toFixed(1)+'</td></tr>';});
-  ui('fTable').innerHTML=h;
-  let ex=penalty>0?'복귀 페널티 +'+penalty.toFixed(0)+'초 포함<br>':'';
-  const q=RUSH.st;ex+='RUSH 사용 '+q.used+'회 · 코너 충전 +'+Math.round(q.got)+'% · 최대 콤보 '+RUSH.best+'<br>';
-  ex+=won?'네 코스를 모두 정복했습니다. 등급: 재도전 없이 GOLD, 1회 SILVER, 2회 BRONZE':'다음 코스: STAGE '+(n.stage+1)+' '+CHAMP_CFG.stages[n.stage].lv+' · '+COURSES[CHAMP_CFG.stages[n.stage].course].name;
-  ui('fExtra').innerHTML=ex;ui('nextBtn').style.display='none';
-  ui('againBtn').textContent=won?'챔피언십 화면':'다음 스테이지 (Enter)';
-  showScreen('finish');rankAfterFinish(total,splits);}
+// stage cleared. The stage time (the race clock, any restart penalty already in it) becomes whole milliseconds here, once.
+function chFinish(){chDone();
+  try{const k=CHR.stage,ms=Math.round(raceT*1000),left=Math.max(0,CHR.grant-raceT);
+    const same=CH&&CH.status==='active'&&CH.stage===k&&CH.run&&CH.run.att===CHR.att;
+    if(!same){chConflict();chResErr('다른 창에서 대회 진행이 바뀌어 이 기록은 저장하지 않았습니다.');return;}
+    const n={...CH,run:null,failed:false,broken:null,times:[...CH.times]};
+    n.times[k]={t:ms/1000,ms,left:+left.toFixed(2),splits:splits.map(x=>+x.toFixed(2)),att:CHR.att,rush:{used:RUSH.st.used,got:Math.round(RUSH.st.got)}};
+    n.stage=k+1;const won=n.stage>=4;if(won){n.status='won';n.end=Date.now();}
+    if(!chWrite(n)){chResErr('다른 창에서 대회 진행이 바뀌어 이 기록은 저장하지 않았습니다.');return;}
+    if(won)chWon(n);else chStageClear(n,k);
+  }catch(e){console.error(e);chResErr('결과 화면을 만드는 중 문제가 생겼습니다. 진행은 기기에 저장되어 있습니다.');}}
+const chMs=x=>x&&Number.isFinite(+x.ms)?Math.round(+x.ms):x&&Number.isFinite(+x.t)?Math.round(+x.t*1000):null;
+const chFmt=ms=>ms==null?'—':fmt(ms/1000);
+const medalOf=used=>CHAMP_CFG.grade[Math.min(2,Math.max(0,used|0))];
+// the winning result, as stored, shown and (once a nickname exists) sent
+function chEntry(n){const ms=n.times.map(chMs);return {cup:n.cup||null,id:n.id,rules:n.rules||CHAMP_CFG.rules,car:n.car,courses:CHAMP_CFG.stages.map(s=>s.course),ms,
+  total:ms.reduce((a,b)=>a+b,0),used:CHAMP_CFG.retries-n.retries,left:n.times.map(x=>x.left),date:n.end||Date.now()};}
+function chWon(n){const x=chEntry(n);x.medal=medalOf(x.used);
+  const prev=chBest(null),prevCar=chBest(x.car);chBestPut(x);
+  chHistAdd({date:x.date,car:x.car,times:x.ms.map(v=>v/1000),ms:x.ms,total:x.total/1000,totalMs:x.total,used:x.used,grade:x.medal,rules:x.rules,cup:x.cup});
+  const test=!!(window.__AR&&window.__AR.autopilot&&!window.__AR.allowSend); // automatic driving never reaches the online board
+  if(!test&&x.cup)chQAdd(x);
+  chResChampion(x,prev,prevCar,test);}
+
+/* ---------- the result screen (stage clear, champion, error) ---------- */
+const chRes={on:false,at:0,mode:''};
+const chResOn=()=>chRes.on;
+function chResShow(mode){const el=ui('chRes');el.dataset.mode=mode;el.classList.remove('arm');el.hidden=false;chRes.on=true;chRes.mode=mode;chRes.at=performance.now();
+  showScreen('none');ui('hud').classList.remove('on');ui('crTitle').focus({preventScroll:true});ui('crScroll').scrollTop=0;
+  // whatever was held at the line (pedal, Shift, a thumb, Enter) cannot close it: the buttons wake up after a short moment
+  clearTimeout(chRes.t);chRes.t=setTimeout(()=>{if(chRes.on)el.classList.add('arm');},CH_GUARD);}
+const CH_GUARD=1100;
+function chResHide(){const el=ui('chRes');if(!el||el.hidden)return;el.hidden=true;chRes.on=false;ui('crSnow').innerHTML='';}
+const chArmed=()=>performance.now()-chRes.at>=CH_GUARD;
+function chResKey(e){if(!chArmed()||e.repeat){e.preventDefault();return;}
+  if(e.code==='Escape'){e.preventDefault();toMenu();return;}
+  if(chRes.mode==='stage'&&e.code==='Enter'&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#crBtns'))){e.preventDefault();chPrimary();}}
+function crBtns(list){const b=ui('crBtns');b.innerHTML='';for(const [t,fn,main] of list){const x=document.createElement('button');x.type='button';x.className='crB'+(main?' main':'');x.textContent=t;
+  x.onclick=()=>{if(!chArmed())return;fn();};b.append(x);}}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function chStageClear(n,k){const st=CHAMP_CFG.stages[k],nx=CHAMP_CFG.stages[k+1],cum=n.times.slice(0,k+1).reduce((a,x)=>a+chMs(x),0),x=n.times[k];
+  ui('crKick').textContent='STAGE '+(k+1)+' · '+st.lv+' · '+COURSES[st.course].name;ui('crTitle').textContent='STAGE CLEAR';
+  ui('crSub').innerHTML='<span class="pips" aria-label="완료 '+(k+1)+'/4">'+[0,1,2,3].map(j=>'<i class="'+(j<=k?'on':'')+'"></i>').join('')+'</span> 완료 '+(k+1)+'/4';
+  ui('crBig').innerHTML='<small>스테이지 기록</small>'+chFmt(chMs(x));
+  ui('crMeta').innerHTML='<div><span>누적 시간</span><b>'+chFmt(cum)+'</b></div><div><span>남은 시간</span><b>'+(+x.left).toFixed(1)+'초</b></div><div><span>재도전권</span><b>'+n.retries+'회</b></div>';
+  let h='<tr><th>스테이지</th><th>기록</th><th>남은 시간</th></tr>';
+  CHAMP_CFG.stages.forEach((s,j)=>{const y=n.times[j];h+='<tr class="'+(j===k+1?'next':'')+'"><td>'+(j+1)+'. '+s.lv+' '+COURSES[s.course].name+'<small>'+envText(s.course,false)+'</small></td><td>'+(y?chFmt(chMs(y)):j===k+1?'다음 경기':'대기')+'</td><td>'+(y?(+y.left).toFixed(1)+'초':'')+'</td></tr>';});
+  ui('crTable').innerHTML=h;
+  ui('crInfo').innerHTML='다음: <b>STAGE '+(k+2)+' '+nx.lv+' · '+COURSES[nx.course].name+'</b><br>'+envText(nx.course)+(chWrite.err?'<br><em>기기 저장 공간이 부족해 진행을 저장하지 못했습니다. 이 창을 닫으면 진행이 사라질 수 있습니다.</em>':'');
+  ui('crOnline').innerHTML='';
+  crBtns([['다음 경기 (Enter)',()=>chPrimary(),true],['메뉴 (Esc)',()=>toMenu()]]);chResShow('stage');}
+function chResChampion(x,prev,prevCar,test){const nick=nickName();
+  ui('crKick').textContent='4/4 완주 · '+(nick||'게스트')+' · '+CAR_DEFS[x.car].name;ui('crTitle').textContent='ALPINE CHAMPION';
+  ui('crSub').innerHTML='<span class="medal m'+x.medal+'">'+x.medal+'</span> 재도전 '+x.used+'회 사용';
+  ui('crBig').innerHTML='<small>4개 코스 합산 기록</small>'+chFmt(x.total);
+  const pb=prev&&prev.cup!==x.cup?prev:null,isPb=!pb||chBetter(x,pb);
+  ui('crMeta').innerHTML='<div><span>개인 최고</span><b>'+(isPb?(pb?(x.total===pb.total?'갱신 (같은 시간 · 재도전 '+(pb.used-x.used)+'회 적음)':'갱신 ('+fmtD((x.total-pb.total)/1000)+')'):'첫 우승 기록'):chFmt(pb.total)+(x.total===pb.total?' (같은 시간 · 재도전 '+(x.used-pb.used)+'회 많음)':' ('+fmtD((x.total-pb.total)/1000)+')'))+'</b></div>'+
+    '<div><span>이 차 최고</span><b>'+(prevCar&&prevCar.cup!==x.cup&&!chBetter(x,prevCar)?chFmt(prevCar.total):'이번 기록')+'</b></div>';
+  let h='<tr><th>스테이지</th><th>기록</th><th>남은 시간</th></tr>';
+  CHAMP_CFG.stages.forEach((s,j)=>{h+='<tr><td>'+(j+1)+'. '+s.lv+' '+COURSES[s.course].name+'<small>'+envText(s.course,false)+'</small></td><td>'+chFmt(x.ms[j])+'</td><td>'+(x.left&&Number.isFinite(+x.left[j])?(+x.left[j]).toFixed(1)+'초':'—')+'</td></tr>';});
+  h+='<tr class="sum"><td>합계</td><td>'+chFmt(x.total)+'</td><td></td></tr>';ui('crTable').innerHTML=h;
+  ui('crInfo').innerHTML='메달: 재도전 0회 GOLD · 1회 SILVER · 2회 BRONZE. 종합 순위는 합산 시간 순서입니다.'+(chWrite.err?'<br><em>기기 저장 공간이 부족해 진행을 저장하지 못했습니다.</em>':'');
+  crBtns([['종합 랭킹 보기',()=>{toMenu();RANK.course='champ';RANK.car='';openPage('rank');},true],['새 대회',()=>{toMenu();openPage('champ');}],['메인으로 (Esc)',()=>toMenu()]]);
+  chResShow('champ');chCelebrate();
+  if(test){ui('crOnline').className='';ui('crOnline').textContent='자동 주행 기록은 온라인으로 보내지 않습니다';}
+  else if(!x.cup){ui('crOnline').className='';ui('crOnline').textContent='기기 저장 완료 · 이전 버전에서 시작한 대회라 온라인 등록은 할 수 없습니다';}
+  else if(nick)chSubmitShow(x);else chAskNick(x);}
+function chResErr(msg){ui('crKick').textContent='챔피언십';ui('crTitle').textContent='결과를 저장하지 못했습니다';ui('crSub').textContent='';ui('crBig').textContent='';ui('crMeta').textContent='';
+  ui('crTable').innerHTML='';ui('crInfo').textContent=msg;ui('crOnline').textContent='';crBtns([['메뉴로',()=>toMenu(),true]]);chResShow('err');}
+// short fanfare (effects volume, mute and sound settings apply through AUD.bus) and falling snow (not with reduced motion)
+function chCelebrate(){[[523,0],[659,.11],[784,.22],[1047,.36]].forEach(([f,t],k)=>setTimeout(()=>chTone(f,k===3?.55:.16,.13),t*1000));
+  const s=ui('crSnow');s.innerHTML='';if(RM.matches)return;for(let k=0;k<26;k++){const i=document.createElement('i');i.style.left=(Math.random()*100)+'%';i.style.animationDelay=(-Math.random()*6)+'s';i.style.animationDuration=(4+Math.random()*4)+'s';i.style.setProperty('--s',(.5+Math.random()*.9).toFixed(2));s.append(i);}}
+
+/* ---------- online: its own queue, its own RPCs. Never a fake rank: only what the server answers ---------- */
+const chQ=()=>{try{const q=JSON.parse(localStorage.getItem(CHQ_KEY)||'[]');return Array.isArray(q)?q:[];}catch(e){return [];}};
+const chQSave=q=>{try{localStorage.setItem(CHQ_KEY,JSON.stringify(q));}catch(e){}};
+function chQAdd(x){const q=chQ();if(!q.some(y=>y.cup===x.cup)){q.push(x);chQSave(q);}}
+const chSend=x=>rpc('submit_champ',{p_player:playerId(),p_nick:nickName(),p_cup:x.cup,p_rules:x.rules,p_car:x.car,p_courses:x.courses,p_ms:x.ms,p_retries:x.used,p_ver:gameVer()});
+const chNoServer=e=>e&&(e.status===404||/could not find the function|PGRST202|schema cache|does not exist/i.test(e.message||''));
+// after the server answered, the entry leaves the queue; refused entries stay (marked) so nothing the player won is thrown away
+function chQDone(cup,j,why){const q=chQ();if(j){chQSave(q.filter(y=>y.cup!==cup));return;}const y=q.find(y=>y.cup===cup);if(y){y.rej=why;chQSave(q);}}
+async function chFlush(){if(!nickName()||chFlush.busy)return;chFlush.busy=true;
+  try{for(const x of chQ()){if(x.rej)continue;try{const j=await chSend(x);chQDone(x.cup,j);}catch(e){if(e.server&&!chNoServer(e))chQDone(x.cup,null,e.message);else break;}}}finally{chFlush.busy=false;}}
+addEventListener('online',()=>chFlush());setInterval(()=>{if(chQ().some(x=>!x.rej)&&navigator.onLine!==false)chFlush();},60000);setTimeout(chFlush,5000);
+async function chSubmitShow(x){const box=ui('crOnline');box.className='wait';box.textContent='기기 저장 완료 · 온라인 등록 중…';
+  try{const j=await chSend(x);chQDone(x.cup,j);if(!chRes.on)return;box.className='ok';box.innerHTML='';
+    const a=document.createElement('div'),s=document.createElement('strong');s.textContent='종합 '+j.rank+'위';a.append(s,document.createTextNode(' / '+j.players+'명 · '+carShort(x.car)+' 중 '+j.rank_car+'위'));
+    const c=document.createElement('div');c.textContent=j.saved?'온라인 최고 기록으로 등록했습니다':'온라인 최고 기록 '+chFmt(j.best_ms)+'보다 느려 순위는 그대로입니다';box.append(a,c);}
+  catch(e){const wait=!e.server||chNoServer(e);if(!wait)chQDone(x.cup,null,e.message);if(!chRes.on)return;
+    box.className=wait?'wait':'err';box.textContent=wait?'기기 저장 완료 / 온라인 등록 대기'+(chNoServer(e)?' (종합 랭킹 서버 준비 전)':' (인터넷 연결 없음)'):
+      '온라인 등록 불가: '+(/bad time|bad ms/.test(e.message)?'기록 범위를 벗어났습니다':/bad nickname/.test(e.message)?'닉네임을 쓸 수 없습니다':/too fast/.test(e.message)?'잠시 뒤 다시 보내 주세요':'서버가 기록을 받지 않았습니다');}}
+// a guest sees the result first; registering is a choice
+function chAskNick(x){const box=ui('crOnline');box.className='';box.innerHTML='';
+  const p=document.createElement('div');p.textContent='기기 저장 완료 · 닉네임을 정하면 온라인 종합 랭킹에 등록할 수 있습니다';
+  const f=document.createElement('form');f.className='ask';f.autocomplete='off';const i=document.createElement('input');i.maxLength=12;i.placeholder='닉네임 2~12자';i.setAttribute('aria-label','닉네임');i.enterKeyHint='done';
+  const b=document.createElement('button');b.type='submit';b.textContent='온라인 등록';const m=document.createElement('div');m.className='err';
+  i.addEventListener('keydown',e=>e.stopPropagation());i.addEventListener('keyup',e=>e.stopPropagation());
+  f.onsubmit=async e=>{e.preventDefault();if(!chArmed())return;b.disabled=true;const ok=await saveNick(i.value,(t,good)=>{m.textContent=good?'':t;});b.disabled=false;
+    if(ok){ui('crKick').textContent='4/4 완주 · '+nickName()+' · '+CAR_DEFS[x.car].name;await chSubmitShow(x);}};
+  f.append(i,b);box.append(p,f,m);}
 // failed: time up, or given up from the pause screen. The retry is taken only when it is used
 function chFail(why){chDone();const st=chStage(),same=CH&&CH.status==='active'&&CH.stage===CHR.stage&&(!CH.run||CH.run.att===CHR.att);
   if(!same){chConflict();return;}
@@ -3499,7 +3712,7 @@ function chGo(){if(S.state!=='menu')return;if(!chActive()){openPage('champ');ret
   if(st.course!==COURSE_ID){chCourse(st.course);return;}
   if(CH.failed){chAsk('재도전권 1회를 쓰고 STAGE '+(CH.stage+1)+' 경기를 처음부터 다시 달릴까요?\n남은 재도전권 '+CH.retries+'회 → '+(CH.retries-1)+'회','재도전',()=>chRun(true),()=>{});return;}
   chRun(false);}
-function chRun(pay){if(!chActive())return;const n={...CH,run:{stage:CH.stage,att:(CH.att||0)+1,at:Date.now()},att:(CH.att||0)+1,broken:null};
+function chRun(pay){chResHide();if(!chActive())return;const n={...CH,run:{stage:CH.stage,att:(CH.att||0)+1,at:Date.now()},att:(CH.att||0)+1,broken:null};
   if(pay){if(n.retries<=0)return;n.retries--;n.failed=false;n.used=(n.used||0)+1;}
   if(!chWrite(n))return;S.mode='ta';if(S.state==='menu')goFullscreen();startRace();}
 // the finish screen's first button
@@ -3524,7 +3737,7 @@ function finishRace(){
   // bot finish (simulate remaining)
   let botT=null;if(bot){let t=raceT;while(!bot.finished&&t<raceT+200){stepBot(bot,1/60,t);t+=1/60;}botT=bot.finishT;}
   const prevBest=best;
-  const isBest=!prevBest||total<prevBest.total;
+  const isBest=!prevBest||prevBest.legacy||total<prevBest.total;
   if(isBest){
     // compact timeAt every 10 samples for ghost delta
     const timeAt=[];for(let i=0;i<=T.finishIdx;i+=10)timeAt.push(playerTimes[i]>=0?+playerTimes[i].toFixed(3):null);
@@ -3532,7 +3745,7 @@ function finishRace(){
   }
   ui('fTitle').textContent=S.mode==='rival'?(botT!=null&&total<botT?'VICTORY · 라이벌 격파':'DEFEAT · 라이벌 승리'):'FINISH';
   ui('fTime').textContent=fmt(total);
-  ui('fBadge').textContent=isBest?(prevBest?`★ 최고 기록 갱신! (${fmtD(total-prevBest.total)})`:'★ 첫 기록 저장'):`최고 기록 ${fmt(prevBest.total)} (${fmtD(total-prevBest.total)})`;
+  ui('fBadge').textContent=prevBest&&prevBest.legacy?`★ v3.16 첫 기록 저장 · 이전 규칙 최고 ${fmt(prevBest.total)} (${fmtD(total-prevBest.total)})`:isBest?(prevBest?`★ 최고 기록 갱신! (${fmtD(total-prevBest.total)})`:'★ 첫 기록 저장'):`최고 기록 ${fmt(prevBest.total)} (${fmtD(total-prevBest.total)})`;
   let html='<tr><th>구간</th><th>구간 기록</th><th>최고 대비</th>'+(bot?'<th>라이벌 대비</th>':'')+'</tr>';
   const botSplits=bot?SECTORS.map((_,k)=>{const a=k===0?0:bot.times[T.sectorStart[k]];const b2=k===4?bot.finishT:bot.times[T.sectorStart[k+1]];return b2-a;}):null;
   splits.forEach((sp,k)=>{const pb=prevBest?.splits?.[k];const dd=pb!=null?sp-pb:null;
@@ -3540,8 +3753,9 @@ function finishRace(){
   ui('fTable').innerHTML=html;
   let extra='';
   if(CRAWL)extra+=`전복 ${pStats.crash}회 · 최대 기울기 ${Math.round(Math.min(TIP_AT*trailOf(car.def).tip,car.maxRoll||0)*57.3)}° · 하부 긁힘 ${pStats.scrape}회<br>`;
+  extra+=`코스 환경 ${envText(COURSE_ID)}<br>`;
   if(penalty>0)extra+=`복귀 페널티 +${penalty.toFixed(0)}초 포함<br>`;
-  if(RUSH.on){const q=RUSH.st;extra+=`RUSH 사용 ${q.used}회 (${q.useT.toFixed(1)}초) · 코너 충전 +${Math.round(q.got)}% · 사고 −${Math.round(q.lost)}% · 최대 콤보 ${RUSH.best}<br>`;}
+  if(RUSH.on){const q=RUSH.st;extra+=`RUSH 사용 ${q.used}회 (${q.useT.toFixed(1)}초) · 코너 충전 +${Math.round(q.got)}%${q.raw-q.got>.5?' (가득 차서 못 받은 '+Math.round(q.raw-q.got)+'%)':''} · 사고 −${Math.round(q.lost)}% · 최대 콤보 ${RUSH.best}<br>`;}
   if(bot)extra+=`${bot.def.short} 기록 ${fmt(botT)} · 차이 ${fmtD(total-botT)}초`+(overtakes.length?`<br>추월 지점: ${overtakes.map(o=>o).join(', ')}`:'');
   ui('fExtra').innerHTML=extra;ui('nextBtn').style.display='none';
   ui('hud').classList.remove('on');showScreen('finish');rankAfterFinish(total,splits);
@@ -3556,7 +3770,7 @@ const nickName=()=>LSK('alpinerush.nick')||'';
 const NICK_OK=s=>/^[가-힣A-Za-z0-9_. -]{2,12}$/.test(s)&&!/(시발|씨발|씨빨|ㅅㅂ|병신|ㅂㅅ|좆|존나|개새|새끼|미친놈|fuck|shit|bitch|admin|운영자)/i.test(s.replace(/ /g,''));
 const NICK_HELP='한글·영문·숫자 2~12자로 정해 주세요. 욕설은 쓸 수 없습니다.';
 async function rpc(fn,body){const r=await fetch(RANK.url+fn,{method:'POST',headers:{apikey:RANK.key,'Content-Type':'application/json'},body:JSON.stringify(body)});
-  const j=await r.json().catch(()=>null);if(!r.ok){const e=new Error((j&&j.message)||('http '+r.status));e.server=r.status<500;throw e;}return j;}
+  const j=await r.json().catch(()=>null);if(!r.ok){const e=new Error((j&&j.message)||('http '+r.status));e.server=r.status<500;e.status=r.status;throw e;}return j;}
 const gameVer=()=>getComputedStyle(document.documentElement).getPropertyValue('--ver').replace(/["']/g,'').trim();
 const rankQ=()=>{try{const q=JSON.parse(LSK('alpinerush.rankq')||'[]');return Array.isArray(q)?q:[];}catch(e){return [];}};
 const rankQSave=q=>LSK('alpinerush.rankq',JSON.stringify(q.slice(-40)));
@@ -3583,9 +3797,10 @@ function rankAfterFinish(total,splits){
   const box=ui('fRank');box.className='';box.textContent='';RANK.pending=null;
   if(S.mode==='practice'||(window.__AR&&window.__AR.autopilot)||!splits||splits.length<3)return; // practice and automatic driving stay off the board
   if(RUSH.on||S.game==='champ'){box.className='ok';box.textContent=S.game==='champ'?'챔피언십 기록은 이 기기에만 저장됩니다':'RUSH 기록은 이 기기에만 저장됩니다 · 온라인 랭킹은 CLASSIC 기록만';return;}
-  const x={course:COURSE_ID,car:S.carId,total,splits:[...splits]};
-  if(!nickName()){RANK.pending=x;askNick();return;}
-  submitShow(x);}
+  const x={course:COURSE_ID,car:S.carId,total:+total.toFixed(2),splits:splits.map(v=>+v.toFixed(2)),rules:2,ver:gameVer(),at:Date.now()};
+  // kept on this device, one best per course and car, until the server takes records by rules version
+  try{const k='alpinerush.rankq.r2',q=JSON.parse(localStorage.getItem(k)||'[]'),o=q.findIndex(y=>y.course===x.course&&y.car===x.car);if(o<0)q.push(x);else if(x.total<q[o].total)q[o]=x;localStorage.setItem(k,JSON.stringify(q));}catch(e){}
+  box.className='ok';box.textContent='v3.16 CLASSIC 기록은 이 기기에 보관합니다 · 온라인 등록은 서버가 새 규칙 기록을 따로 받게 되면 진행됩니다';}
 function askNick(){const box=ui('fRank');box.className='';box.innerHTML='';
   const p=document.createElement('div');p.textContent='닉네임을 정하면 이 기록이 온라인 랭킹에 올라갑니다';
   const f=document.createElement('form');f.className='ask';f.autocomplete='off';
@@ -3610,15 +3825,33 @@ function showRankResult(j,x){const box=ui('fRank');box.className='ok';box.innerH
   const l=document.createElement('button');l.type='button';l.className='link';l.textContent='랭킹 보기';
   l.onclick=()=>{const c0=x.course;toMenu();RANK.course=c0;RANK.car='';openPage('rank');};
   box.append(a,c,l);}
+async function loadChampRank(n){const list=ui('rList'),st=ui('rState'),box=ui('rChamp');box.hidden=false;box.className='rCh';
+  const mine=chBest(RANK.car||null),last=chHist().filter(x=>!x.out&&x.rules===CHAMP_CFG.rules).pop();
+  const line=(t,x)=>x?'<div><span>'+t+'</span><b>'+chFmt(x.total>1e4?x.total:x.totalMs??Math.round(x.total*1000))+'</b><i class="medal m'+(x.medal||x.grade)+'">'+(x.medal||x.grade)+'</i><small>'+carShort(x.car)+' · '+new Date(x.date).toLocaleDateString('ko-KR')+(x.ms?' · '+x.ms.map(v=>chFmt(v)).join(' / '):'')+'</small></div>':'';
+  box.innerHTML='<p class="rule">순위: 4개 코스(설산 고갯길 → 아스팔트 다운힐 → 자갈 계곡 → 눈보라 능선)를 한 대회에서 같은 차로 완주한 합산 시간이 짧은 순. 같으면 재도전이 적은 순, 둘 다 같으면 공동 순위. 한 사람당 가장 좋은 기록 1개. 메달은 재도전 횟수로 따로 정합니다.</p>'+
+    (mine?line('내 최고 기록 (이 기기'+(RANK.car?' · '+carShort(RANK.car):'')+')',mine):'<p class="rule">아직 이 기기의 완주 기록이 없습니다.</p>')+(last&&mine&&last.cup!==mine.cup?line('이번 완주',last):'');
+  try{const rows=await rpc('get_champ_ranking',{p_rules:CHAMP_CFG.rules,p_car:RANK.car||null,p_player:playerId(),p_limit:100});if(n!==RANK.req)return;
+    st.textContent=rows.length?'':'아직 온라인 종합 기록이 없습니다.';let prev=0;
+    for(const w of rows){if(w.rank>prev+1&&prev>=100){const g=document.createElement('li');g.className='gap';g.textContent='⋯';list.append(g);}
+      const li=document.createElement('li');li.className='cr'+(w.is_me?' me':'')+(w.rank<=3?' top':'');
+      const b=document.createElement('b'),nm=document.createElement('span'),c=document.createElement('span'),m=document.createElement('span'),t=document.createElement('span'),d=document.createElement('small');
+      b.textContent=w.rank;nm.className='n';nm.textContent=w.nickname+(w.is_me?' (나)':'');c.className='c';c.textContent=carShort(w.car);m.className='medal m'+w.medal;m.textContent=w.medal;t.className='t';t.textContent=chFmt(+w.total_ms);
+      d.className='d';d.textContent=(w.stage_ms||[]).map(v=>chFmt(+v)).join(' / ')+' · 재도전 '+w.retries+'회 · '+(w.finished_at?new Date(w.finished_at).toLocaleDateString('ko-KR'):'');
+      li.append(b,nm,c,m,t,d);list.append(li);prev=w.rank;}
+    if(!nickName())st.textContent=(st.textContent?st.textContent+' ':'')+'아래에 닉네임을 정하면 내 완주 기록도 올라갑니다.';
+  }catch(e){if(n!==RANK.req)return;st.textContent=chNoServer(e)?'온라인 종합 랭킹은 서버 설치 후 열립니다. 지금은 이 기기의 기록만 보입니다.':'종합 랭킹을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.';}}
 function buildRank(){
   if(!RANK.course)RANK.course=COURSE_ID;
   const seg=ui('rCourse');seg.innerHTML='';
   for(const c of Object.keys(COURSES)){const b=document.createElement('button');b.type='button';b.textContent=(COURSES[c]&&COURSES[c].name)||('코스 '+c);b.setAttribute('aria-pressed',c===RANK.course);b.onclick=()=>{RANK.course=c;buildRank();};seg.append(b);}
+  {const b=document.createElement('button');b.type='button';b.className='rCh';b.textContent='챔피언십 종합';b.setAttribute('aria-pressed',RANK.course==='champ');b.onclick=()=>{RANK.course='champ';buildRank();};seg.append(b);}
   const ch=ui('rCars');ch.innerHTML='';
   for(const id of ['',...(window.CAR_LIST||[])]){const b=document.createElement('button');b.type='button';b.textContent=id?CAR_DEFS[id].short:'전체 차';b.setAttribute('aria-pressed',id===RANK.car);b.onclick=()=>{RANK.car=id;buildRank();};ch.append(b);}
   const inp=ui('rNickIn');if(document.activeElement!==inp)inp.value=nickName();
   loadRank();flushRank();}
 async function loadRank(){const n=++RANK.req,list=ui('rList'),st=ui('rState');st.textContent='불러오는 중…';list.innerHTML='';
+  if(RANK.course==='champ'){loadChampRank(n);return;}
+  {const b=ui('rChamp');b.hidden=false;b.className='rNote';b.textContent='v3.15까지의 CLASSIC 기록입니다. v3.16은 코스 날씨와 조향이 바뀌어, 새 기록은 서버가 규칙을 나눠 받을 때까지 이 기기에 보관합니다.';}
   try{const rows=await rpc('get_ranking',{p_course:RANK.course,p_car:RANK.car||null,p_player:playerId(),p_limit:50});if(n!==RANK.req)return;
     st.textContent=rows.length?'':(RANK.car?CAR_DEFS[RANK.car].short+'로 세운 기록이 아직 없습니다. 첫 기록의 주인공이 되어 보세요!':'아직 기록이 없습니다. 첫 기록의 주인공이 되어 보세요!');
     let prev=0;for(const w of rows){
@@ -3629,7 +3862,7 @@ async function loadRank(){const n=++RANK.req,list=ui('rList'),st=ui('rState');st
       li.append(b,nm,c,t);list.append(li);prev=w.rank;}
     if(!nickName())st.textContent=(st.textContent?st.textContent+' ':'')+'아래에 닉네임을 정하면 내 기록도 올라갑니다.';
   }catch(e){if(n!==RANK.req)return;st.textContent='랭킹을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.';}}
-ui('rNick').onsubmit=async e=>{e.preventDefault();const m=ui('rNickMsg');const ok=await saveNick(ui('rNickIn').value,(t,good)=>{m.textContent=t;m.className=good?'ok':'';});if(ok){flushRank();setTimeout(loadRank,600);}};
+ui('rNick').onsubmit=async e=>{e.preventDefault();const m=ui('rNickMsg');const ok=await saveNick(ui('rNickIn').value,(t,good)=>{m.textContent=t;m.className=good?'ok':'';});if(ok){flushRank();chFlush();setTimeout(loadRank,600);}};
 ui('rNickIn').addEventListener('keydown',e=>e.stopPropagation());ui('rNickIn').addEventListener('keyup',e=>e.stopPropagation());
 if(nickName()){queueLocalBests();setTimeout(flushRank,4000);}
 function showScreen(id){if(!['menu','finish','pause'].some(s=>s===id&&ui(s).classList.contains('on')))fxTrans();if(id!=='finish'){const b=ui('fRank');if(b){b.className='';b.textContent='';}}for(const s of ['menu','finish','pause'])ui(s).classList.toggle('on',s===id);}
@@ -3790,7 +4023,7 @@ addEventListener('keydown',e=>{
   if(e.code==='KeyM'&&!e.repeat){setSound(!AUD.on);}
   if(e.code==='KeyN'&&!e.repeat){toggleMusic();}
   if(e.code==='KeyC'){S.coach=!S.coach;saveSel();if(S.state==='race'||S.state==='countdown')toast(S.coach?'코칭 켜짐':'코칭 꺼짐',S.mode==='practice'?'연습 모드에서는 항상 표시':'코너 팁 · 드리프트 게이지','#9fe0ff');}
-  if(S.state==='finish'&&S.game==='champ'&&!TUT.on){if(chDlgOpen())return;if(e.code==='Enter')chPrimary();if(e.code==='Escape')toMenu();return;}
+  if(S.state==='finish'&&S.game==='champ'&&!TUT.on){if(chDlgOpen())return;if(chResOn()){chResKey(e);return;}if(e.code==='Enter')chPrimary();if(e.code==='Escape')toMenu();return;}
   if(S.state==='finish'){if(e.code==='Enter'||e.code==='KeyT'||e.code==='Backspace')startRace();
     if(e.code==='ArrowRight'&&S.mode==='practice')nextSector();if(e.code==='Escape')toMenu();}
   else if(S.state==='race'||S.state==='countdown'){
@@ -4058,14 +4291,14 @@ function readInput(){
   const brake=!!(keys.ArrowDown||keys.KeyS||TS.brake);
   const push=!!(keys.ArrowUp||keys.KeyW||TS.gas),auto=IS_TOUCH&&S.autoGas&&!brake;
   const rush=!!(keys.ShiftLeft||keys.ShiftRight||TS.rush); // the RUSH button also presses the pedal, so a thumb can slide from one to the other
-  return{hand:true,throttle:push||auto||!!TS.rush&&!brake,creep:auto&&!push,brake,steer:kSteer||TS.steer,drift:!!(keys.Space||TS.drift),rush,noReverse:IS_TOUCH&&S.autoGas&&!keys.ArrowDown&&!keys.KeyS};
+  return{hand:true,user:true,throttle:push||auto||!!TS.rush&&!brake,creep:auto&&!push,brake,steer:kSteer||TS.steer,drift:!!(keys.Space||TS.drift),rush,noReverse:IS_TOUCH&&S.autoGas&&!keys.ArrowDown&&!keys.KeyS};
 }
 // autopilot (testing): follows centerline with the car's own speed profile, normal steering only
 let apProf=null,apFor=null;
 function autopilot(){
   if(CRAWL){const v=window.__AR.apV||2.2,o=window.__AR.apOff||0,la=Math.min(T.N-2,car.idx+3);const tx=T.X[la]+Math.cos(T.H[la])*(LINE[la]*(o?0:1)+o),tz=T.Z[la]-Math.sin(T.H[la])*(LINE[la]*(o?0:1)+o);let dh=((Math.atan2(tx-car.x,tz-car.z)-car.h+Math.PI*3)%(Math.PI*2))-Math.PI;
     return{throttle:car.v<v,brake:car.v>v*1.1+.1,noReverse:true,steer:clamp(dh*2.2,-1,1),drift:false};}
-  if(apFor!==car.def.id){apProf=speedProfile(car.def,0.9,false);apFor=car.def.id;}
+  {const f=window.__AR.apF||0.9;if(apFor!==car.def.id+f){apProf=speedProfile(car.def,f,false);apFor=car.def.id+f;}}
   const sp=Math.hypot(car.vx,car.vz);const la=Math.min(T.N-1,car.idx+Math.round(6+sp*0.5));
   const tx=T.X[la],tz=T.Z[la];const ang=Math.atan2(tx-car.x,tz-car.z);let dh=((ang-car.h+Math.PI*3)%(Math.PI*2))-Math.PI;
   const D=window.__AR.apDrift;
@@ -4110,17 +4343,16 @@ function courseMap(c){
   return `<svg viewBox="0 0 100 100" aria-hidden="true"><polyline points="${P.map(p=>(50+(p[0]-(a+b)/2)*s).toFixed(1)+','+(50+(p[1]-(e+f)/2)*s).toFixed(1)).join(' ')}"/></svg>`;
 }
 function buildSetup(){
-  ui('fCourse').innerHTML=Object.entries(COURSES).map(([id,c])=>pick('course',id,id===D.course,'cPick',`${courseMap(c)}<b>${c.name}</b><span class="lv" role="img" aria-label="난도 ${c.level.split('★').length-1}/5">${c.level}</span>`)).join('');
+  ui('fCourse').innerHTML=Object.entries(COURSES).map(([id,c])=>pick('course',id,id===D.course,'cPick',`${courseMap(c)}<b>${c.name}</b><span class="lv" role="img" aria-label="난도 ${c.level.split('★').length-1}/5">${c.level}</span><small class="env">${envIcon(COURSE_ENV[id])} ${envName(id)} · ${COURSE_ENV[id].lv}</small>`)).join('');
   ui('fDiff').innerHTML=Object.entries(DIFFS).map(([k,v])=>pick('diff',k,k===D.diff,'',`<b>${v}</b>`)).join('');
   ui('fMode').innerHTML=MODES.map(m=>pick('mode',m,m===D.mode,'','<b></b>')).join('');
-  ui('fTod').innerHTML=Object.keys(LOOK_TOD).map(k=>pick('tod',k,(D.tod||'day')===k,'','<b>'+LOOK_TOD[k]+'</b>')).join('');
-  ui('fWx').innerHTML=Object.keys(LOOK_WX).map(k=>pick('wx',k,(D.wx||'auto')===k,'','<b>'+LOOK_WX[k]+'</b>')).join('');
-  ui('lookNote').textContent='보이는 모습만 바뀝니다. 도로의 미끄러움과 기록 비교는 그대로입니다. 챔피언십은 낮, 코스 기본 날씨로 달립니다.';
+  ui('lookInfo').textContent=envText(D.course);
+  ui('lookNote').textContent=envNote(D.course);
   ui('fTa').innerHTML=pick('ta','classic',D.ta!=='rush','','<b>CLASSIC</b>')+pick('ta','rush',D.ta==='rush','','<b>RUSH</b>');
   drawSetup();
 }
-function carRow(id,car){const d=CAR_DEFS[car],b=loadRec(D.mode==='ta'&&D.ta==='rush'&&!COURSES[D.course].crawl?RUSH_KEY(car,D.course):REC_KEY(car,D.course));
-  ui(id).innerHTML=`<img src="assets/${car}_thumb.webp" width="224" height="160" alt=""><span><b${d.name.length>15?' class="long"':''}>${d.name}</b><small>${id==='rivalRow'?d.role:b?'최고 '+fmt(b.total):'이 코스 기록 없음'}</small></span><span>변경<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>`;
+function carRow(id,car){const d=CAR_DEFS[car],rk=D.mode==='ta'&&D.ta==='rush'&&!COURSES[D.course].crawl,b=loadRec(rk?RUSH2_KEY(car,D.course):REC2_KEY(car,D.course)),bo=b?null:loadRec(rk?RUSH_KEY(car,D.course):REC_KEY(car,D.course));
+  ui(id).innerHTML=`<img src="assets/${car}_thumb.webp" width="224" height="160" alt=""><span><b${d.name.length>15?' class="long"':''}>${d.name}</b><small>${id==='rivalRow'?d.role:b?'최고 '+fmt(b.total):bo?'이전 규칙 최고 '+fmt(bo.total):'이 코스 기록 없음'}</small></span><span>변경<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>`;
   ui(id).setAttribute('aria-label',(id==='rivalRow'?'상대 차량 ':'내 차량 ')+d.name+', 변경');}
 // the parts that depend on other choices: mode names, conditional groups, records
 function drawSetup(){
@@ -4138,7 +4370,7 @@ function drawSetup(){
 ui('setup').addEventListener('change',e=>{const t=e.target;if(!D||t.type!=='radio')return;D[t.name]=t.name==='pSec'?+t.value:t.value;if(t.name!=='pSec'&&t.name!=='diff'&&t.name!=='rivalId')drawSetup();});
 function applySetup(){
   if(!D||leaving)return;
-  S.mode=D.mode;S.carId=D.carId;S.diff=D.diff;S.rivalId=D.rivalId;S.pSec=D.pSec;if(D.ta)S.ta=D.ta;if(D.tod)S.tod=D.tod;if(D.wx)S.wx=D.wx;saveSel();
+  S.mode=D.mode;S.carId=D.carId;S.diff=D.diff;S.rivalId=D.rivalId;S.pSec=D.pSec;if(D.ta)S.ta=D.ta;saveSel();
   if(D.course!==COURSE_ID){ // a new course is built at load time, so it needs the reload
     try{localStorage.setItem('alpinerush.course',D.course);sessionStorage.setItem('alpinerush.home','ready');}catch(e){}
     nextCourse=D.course;goState('코스 불러오는 중',.3);setTimeout(()=>location.reload(),700);}
@@ -4189,7 +4421,7 @@ function showPage(id){
   const from=page;page=id;if(from!==id)fxTrans();try{fxWake();}catch(e){}
   for(const p of PAGES)ui(p).classList.toggle('on',p===id);
   ui('menu').classList.toggle('on',(!id||id==='login')&&S.state==='menu');ui('menu').inert=id==='login';
-  if(id==='setup'){if(!D)D={course:COURSE_ID,mode:S.mode,carId:S.carId,diff:S.diff,rivalId:S.rivalId,pSec:S.pSec,ta:S.ta,tod:S.tod,wx:S.wx};buildSetup();}else if(id!=='cars')D=null;
+  if(id==='setup'){if(!D)D={course:COURSE_ID,mode:S.mode,carId:S.carId,diff:S.diff,rivalId:S.rivalId,pSec:S.pSec,ta:S.ta};buildSetup();}else if(id!=='cars')D=null;
   if(id==='cars'){if(!C||from!=='cars')buildCars();}else C=null;
   if(id==='rank')buildRank();
   if(id==='tech')buildTech();
@@ -4220,6 +4452,8 @@ ui('optGas').onclick=()=>{S.autoGas=!S.autoGas;refreshMenu();};
 ui('optCoach').onclick=()=>{S.coach=!S.coach;refreshMenu();};
 // back to the main screen after a race
 function toMenu(){
+  chResHide();
+  ui('envTip').classList.remove('on');
   const fromTech=TUT.on;stopTech();chDone();CHR.on=false;document.body.classList.remove('champ');ui('againBtn').textContent='다시 달리기 (Enter)';
   cleanupRace();S.state='menu';S.paused=false;ui('hud').classList.remove('on');showScreen('menu');refreshMenu();
   if(IS_TOUCH&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});
@@ -4270,7 +4504,7 @@ function chSync(){const champ=S.game==='champ';document.body.classList.toggle('g
   ui('gameSeg').querySelectorAll('button').forEach(b=>{const on=b.dataset.g===S.game;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1;});
   const note=ui('chNote');note.hidden=true;
   if(champ){const a=chActive(),st=chStage();
-    if(a){ui('vCar').textContent=CAR_DEFS[CH.car].name+' · 대회 중 고정';ui('vCourse').textContent='STAGE '+(CH.stage+1)+' '+st.lv+' · '+COURSES[st.course].name;ui('vMode').textContent='챔피언십 · 재도전권 '+CH.retries+'회';
+    if(a){ui('vCar').textContent=CAR_DEFS[CH.car].name+' · 대회 중 고정';ui('vCourse').textContent='STAGE '+(CH.stage+1)+' '+st.lv+' · '+COURSES[st.course].name+' · '+envIcon(COURSE_ENV[st.course])+' '+envName(st.course);ui('vMode').textContent='챔피언십 · 재도전권 '+CH.retries+'회';
       if(CH.broken!=null){note.hidden=false;note.textContent='지난 경기가 중간에 끝났습니다. 출발하면 STAGE '+(CH.stage+1)+' 경기를 처음부터 다시 달립니다 (재도전권은 쓰지 않습니다).';}
       else if(CH.failed){note.hidden=false;note.textContent='STAGE '+(CH.stage+1)+' 실패 · 다시 달리면 재도전권 1회를 씁니다 (남은 '+CH.retries+'회).';}}
     else{ui('vCourse').textContent='4개 코스 · 설산 고갯길부터';ui('vMode').textContent=CH&&CH.status==='won'?'지난 대회 우승 · 새 대회':'1인 시간 도전 · 재도전권 '+CHAMP_CFG.retries+'회';}}
@@ -4294,20 +4528,22 @@ ui('homeBack').onclick=homeLeave;
 function buildChamp(){const a=chActive(),cur=a?CH.stage:-1,car=a?CH.car:S.carId;
   ui('chPath').innerHTML=CHAMP_CFG.stages.map((st,k)=>{const c=COURSES[st.course],done=a&&k<cur||CH&&CH.status==='won',x=CH&&CH.times&&CH.times[k],
     tag=done?'완료 '+(x?fmt(x.t):''):k===cur?(CH.failed?'재도전 필요':'다음 경기'):'대기';
-    return '<li class="'+(done?'done':k===cur?'now':'')+'"><span class="sn">STAGE '+(k+1)+'</span><b class="lv lv'+k+'">'+st.lv+'</b><span class="cn">'+c.name+' <small>'+c.level+'</small></span><span class="tl">제한 시간 '+chTotalOf(st).toFixed(1)+'초</span><span class="tg">'+tag+'</span></li>';}).join('');
+    return '<li class="'+(done?'done':k===cur?'now':'')+'"><span class="sn">STAGE '+(k+1)+'</span><b class="lv lv'+k+'">'+st.lv+'</b><span class="cn">'+c.name+' <small>'+c.level+'</small></span><span class="tl">'+envText(st.course,false)+' · 제한 시간 '+chTotalOf(st).toFixed(1)+'초</span><span class="tg">'+tag+'</span></li>';}).join('');
   const rows=[['차량',CAR_DEFS[car].name+(a?' · 대회 중 고정':' · 시작할 때 고른 차로 끝까지')],
     ['재도전권',(a?CH.retries:CHAMP_CFG.retries)+'회 / 전체 '+CHAMP_CFG.retries+'회 · 실패한 뒤 다시 달릴 때 1회씩 사용'],
     ['제한 시간','출발할 때 첫 구간 시간을 받고, 체크포인트 CP1~CP4를 지날 때마다 다음 구간 시간이 더해집니다. 남은 시간은 같은 스테이지 안에서만 이어집니다.'],
     ['RUSH','모든 스테이지에서 사용 · 코너를 잘 돌면 충전, PC는 Shift · 휴대폰은 RUSH 버튼'],
-    ['등급','재도전 없이 우승 GOLD · 1회 SILVER · 2회 BRONZE']];
+    ['등급','재도전 없이 우승 GOLD · 1회 SILVER · 2회 BRONZE'],['종합 순위','4개 코스 합산 시간 (같으면 재도전이 적은 순) · 랭킹 화면의 챔피언십 종합']];
   ui('chRules').innerHTML=rows.map(r=>'<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>').join('');
-  const h=chHist().slice(-5).reverse();ui('fsChHist').hidden=!h.length;
-  ui('chHistL').innerHTML=h.map(x=>'<li><b>'+(x.out?'탈락 · STAGE '+(x.stage+1):x.grade)+'</b><span>'+CAR_DEFS[x.car].short+'</span><span>'+(x.out?'':fmt(x.total))+'</span><small>'+new Date(x.date).toLocaleDateString('ko-KR')+'</small></li>').join('');
+  const h=chHist().slice(-5).reverse();ui('fsChHist').hidden=!h.length&&!(CH&&CH.status==='old');
+  ui('chOld').hidden=!(CH&&CH.status==='old');ui('chOld').textContent='v3.15 규칙으로 진행하던 대회는 코스 날씨와 제한 시간이 바뀌어 이어갈 수 없어 종료했습니다. 기록은 아래에 \'이전 규칙\'으로 남아 있고, 새 순위에는 섞이지 않습니다.';
+  ui('chHistL').innerHTML=h.map(x=>'<li><b>'+(x.old?'중단 · 이전 규칙':x.out?'탈락 · STAGE '+(x.stage+1):x.grade)+'</b><span>'+(CAR_DEFS[x.car]?CAR_DEFS[x.car].short:x.car)+'</span><span>'+(x.out?'':chFmt(x.totalMs??Math.round(x.total*1000)))+((x.rules||1)!==CHAMP_CFG.rules&&!x.old?' <em>이전 규칙</em>':'')+'</span><small>'+new Date(x.date).toLocaleDateString('ko-KR')+'</small></li>').join('');
+  const bb=chBest(null);ui('chBestL').innerHTML=bb?'<b>'+chFmt(bb.total)+'</b> <i class="medal m'+bb.medal+'">'+bb.medal+'</i> '+CAR_DEFS[bb.car].short+' · '+new Date(bb.date).toLocaleDateString('ko-KR')+'<small>'+bb.ms.map(v=>chFmt(v)).join(' / ')+'</small>':'아직 우승 기록이 없습니다.';
   ui('chStart').textContent=a?(CH.stage?'STAGE '+(CH.stage+1)+' 이어서':'STAGE 1 출발'):'대회 시작';ui('chQuit').hidden=!a;}
 ui('chStart').onclick=()=>{if(leaving)return;
   const go=()=>{try{if(history.state&&history.state.ar==='champ')history.replaceState({ar:'ready'},'');}catch(e){}S.game='champ';saveSel();showPage(null);chGo();};
   if(chActive()){go();return;}
-  const n={v:1,id:Date.now().toString(36),rules:CHAMP_CFG.rules,car:S.carId,stage:0,retries:CHAMP_CFG.retries,used:0,times:[],status:'active',run:null,failed:false,att:0,start:Date.now(),
+  const n={v:1,id:Date.now().toString(36),cup:uuid4(),rules:CHAMP_CFG.rules,car:S.carId,stage:0,retries:CHAMP_CFG.retries,used:0,times:[],status:'active',run:null,failed:false,att:0,start:Date.now(),
     free:CH&&CH.status==='active'?CH.free:{course:COURSE_ID,sel:{mode:S.mode==='tech'?'ta':S.mode,carId:S.carId,diff:S.diff,rivalId:S.rivalId,pSec:S.pSec,ta:S.ta}}};
   if(!chWrite(n))return;go();};
 ui('chQuit').onclick=()=>{if(!chActive())return;chAsk('대회를 포기할까요? 지금까지의 진행이 끝나고, 처음부터 새로 시작해야 합니다.','대회 포기',()=>{const n={...CH,status:'out',run:null,end:Date.now()};if(!chWrite(n))return;
@@ -4578,7 +4814,7 @@ function simStep(dt){
   if(S.state==='countdown'){
     const prev=countT;countT-=dt;
     for(const n of[3,2,1])if(prev>n-0.2&&countT<=n-0.2){}
-    if(countT<=0){S.state='race';raceT=0;oneShot('rev',.34,0,car.def.sound.rec.pitch);if(CHR.on)chGrant(0);}
+    if(countT<=0){ui('envTip').classList.remove('on');S.state='race';raceT=0;oneShot('rev',.34,0,car.def.sound.rec.pitch);if(CHR.on)chGrant(0);}
     return;
   }
   if(S.state==='timeup'){chCoast(dt);return;}
@@ -4594,7 +4830,7 @@ function simStep(dt){
     else if(type==='exit'){practiceEvent(type,v,d);}
     else if(type==='drift'){practiceEvent(type,v,d);}
   });
-  rushCorner(dt);
+  rushSpend(dt);rushCorner(dt);
   if(S.mode==='tech'){techTick();return;} // 주행 기술: no splits, ghost, rival or finish
   if(S.mode==='practice'){if(car.maxIdx>=pEnd)finishPractice();return;}
   // player times per sample
@@ -4693,7 +4929,7 @@ function frame(now){
 requestAnimationFrame(frame);
 
 /* ---------- debug / test API ---------- */
-window.__AR={rushHurt,rushTick,chWrite,T_:T,get RI(){return {...renderer.info.render}},applyLook,get lookKey(){return lookKey},headL,get RAIN(){return RAIN},get SNOW(){return SNOW},MTN_MAT,CHAMP_CFG,CHR,get CH(){return CH},chTick,chGrant,chGrantOf,chDlgEnd,chDlgOpen,chGo,chPrimary,setGame,get pStart(){return pStart},set raceT(v){raceT=v},RUSH,RUSH_CFG,rushCorners,get CORNERS(){return CORNERS},TS,TUT,TECHS,techStart,proLearn,proRun,proLine,proProf,PRO_PLANS,techSpot,techExit,again,GFX,applyGfx,CAR_OK,CAR_MS,loadCar,flushRank,rankQ,THREE,COURSES_:COURSES,makeCarModel,makeCockpit,codeParts,speedProfile,makeBot,trailOf,botStep:stepBot,rankAfterFinish,showScreen,RANK,playerId,hitSound,beep,duck,updateAudio,stepCar,HAND,MUSIC,musicChain,AUD,REC,ENGINES,EngineSound,RecEngine,loadEngineRec,oneShot,CAR_DEFS,MARK,FLY,renderer,scene,S,T,CPS,ROCKS,ZONES,LEDGES,LINE,pose,placeCarAt,camera,ENGINES,AUD,initAudio,get carModel(){return carModel},get ghostModel(){return ghostModel},get car(){return car},get bot(){return bot},get raceT(){return raceT},get splits(){return splits},wetAt,trailXZ,WET,CC_MUD,CC_STREAM,get CC_V(){return CC_V},RISK,groundY,autopilot:false,apDrift:false,view,setView,TOP,CHASE,SEATS,TOP_HIDE,visuals:updateVisuals,
+window.__AR={chTotalOf(k){return chTotalOf(CHAMP_CFG.stages[k]);},chShowChampion(){const x=chBest(null);if(x)chResChampion(x,null,null,true);return !!x;},chShowStage(k){if(CH&&CH.times&&CH.times.length>k)chStageClear(CH,k);},get rushCornersOld(){const L=[];for(const c of CORNERS){const p=L[L.length-1];if(p&&p.dir===c.dir&&c.s-p.e<22){p.e=c.e;}else L.push({s:c.s,e:c.e,dir:c.dir});}return L;},get T(){return T},chRes,chBest,chBestAll,chQ,chFlush,chEntry,chResHide,get chWriteErr(){return chWrite.err},COURSE_ENV,get CENV(){return CENV},SURF,get REFL_MAT(){return REFL_MAT},HAND,HAND_USER,keys,rushHurt,rushTick,chWrite,T_:T,get RI(){return {...renderer.info.render}},applyLook,get lookKey(){return lookKey},headL,get RAIN(){return RAIN},get SNOW(){return SNOW},MTN_MAT,CHAMP_CFG,CHR,get CH(){return CH},chTick,chGrant,chGrantOf,chDlgEnd,chDlgOpen,chGo,chPrimary,setGame,get pStart(){return pStart},set raceT(v){raceT=v},RUSH,RUSH_CFG,rushCorners,get CORNERS(){return CORNERS},TS,TUT,TECHS,techStart,proLearn,proRun,proLine,proProf,PRO_PLANS,techSpot,techExit,again,GFX,applyGfx,CAR_OK,CAR_MS,loadCar,flushRank,rankQ,THREE,COURSES_:COURSES,makeCarModel,makeCockpit,codeParts,speedProfile,makeBot,trailOf,botStep:stepBot,rankAfterFinish,showScreen,RANK,playerId,hitSound,beep,duck,updateAudio,stepCar,HAND,MUSIC,musicChain,AUD,REC,ENGINES,EngineSound,RecEngine,loadEngineRec,oneShot,CAR_DEFS,MARK,FLY,renderer,scene,S,T,CPS,ROCKS,ZONES,LEDGES,LINE,pose,placeCarAt,camera,ENGINES,AUD,initAudio,get carModel(){return carModel},get ghostModel(){return ghostModel},get car(){return car},get bot(){return bot},get raceT(){return raceT},get splits(){return splits},wetAt,trailXZ,WET,CC_MUD,CC_STREAM,get CC_V(){return CC_V},RISK,groundY,autopilot:false,apDrift:false,view,setView,TOP,CHASE,SEATS,TOP_HIDE,visuals:updateVisuals,
   start(mode='ta',carId='defender',diff='normal',rival='g63'){S.mode=mode;S.carId=carId;S.diff=diff;S.rivalId=rivalOf(carId,rival);startRace();},
   // fast-forward simulation (no rendering)
   sim(sec){const n=Math.round(sec/DT);for(let k=0;k<n&&S.state!=='finish'&&S.state!=='menu';k++)simStep(DT);return {state:S.state,t:raceT,idx:car?.maxIdx,fin:T.finishIdx};},
