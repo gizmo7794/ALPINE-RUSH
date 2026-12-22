@@ -160,7 +160,7 @@ body.touch #countTip{font-size:12px;top:56%}
 #menu,.page{position:fixed;top:0;left:0;width:100%;height:calc(var(--vh) * 100);height:calc(var(--dvh) * 100);display:none;background:var(--coal);color:var(--snow);overflow:hidden;word-break:keep-all}
 :where(#menu,.page) button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #menu :focus-visible,.page :focus-visible,.page input:focus-visible+*{outline:3px solid var(--snow);outline-offset:3px}
-:root{--ver:"v4.1"} /* 업데이트 번호: 새 버전마다 여기만 바꿈 (버전 보관 폴더, 업데이트 기록.md와 같은 번호) */
+:root{--ver:"v4.2"} /* 업데이트 번호: 새 버전마다 여기만 바꿈 (버전 보관 폴더, 업데이트 기록.md와 같은 번호) */
 .ver::after{content:var(--ver)}.ver{font-size:14px;font-weight:700;letter-spacing:.03em;color:#fff;opacity:.6;text-shadow:0 1px 3px rgba(0,0,0,.8);pointer-events:none}
 #mTop .ver{margin-left:auto;align-self:flex-start;height:48px;line-height:48px;padding-right:10px}#pause .ver{margin-top:22px;text-align:center}
 #menu.on{display:grid;grid-template:"top" auto "car" minmax(0,1fr) "act" auto/minmax(0,1fr)}
@@ -510,6 +510,9 @@ html.rot body{position:fixed;top:0;left:0;width:100vh;height:100vw;transform-ori
 #hud #dGauge #gMsg:empty{display:none}
 body.touch #hud #dGauge{right:max(16px,var(--saR));top:142px;width:122px;padding:5px 8px 3px;font-size:10px}
 body.touch #hud #dGauge .gl b{font-size:18px}
+/* without automatic throttle the drift button stands where the gauge was: the gauge goes next to the speed */
+body.touch:not(.crawl):not(.autogas) #hud #dGauge{right:calc(max(16px,var(--saR)) + 118px);top:10px;width:106px}
+@media (max-height:340px){:where(html:not(.rot)) body.touch:not(.crawl):not(.autogas) #hud #dGauge{visibility:hidden}}@media (max-width:340px){:where(html.rot) body.touch:not(.crawl):not(.autogas) #hud #dGauge{visibility:hidden}}
 body.touch #hud #dGauge .gbar{margin-bottom:6px}
 body.touch #hud #dGauge #gMsg{font-size:10px}
 /* drift result above the car */
@@ -788,9 +791,26 @@ body.touch #rushPop{right:auto;left:50%;bottom:auto;top:calc(var(--rushTop,114px
 body.touch #rushPop.on{animation-name:rushPopT}
 @keyframes rushPopT{0%{opacity:0}12%{opacity:1}75%{opacity:1}100%{opacity:0}}
 body.touch #rushPop b{font-size:17px}body.touch #rushPop small{font-size:11px}
+/* v4.2: sizes follow the screen height, so the column of accelerator + drift always ends below the speed */
+body.touch{--gasH:min(158px,calc(var(--vh) * 40));--gasW:calc(var(--gasH) * .531);--dfH:max(66px,min(116px,calc(var(--vh) * 60 - 118px)));--dfA:max(118px,min(150px,calc(var(--vh) * 100 - 226px)))}
+body.touch #tSteer{width:min(350px,calc(var(--vw) * 38));height:min(190px,calc(var(--vh) * 42))}
+body.touch #tSteer svg{width:min(150px,calc(var(--vw) * 17.5))}
+body.touch #tSteer path{fill:url(#arW);stroke:rgba(9,20,36,.72);stroke-width:5;paint-order:stroke;opacity:.95;transition:transform .08s}body.touch #tSteer .c2{opacity:.5}
+body.touch #tSteer .act path{fill:url(#arA);stroke:rgba(60,24,0,.75);opacity:1;transform:translateX(-5px)}body.touch #tSteer .act .c2{opacity:.8;transform:translateX(-9px)}
+body.touch #tSteer .act svg{filter:drop-shadow(0 0 11px rgba(255,160,40,.8))}
+#tSteer::before{content:'';position:absolute;inset:-45px -26px -30px -60px}#tSteer .half{position:relative}
+#tGas::before,#tBrake::before,#tDrift::before,#tRush::before{content:'';position:absolute;inset:-24px;border-radius:0}
+body.touch #tGas{width:var(--gasW);height:var(--gasH)}
+body.touch #tBrake,body.touch.crawl #tBrake{right:calc(max(16px,var(--saR)) + var(--gasW) + 16px)}
+html body.touch #tDrift,html body.touch:not(.crawl) #tDrift{right:max(9px,var(--saR));bottom:calc(var(--gasH) + 12px);width:var(--dfH);height:var(--dfH)}
+html body.touch.crawl #tDrift{width:min(var(--dfH),96px);height:min(var(--dfH),96px)}
+html body.touch.autogas:not(.crawl) #tDrift{right:max(12px,var(--saR));bottom:10px;width:var(--dfA);height:var(--dfA)}
+body.touch.autogas:not(.crawl) #tBrake{right:calc(max(12px,var(--saR)) + var(--dfA) + 14px)}
+/* demonstrations only show the controls: old sizes, so the button bar stays clear */
+body.touch.tutDemo{--gasH:128px;--dfH:88px;--dfA:118px}body.touch.tutDemo #tSteer{width:min(290px,calc(var(--vw) * 31))}body.touch.tutDemo #tSteer svg{width:min(112px,calc(var(--vw) * 13))}
 #tRush{display:none}
-body.touch.rush #tRush{display:block;right:calc(max(16px,var(--saR)) + 98px);bottom:136px;width:84px;height:84px;border:0;background:none}
-body.touch.rush.autogas #tRush{right:calc(max(14px,var(--saR)) + 146px);bottom:128px}
+body.touch.rush #tRush{display:block;right:calc(max(16px,var(--saR)) + max(var(--gasW),var(--dfH)) + 14px);bottom:130px;width:84px;height:84px;border:0;background:none}
+body.touch.rush.autogas #tRush{right:calc(max(12px,var(--saR)) + var(--dfA) + 28px);bottom:128px}
 #tRush svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 4px 7px rgba(0,0,0,.6))}
 #tRush .rg{fill:rgba(12,22,40,.72);stroke:rgba(255,255,255,.25);stroke-width:6}
 #tRush .rf{fill:none;stroke:#9aa4ad;stroke-width:6;stroke-linecap:round;stroke-dasharray:calc(var(--g,0)*1px) 100px;transform:rotate(-90deg);transform-origin:50% 50%}
@@ -1153,7 +1173,7 @@ window.__boot=(()=>{const b=document.getElementById('boot');let t0=performance.n
   <div id="count"></div>
   <div id="countTip"></div><div id="envTip" aria-live="polite"></div>
   <div id="touch">
-    <div id="tSteer"><div class="half" id="tL"><svg viewBox="0 0 80 80"><path d="M52 12 22 40 52 68"/></svg></div><div class="half" id="tR"><svg viewBox="0 0 80 80"><path d="M28 12 58 40 28 68"/></svg></div></div>
+    <div id="tSteer"><div class="half" id="tL"><svg viewBox="0 0 97 80"><defs><linearGradient id="arW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#eef6ff"/><stop offset="1" stop-color="#a9cdf2"/></linearGradient><linearGradient id="arA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#ff9416"/></linearGradient></defs><g><path class="c1" d="M7 40 37 8H55L25 40 55 72H37Z"/><path class="c2" d="M42 40 72 8H90L60 40 90 72H72Z"/></g></svg></div><div class="half" id="tR"><svg viewBox="0 0 97 80"><g transform="matrix(-1 0 0 1 97 0)"><path class="c1" d="M7 40 37 8H55L25 40 55 72H37Z"/><path class="c2" d="M42 40 72 8H90L60 40 90 72H72Z"/></g></svg></div></div>
     <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="pdS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".45" stop-color="#a9b0b8"/><stop offset="1" stop-color="#5d646d"/></linearGradient><linearGradient id="pdA" x1="0" x2="1"><stop offset="0" stop-color="#3a4048"/><stop offset=".5" stop-color="#8b939c"/><stop offset="1" stop-color="#2d3239"/></linearGradient></defs></svg>
     <div class="tb" id="tRush" role="button" aria-label="RUSH 부스터"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rg" cx="50" cy="50" r="45" pathLength="100"/><circle class="rf" cx="50" cy="50" r="45" pathLength="100"/><path d="M30 34 46 50 30 66M50 34 66 50 50 66"/><text x="50" y="86" text-anchor="middle">RUSH</text></svg></div>
     <div class="tb pedal" id="tBrake"><svg viewBox="0 0 112 112"><path d="M49 0h14l3 34H46z" fill="url(#pdA)"/><rect x="4" y="28" width="104" height="74" rx="13" fill="url(#pdS)" stroke="#2b3037" stroke-width="3"/><g fill="#1d2126"><rect x="14" y="38" width="84" height="10" rx="5"/><rect x="14" y="53" width="84" height="10" rx="5"/><rect x="14" y="68" width="84" height="10" rx="5"/></g><text x="56" y="95" text-anchor="middle" font-size="13" font-weight="900" fill="#b3261e">BRAKE</text></svg></div>
@@ -4602,6 +4622,8 @@ function releaseInput(){for(const k in keys)keys[k]=false;clearTS();if(typeof RU
 const HAS_TOUCH='ontouchstart' in window;
 const CTRL=[['tGas','gas'],['tBrake','brake'],['tDrift','drift'],['tRush','rush']].map(([id,k])=>({el:ui(id),k}));
 function hitEl(el,x,y,pad=10){const r=el.getBoundingClientRect();return r.width>0&&x>=r.left-pad&&x<=r.right+pad&&y>=r.top-pad&&y<=r.bottom+pad;}
+// which controls a finger is on: everything it touches (7 px margin), else the nearest one within 24 px, so a near miss still counts
+function hitCtrl(x,y){const L=CTRL.filter(c=>hitEl(c.el,x,y,7));if(L.length)return L;let b=null,bd=24;for(const c of CTRL){const r=c.el.getBoundingClientRect();if(!r.width)continue;const d=Math.hypot(Math.max(r.left-x,0,x-r.right),Math.max(r.top-y,0,y-r.bottom));if(d<=bd){bd=d;b=c;}}return b?[b]:[];}
 function setTS(st,steer){for(const c of CTRL){TS[c.k]=!!st[c.k];c.el.classList.toggle('act',!!st[c.k]);}
   TS.steer=steer;ui('tL').classList.toggle('act',steer>0);ui('tR').classList.toggle('act',steer<0);}
 function clearTS(){steerIds.clear();setTS({},0);}
@@ -4614,7 +4636,7 @@ function onTouch(e){
   {const live=new Set([...e.touches].map(t=>t.identifier));for(const id of [...steerIds])if(!live.has(id))steerIds.delete(id);}
   if(e.type==='touchstart')for(const t of e.changedTouches)steerIds.delete(t.identifier);
   if(e.type==='touchstart'&&hudOn)for(const t of e.changedTouches){if(!inTouchUI(t.target))continue;unlockAudio();
-    if(hitEl(ui('tSteer'),t.clientX,t.clientY,0))steerIds.add(t.identifier);
+    if(hitEl(ui('tSteer'),t.clientX,t.clientY,0)||t.target.closest('#tSteer'))steerIds.add(t.identifier);
     else if(hitEl(ui('tPause'),t.clientX,t.clientY,4))togglePause();
     else if(hitEl(ui('tCam'),t.clientX,t.clientY,4))nextView();
     else if(hitEl(ui('tReset'),t.clientX,t.clientY,4)){if(!S.paused)resetToCP(true);}}
@@ -4623,7 +4645,7 @@ function onTouch(e){
   if(hudOn){const pr=ui('tSteer').getBoundingClientRect();
     for(const t of e.touches){if(!inTouchUI(t.target))continue;
       if(steerIds.has(t.identifier)){steer=(__rot()?t.clientY<pr.top+pr.height/2:t.clientX<pr.left+pr.width/2)?1:-1;continue;}
-      for(const c of CTRL)if(hitEl(c.el,t.clientX,t.clientY,7))st[c.k]=true;}}
+      for(const c of hitCtrl(t.clientX,t.clientY))st[c.k]=true;}}
   setTS(st,steer);
   if(ours&&e.cancelable)e.preventDefault();
 }
