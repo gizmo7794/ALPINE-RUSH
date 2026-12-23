@@ -9,7 +9,7 @@ const POLL=6000,       // 방 정보 다시 읽기 (서버에 "아직 있음"도
   BACK=[1500,3000,5000,8000,12000];
 let sb=null,loading=null,ch=null,chan='',gen=0,tries=0,retryT=0,awayT=0,pollT=0,trackT=0,busyRef=null,again=false,hidAt=0;
 const sent=[],subs=[];
-const st={room:null,role:'',link:'off',ready:false,peer:false,peerReady:false};
+const st={room:null,role:'',link:'off',ready:false,peer:false,peerReady:false,col:'red',peerCol:'red'};
 const emit=(ev,x)=>{for(const f of subs)try{f(ev,x);}catch(e){console.error(e);}};
 const ss=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v);}catch(e){}return null;};
 const other=()=>st.role==='host'?'guest':'host';
@@ -111,16 +111,18 @@ function say(event,payload={}){if(ch&&st.link==='on')ch.send({type:'broadcast',e
 function track(){
   if(!ch||st.link!=='on')return;clearTimeout(trackT);trackT=0;const now=Date.now();while(sent.length&&now-sent[0]>TRACK_MS)sent.shift();
   if(sent.length>=TRACKS){trackT=setTimeout(track,sent[0]+TRACK_MS-now+50);return;}
-  sent.push(now);ch.track({ready:st.ready,race:st.room?st.room.race:0,at:now}).catch(()=>{});}
+  sent.push(now);ch.track({ready:st.ready,col:st.col,race:st.room?st.room.race:0,at:now}).catch(()=>{});}
 function look(){
   const L=ch?(ch.presenceState()[other()]||[]):[];
   if(!L.length){peerGone();return;}
   clearTimeout(awayT);awayT=0;const p=L.reduce((a,b)=>b.at>a.at?b:a),was=st.peer;
-  st.peer=true;st.peerReady=!!p.ready&&p.race===(st.room?st.room.race:0);
+  st.peer=true;st.peerCol=/^[a-z]{3,6}$/.test(p.col||'')?p.col:'red';st.peerReady=!!p.ready&&p.race===(st.room?st.room.race:0);
   if(!was){refresh();if(st.role==='guest')pingBurst();}emit('peer');}
 function peerGone(){if(!st.peer&&!st.peerReady)return;
   if(st.peerReady){st.peerReady=false;emit('peer');}
   if(!awayT)awayT=setTimeout(()=>{awayT=0;st.peer=false;emit('peer');},AWAY);}
+// 기본 차량(노바)의 색. 준비 상태와 함께 상대에게 보냅니다
+function setCol(c){if(st.col===c)return;st.col=c;track();}
 function setReady(on){if(!st.room||!st.room.guest&&on)return;st.ready=!!on;track();emit('peer');}
 
 /* ---------- 시간 맞추기 (손님이 방장 시계와 차이를 잽니다. 신호가 오간 시간의 절반을 빼서 계산) ---------- */
@@ -147,5 +149,5 @@ function pos(p){say('pos',p);}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){hidAt=Date.now();return;}
   if(!st.room)return;refresh();if(st.link!=='on'||Date.now()-hidAt>20000){tries=0;join(st.room.chan);}});
 addEventListener('online',()=>{if(st.room&&st.link!=='on'){tries=0;join(st.room.chan);refresh();}});
-return {st,start,create,enter,join:joinRoom,resume,setCar,setReady,leave,refresh,begin,go,pos,finish,gone,giveup,on:f=>subs.push(f)};
+return {st,start,create,enter,join:joinRoom,resume,setCar,setCol,setReady,leave,refresh,begin,go,pos,finish,gone,giveup,on:f=>subs.push(f)};
 })();
