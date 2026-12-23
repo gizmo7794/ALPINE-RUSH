@@ -165,7 +165,7 @@ body.touch #countTip{font-size:12px;top:56%}
 #menu,.page{position:fixed;top:0;left:0;width:100%;height:calc(var(--vh) * 100);height:calc(var(--dvh) * 100);display:none;background:var(--coal);color:var(--snow);overflow:hidden;word-break:keep-all}
 :where(#menu,.page) button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #menu :focus-visible,.page :focus-visible,.page input:focus-visible+*{outline:3px solid var(--snow);outline-offset:3px}
-:root{--ver:"v5.3"} /* 업데이트 번호: 새 버전마다 여기만 바꿈 (버전 보관 폴더, 업데이트 기록.md와 같은 번호) */
+:root{--ver:"v5.4"} /* 업데이트 번호: 새 버전마다 여기만 바꿈 (버전 보관 폴더, 업데이트 기록.md와 같은 번호) */
 .ver::after{content:var(--ver)}.ver{font-size:14px;font-weight:700;letter-spacing:.03em;color:#fff;opacity:.6;text-shadow:0 1px 3px rgba(0,0,0,.8);pointer-events:none}
 #mTop .ver{margin-left:auto;align-self:flex-start;height:48px;line-height:48px;padding-right:10px}#pause .ver{margin-top:22px;text-align:center}
 #menu.on{display:grid;grid-template:"top" auto "car" minmax(0,1fr) "act" auto/minmax(0,1fr)}
@@ -191,6 +191,10 @@ body.touch #countTip{font-size:12px;top:56%}
 #carBtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}#carBtn:active span{background:#3a2f1a;box-shadow:inset 0 0 0 1.5px var(--amber)}
 #menu #carBtn:focus-visible{outline-offset:-4px}
 #carBtn span{right:auto;left:calc(var(--pl) + clamp(16px,calc(var(--vw) * 3),44px));top:auto;bottom:calc(var(--pb) + clamp(12px,calc(var(--vh) * 5),50px))}
+#svNum{margin:12px 0 2px;font-size:26px;font-weight:900;letter-spacing:.04em;font-variant-numeric:tabular-nums;line-height:1.3;user-select:text;-webkit-user-select:text}#svAt{margin:0;font-size:14px;color:var(--ice)}#svMsg{margin:10px 0 0;font-size:14px;font-weight:700;line-height:1.5}#svMsg:empty{display:none}
+#svForm{margin-top:14px}#svForm[hidden],#svOn[hidden],#svBtns button[hidden]{display:none}#svForm label{display:block;font-size:14px;color:var(--ice);margin-bottom:6px}#svForm div{display:flex;gap:10px;flex-wrap:wrap}
+#svIn{flex:1 1 230px;min-width:0;max-width:320px;height:50px;padding:0 14px;border:1.5px solid rgba(214,228,255,.45);border-radius:4px;background:rgba(6,18,50,.5);color:#fff;font:inherit;font-size:20px;font-weight:800;letter-spacing:.04em;font-variant-numeric:tabular-nums;user-select:text;-webkit-user-select:text}#svIn:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+#lgHave{display:block;width:100%;min-height:44px;margin-top:10px;border:0;background:none;color:var(--ice);font:inherit;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}#lgHave:focus-visible{outline:3px solid var(--lime)}
 #settings .seg{display:block;padding:12px 0 14px;border-bottom:1px solid var(--line)}
 #settings .seg>b{display:block;font-size:17px;font-weight:800}#settings .seg>small{display:block;margin-top:2px;font-size:13px;line-height:1.5;color:var(--ice)}
 #settings .seg>div{display:flex;gap:8px;margin-top:10px}
@@ -853,6 +857,9 @@ body.touch.rush.autogas #tRush{right:calc(max(12px,var(--saR)) + var(--dfA) + 28
 #champ #chQuit[hidden]{display:none}
 /* v5.0 friend battle */
 #btlBtn{flex:none;margin-left:auto;font-weight:900;font-size:clamp(12px,1.05vw,15px);line-height:1;font-family:inherit;padding:clamp(6px,.75vw,10px) clamp(9px,1.1vw,16px);white-space:nowrap;border:0;background:var(--lime);color:var(--navy);cursor:pointer;transform:skewX(-12deg);border-radius:3px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#mAct .rdyTop{flex-wrap:wrap;row-gap:8px}#mAct .rdyTop #rdyH{flex:1 0 100%}#btlBtn{margin-left:0}
+body.touch #mAct .rdyTop{flex-wrap:nowrap}body.touch #mAct .rdyTop #rdyH{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#optSave #svOn{display:block}#optSave #svOn[hidden]{display:none}
 #btlBtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #btlMsg{margin:10px 0 0;padding:10px 14px;border-left:4px solid var(--lime);background:rgba(214,228,255,.1);font-size:15px;line-height:1.5}
 #btlMsg:empty{display:none}#btlMsg.bad{border-left-color:#ff8a75;background:rgba(255,120,95,.14)}
@@ -1108,6 +1115,7 @@ window.__boot=(()=>{const b=document.getElementById('boot');let t0=performance.n
     <p id="lgWarn">저장하면 기존 최고 기록과 이후 경기 기록이 이 이름으로 랭킹에 올라갑니다.</p>
     <p id="lgMsg" aria-live="polite"></p>
     <div class="lgBtns"><button type="button" class="back" id="lgCancel">취소</button><button type="submit" id="lgSave">저장</button></div>
+    <button type="button" id="lgHave">이어하기 번호가 있으면 여기를 누르세요</button>
   </form>
 </div>
 
@@ -1203,6 +1211,11 @@ window.__boot=(()=>{const b=document.getElementById('boot');let t0=performance.n
   <div class="vRow" data-ch="sfx"><label for="vSfx"><b>효과음</b><small>타이어·노면·드리프트·바람·충돌·카운트다운</small></label><output id="vSfxN" for="vSfx">0%</output><input id="vSfx" type="range" min="0" max="100" step="5" value="0" aria-valuetext="0%"></div>
   <button class="vReset" id="sndReset" type="button">사운드 기본값 복원</button>
 </section>
+<div class="seg" id="optSave" role="group" aria-labelledby="svT"><b id="svT">서버에 저장</b><small id="svInfo"></small>
+<div id="svOn" hidden><p id="svNum" aria-label="이어하기 번호"></p><p id="svAt"></p></div>
+<div id="svBtns"><button type="button" id="svStart">서버 저장 켜기</button><button type="button" id="svCopy">번호 복사</button><button type="button" id="svNow">지금 저장</button><button type="button" id="svHave">번호로 이어하기</button><button type="button" id="svOff">저장 끄기</button></div>
+<form id="svForm" autocomplete="off" novalidate hidden><label for="svIn">이어하기 번호 숫자 16자리</label><div><input id="svIn" inputmode="numeric" maxlength="24" placeholder="0000 0000 0000 0000" enterkeyhint="done" autocomplete="off"><button type="submit" id="svGo">불러오기</button></div></form>
+<p id="svMsg" role="status" aria-live="polite"></p></div>
 <div class="seg" id="optBak" role="group" aria-labelledby="bakT"><b id="bakT">기록 백업</b><small>최고 기록, 레벨, 챔피언십 결과, 닉네임을 파일로 저장해 두었다가 다른 휴대폰이나 브라우저에서 불러옵니다. 파일에는 내 랭킹 기록을 이어 가는 정보가 들어 있으니 다른 사람에게 보내지 마세요.</small><div><button type="button" id="bakSave">파일로 저장</button><button type="button" id="bakShare" hidden>공유로 보내기</button><button type="button" id="bakLoad">불러오기</button></div><p id="bakMsg" role="status"></p><input type="file" id="bakFile" accept=".txt,.json,text/plain,application/json" hidden></div>
 <button class="go" id="tipsBtn"><span><b>주행 팁</b><small>터치·키보드 조작법, 드리프트와 험로 요령</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     <p class="credit">메인 화면 랩터 사진: Ethan Llamas, <a href="https://commons.wikimedia.org/wiki/File:Ford_Ranger_Raptor_P703_2.0_Bi-Turbo_Code_Orange_01.jpg" target="_blank" rel="noopener">위키미디어 공용</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko" target="_blank" rel="noopener">CC BY-SA 4.0</a>. 차만 오려 내고 밤 색감을 입혀 고쳤으며, 고친 그림도 같은 조건으로 씁니다.</p>
@@ -5368,6 +5381,70 @@ const BAK={rec:/^alpinerush\.(best|c\w{1,3}\.best|rush\.c\w{1,3}\.best|r2\.(rush
     const old={};try{for(const k in set){old[k]=get(k);localStorage.setItem(k,set[k]);}}catch(e){for(const k in old)try{old[k]===null?localStorage.removeItem(k):localStorage.setItem(k,old[k]);}catch(e2){}return null;}
     return n;}};
 window.__bak=BAK;
+const SV_KEY='alpinerush.save',SV={busy:false,err:'',
+  read(){const o=jsonLS(SV_KEY,{});return /^\d{16}$/.test(o.code||'')?o:null;},write(o){LSK(SV_KEY,o?JSON.stringify(o):null);},
+  code(){let s='';while(s.length<16)for(const b of crypto.getRandomValues(new Uint8Array(32)))if(b<250&&s.length<16)s+=b%10;return s;},
+  show:c=>c.replace(/(\d{4})(?=\d)/g,'$1 '),
+  hash(s){let a=2166136261,b=5381;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b,33)+c|0;}return (a>>>0).toString(36)+(b>>>0).toString(36)+s.length;},
+  // the same keys as the backup file, in a fixed order. Too large: records slower than the best one of their course stay on the device only
+  data(){const d=JSON.parse(BAK.text()).data,o={};for(const k of Object.keys(d).sort())o[k]=d[k];return o;},
+  async pack(o){const wrap=x=>JSON.stringify({app:'alpine-rush',v:1,ver:gameVer(),at:new Date().toISOString(),data:x});
+    const enc=async t=>{if(!window.CompressionStream)return 'r1:'+t;const u=new Uint8Array(await new Response(new Blob([t]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return 'g1:'+btoa(s);};
+    let t=await enc(wrap(o));if(t.length<=1900000)return t;
+    const R=Object.keys(o).filter(k=>BAK.rec.test(k)).map(k=>{let v={};try{v=JSON.parse(o[k]);}catch(e){}return {k,c:k.slice(0,k.lastIndexOf('.')),t:v.total??v.t??1e9};}),top={};for(const x of R)if(!top[x.c]||x.t<top[x.c].t)top[x.c]=x;
+    const less={...o};for(const x of R)if(top[x.c]!==x)delete less[x.k];t=await enc(wrap(less));if(t.length<=1900000)return t;for(const x of R)delete less[x.k];return enc(wrap(less));},
+  async open(s){if(typeof s!=='string')return null;if(s.startsWith('r1:'))return BAK.parse(s.slice(3));if(!s.startsWith('g1:'))return null;
+    try{const u=Uint8Array.from(atob(s.slice(3)),c=>c.charCodeAt(0));return BAK.parse(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text());}catch(e){return null;}},
+  call(fn,b,ms=20000){let t;return Promise.race([rpc(fn,b),new Promise((_,no)=>{t=setTimeout(()=>no(new Error('late')),ms);})]).finally(()=>clearTimeout(t));},
+  why(e){return e&&e.status===404||/could not find|schema cache/i.test(e&&e.message||'')?'서버 저장을 준비하고 있습니다. 나중에 다시 해 주세요.':e&&e.server?'서버가 저장을 받지 않았습니다. 잠시 뒤 다시 해 주세요.':'인터넷에 연결된 뒤 다시 해 주세요. 기록은 이 기기에 그대로 있습니다.';},
+  // this device and the save become one player: the ranking identity comes from the save, better records of this device are sent again under it
+  take(p){const d=p.d,mine=playerId(),n=BAK.merge(p,true);if(!n)return null;const id=d['alpinerush.player'];
+    if(!n.id&&id&&id!==mine){const L=s=>{try{const v=JSON.parse(s||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}},q=L(d[LAPQ]).filter(x=>x&&x.total>0);
+      for(const x of lapQ()){const y={...x};delete y.sent;delete y.bad;const i=q.findIndex(z=>z.course===y.course&&z.car===y.car);if(i<0)q.push(y);else if(y.total<q[i].total)q[i]=y;}
+      const c=chQ();for(const x of L(d[CHQ_KEY]))if(x&&x.cup&&!c.some(y=>y.cup===x.cup))c.push(x);
+      LSK('alpinerush.player',id);if(d['alpinerush.nick'])LSK('alpinerush.nick',d['alpinerush.nick']);lapSave(q);chQSave(c);LSK('alpinerush.ranksync','1');LSK('alpinerush.ghostsent',null);n.id=true;}
+    return n;},
+  free:()=>(S.state==='menu'||S.state==='finish')&&!BTLR.on&&!(window.__AR&&window.__AR.autopilot&&!window.__AR.allowSend),
+  // sends only when something changed. Another device was first: take its news in, then send both together
+  async sync(force){let o=SV.read();if(!o||SV.busy||!SV.free()||document.hidden&&!force)return false;const first=SV.data(),h0=SV.hash(JSON.stringify(first));if(!force&&o.hash===h0&&o.rev>0)return true;
+    SV.busy=true;svDraw();const code=o.code;let ok=false;
+    try{for(let i=0;i<4;i++){const d=SV.data(),h=SV.hash(JSON.stringify(d)),t=await SV.pack(d),j=await SV.call('save_put',{p_code:code,p_rev:o.rev|0,p_data:t});
+        if(!SV.read()||SV.read().code!==code)return false; // turned off meanwhile
+        if(j&&j.ok){o={v:1,code,rev:j.rev,at:Date.now(),hash:h,nick:nickName()};SV.write(o);SV.err='';ok=true;break;}
+        if(j&&j.why==='wait'){await new Promise(z=>setTimeout(z,3500));continue;}
+        if(j&&j.why==='old'){const p=await SV.open(j.data);if(!p||!SV.free())throw Object.assign(new Error('data'),{server:true});
+          const nk=p.d['alpinerush.nick'];if(!BAK.merge(p,true))throw Object.assign(new Error('store'),{server:true});if(nk&&p.d['alpinerush.player']===playerId()&&o.nick===nickName()&&nk!==nickName())LSK('alpinerush.nick',nk);
+          o={...o,rev:j.rev};SV.write(o);homeSync();continue;}
+        if(j&&j.why==='none'){SV.write(null);SV.err='이 번호의 저장이 다른 기기에서 지워졌습니다. 이 기기의 기록은 그대로 있습니다. 다시 켜면 새 번호를 만듭니다.';break;}
+        SV.err=j&&j.why==='full'?'서버 저장 공간이 가득 찼습니다. 기록은 이 기기에 그대로 있습니다.':'서버가 저장을 받지 않았습니다. 잠시 뒤 다시 해 주세요.';break;}}
+    catch(e){SV.err=SV.why(e);}finally{SV.busy=false;svDraw();}return ok;}};
+window.__sv=SV;
+function svSay(t,bad){const m=ui('svMsg');m.textContent=t;m.style.color=bad?'#ffb0a0':'';}
+function svDraw(){const o=SV.read(),on=!!o,z=v=>String(v).padStart(2,'0'),t=on&&o.at?new Date(o.at):null;
+  ui('svInfo').textContent=on?'달린 뒤 자동으로 저장합니다. 아래 번호를 메모나 화면 캡처로 꼭 남겨 두세요. 번호가 있어야 다시 불러올 수 있고, 번호를 아는 사람은 내 기록을 불러올 수 있습니다.':'레벨, 최고 기록, 고스트, 챔피언십 결과, 닉네임을 서버에 자동으로 저장합니다. 휴대폰을 바꾸거나 홈 화면 아이콘을 다시 만들어도 이어하기 번호로 불러올 수 있습니다.';
+  ui('svOn').hidden=!on;if(on){ui('svNum').textContent=SV.show(o.code);ui('svAt').textContent=SV.busy?'저장하는 중입니다.':t?'마지막 저장: '+(t.getMonth()+1)+'월 '+t.getDate()+'일 '+z(t.getHours())+':'+z(t.getMinutes()):'아직 저장하지 못했습니다.';}
+  for(const [i,v] of [['svStart',!on],['svCopy',on],['svNow',on],['svOff',on]]){ui(i).hidden=!v;ui(i).disabled=SV.busy;}ui('svHave').disabled=ui('svGo').disabled=SV.busy;
+  if(SV.err)svSay(SV.err,true);}
+async function svStart(){if(SV.busy)return;SV.err='';if(!SV.read())SV.write({v:1,code:SV.code(),rev:0});svSay('');const ok=await SV.sync(true);if(ok)svSay('서버에 저장했습니다. 번호를 꼭 남겨 두세요.');else if(SV.read()&&!SV.read().at)SV.write(null);svDraw();} // never show a number that the server does not have
+ui('svStart').onclick=svStart;
+ui('svNow').onclick=async()=>{SV.err='';svSay('');if(await SV.sync(true))svSay('서버에 저장했습니다.');};
+ui('svCopy').onclick=async()=>{const o=SV.read();if(!o)return;let ok=false;try{await navigator.clipboard.writeText('ALPINE RUSH 이어하기 번호: '+SV.show(o.code));ok=true;}catch(e){}svSay(ok?'번호를 복사했습니다. 메모에 붙여 넣어 두세요.':'복사하지 못했습니다. 화면을 캡처하거나 번호를 적어 두세요.',!ok);};
+ui('svOff').onclick=()=>chAsk('서버 저장을 끄고 서버에 저장한 내용을 지울까요?\n\n이 번호로는 더 이상 불러올 수 없습니다. 이 기기의 기록과 온라인 랭킹은 그대로 남습니다.','끄고 지우기',async()=>{const o=SV.read();if(!o||SV.busy)return;SV.busy=true;svDraw();let e0=null;try{await SV.call('save_delete',{p_code:o.code});SV.write(null);SV.err='';}catch(e){e0=e;}SV.busy=false;svDraw();svSay(e0?SV.why(e0):'서버 저장을 껐습니다.',!!e0);},()=>{});
+ui('svHave').onclick=()=>{const f=ui('svForm');f.hidden=!f.hidden;if(!f.hidden)ui('svIn').focus();};
+{const i=ui('svIn');for(const k of ['keydown','keyup'])i.addEventListener(k,e=>{if(e.key!=='Escape')e.stopPropagation();});
+ i.addEventListener('input',()=>{const v=i.value.replace(/\D/g,'').slice(0,16),s=SV.show(v);if(i.value!==s&&i.selectionStart===i.value.length)i.value=s;svSay('');});}
+ui('svForm').onsubmit=async e=>{e.preventDefault();if(SV.busy)return;const c=ui('svIn').value.replace(/\D/g,'');SV.err='';if(c.length!==16){svSay('번호는 숫자 16자리입니다. 지금 '+c.length+'자리입니다.',true);return;}
+  SV.busy=true;svDraw();svSay('불러오는 중입니다.');let j=null,p=null,bad=null;try{j=await SV.call('save_get',{p_code:c});if(j&&j.ok)p=await SV.open(j.data);}catch(x){bad=x;}SV.busy=false;svDraw();
+  if(bad){svSay(SV.why(bad),true);return;}if(!j||!j.ok){svSay('이 번호로 저장한 내용이 없습니다. 숫자를 다시 확인해 주세요.',true);return;}if(!p){svSay('저장한 내용을 읽지 못했습니다. 이 기기의 기록은 그대로입니다.',true);return;}
+  svSay('');const x=XP.info(Math.floor(+(jsonParse(p.d['alpinerush.xp'])||{}).xp)||0),nk=p.d['alpinerush.nick']||'',me=nickName(),other=p.d['alpinerush.player']&&p.d['alpinerush.player']!==LSK('alpinerush.player');
+  chAsk('불러올 내용\n'+(nk?nk+', ':'')+'Lv.'+x.l+'\n\n이 기기의 더 좋은 기록은 그대로 남고 함께 합칩니다.'+(other&&me&&nk&&me!==nk?' 앞으로 닉네임은 '+me+' 대신 '+nk+'를 씁니다.':''),'불러오기',()=>{const n=SV.take(p);if(!n){svSay('저장 공간이 부족해 불러오지 못했습니다. 이 기기의 기록은 그대로입니다.',true);return;}
+    SV.write({v:1,code:c,rev:j.rev,at:Date.parse(j.at)||Date.now(),hash:'',nick:nickName()});__boot.show(true);setTimeout(()=>location.reload(),350);},()=>svSay('불러오기를 취소했습니다.'));};
+function jsonParse(s){try{return JSON.parse(s);}catch(e){return null;}}
+ui('lgHave').onclick=()=>{closePage();let k=0;const t=setInterval(()=>{if(++k>40)clearInterval(t);if(page||leaving)return;clearInterval(t);openPage('settings');ui('svForm').hidden=false;ui('optSave').scrollIntoView({block:'start'});ui('svIn').focus({preventScroll:true});},50);};
+svDraw();setTimeout(()=>SV.sync(),9000);setInterval(()=>SV.sync(),10000);addEventListener('online',()=>setTimeout(()=>SV.sync(),3000));document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>SV.sync(),1500);});
+// asked once, after the first finished race, on the main screen
+setInterval(()=>{if(S.state!=='menu'||page||leaving||homeView!=='ready'||GP.open||BTLR.on||!ui('chDlg').hidden||document.hidden||SV.read()||LSK('alpinerush.saveask')==='1'||XP.read().races<1||window.__AR&&window.__AR.autopilot)return;LSK('alpinerush.saveask','1');
+  chAsk('레벨과 기록을 서버에 저장할까요?\n\n휴대폰을 바꾸거나 홈 화면 아이콘을 다시 만들어도 이어서 할 수 있습니다. 설정에서 언제든 켜고 끌 수 있습니다.','저장 켜기',()=>{openPage('settings');ui('optSave').scrollIntoView({block:'start'});svStart();},()=>{});},1500);
 {const say=(t,bad)=>{const m=ui('bakMsg');m.textContent=t;m.style.color=bad?'#ffb0a0':'';};
  try{const f=new File(['x'],'x.txt',{type:'text/plain'});ui('bakShare').hidden=!(IS_TOUCH&&navigator.canShare&&navigator.canShare({files:[f]}));}catch(e){}
  ui('bakSave').onclick=()=>{try{const f=BAK.file(),u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);say('다운로드 폴더에 '+f.name+' 파일로 저장합니다. 파일이 보이지 않으면 '+(ui('bakShare').hidden?'크롬이나 사파리에서 다시 해 주세요.':'공유로 보내기를 눌러 주세요.'));}catch(e){say('이 브라우저에서는 파일로 저장할 수 없습니다. 크롬이나 사파리에서 열어 주세요.',true);}};
