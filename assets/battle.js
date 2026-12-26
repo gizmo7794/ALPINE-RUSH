@@ -121,7 +121,7 @@ function look(){
 function peerGone(){if(!st.peer&&!st.peerReady)return;
   if(st.peerReady){st.peerReady=false;emit('peer');}
   if(!awayT)awayT=setTimeout(()=>{awayT=0;st.peer=false;emit('peer');},AWAY);}
-// 기본 차량(노바)의 색. 준비 상태와 함께 상대에게 보냅니다
+// 기본 차량(다온)의 색. 준비 상태와 함께 상대에게 보냅니다
 function setCol(c){if(st.col===c)return;st.col=c;track();}
 function setReady(on){if(!st.room||!st.room.guest&&on)return;st.ready=!!on;track();emit('peer');}
 
