@@ -2,6 +2,24 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<meta name="description" content="링크만 누르면 출발! 눈길, 자갈길, 벼랑길 코스를 달리고 친구와 1대1로 겨뤄 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ALPINE RUSH">
+<meta property="og:title" content="ALPINE RUSH | 설치 없이 바로 달리는 산악 레이싱">
+<meta property="og:description" content="링크만 누르면 출발! 눈길, 자갈길, 벼랑길 코스를 달리고 친구와 1대1로 겨뤄 보세요.">
+<meta property="og:url" content="https://gizmo7794.github.io/ALPINE-RUSH/">
+<meta property="og:image" content="https://gizmo7794.github.io/ALPINE-RUSH/assets/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="눈 내린 산골 마을을 달리는 SUV 세 대와 ALPINE RUSH 로고">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<script>(()=>{const LS='alpinerush.lang';let q=null,s=null;try{q=(new URLSearchParams(location.search).get('lang')||'').slice(0,2);s=localStorage.getItem(LS);if(q==='en'||q==='ko'){if(s!==q)localStorage.setItem(LS,q);s=q;}}catch(e){}
+const nav=(navigator.languages&&navigator.languages[0]||navigator.language||'ko').toLowerCase(),lang=s==='en'||s==='ko'?s:nav.startsWith('ko')?'ko':'en';
+window.LANG={cur:lang,set(l){try{localStorage.setItem(LS,l);}catch(e){}const u=new URL(location.href);u.searchParams.delete('lang');if(u.href===location.href)location.reload();else location.replace(u.href);},t:x=>x};
+if(lang==='en'){document.documentElement.lang='en';document.write('<script src="assets/en.js?6.1"><\/script>');}})();
+</script>
 <meta name="screen-orientation" content="landscape">
 <meta name="x5-orientation" content="landscape">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -164,7 +182,7 @@ body.touch #countTip{font-size:12px;top:56%}
 #menu,.page{position:fixed;top:0;left:0;width:100%;height:calc(var(--vh) * 100);height:calc(var(--dvh) * 100);display:none;background:var(--coal);color:var(--snow);overflow:hidden;word-break:keep-all}
 :where(#menu,.page) button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #menu :focus-visible,.page :focus-visible,.page input:focus-visible+*{outline:3px solid var(--snow);outline-offset:3px}
-:root{--ver:"v6.0"} /* 업데이트 번호: 새 버전마다 여기만 바꿈 (버전 보관 폴더, 업데이트 기록.md와 같은 번호) */
+:root{--ver:"v6.1"} /* 업데이트 번호: 새 버전마다 여기만 바꿈 (버전 보관 폴더, 업데이트 기록.md와 같은 번호) */
 .ver::after{content:var(--ver)}.ver{font-size:14px;font-weight:700;letter-spacing:.03em;color:#fff;opacity:.6;text-shadow:0 1px 3px rgba(0,0,0,.8);pointer-events:none}
 #pause .ver{margin-top:22px;text-align:center}
 #menu.on{display:grid;grid-template:"top" auto "car" minmax(0,1fr) "act" auto/minmax(0,1fr)}
@@ -1025,6 +1043,19 @@ var tried=false;addEventListener('pointerdown',function(){if(tried||!d.classList
     Promise.resolve(p).then(function(){return screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape');}).catch(function(){});}catch(e){}},true);
 })();
 </script>
+<style>
+#langBtn{position:absolute;left:calc(var(--sl,0px) + 66px);top:14px;min-height:38px;padding:0 14px;border:1px solid rgba(255,255,255,.45);border-radius:9px;background:rgba(12,22,40,.5);color:#fff;font:700 15px/1.2 inherit;font-family:inherit;cursor:pointer}
+#langBtn:focus-visible{outline:3px solid #d9f441;outline-offset:2px}
+html[lang=en] #gameSeg button,html[lang=en] #btlBtn{font-size:12.5px!important;letter-spacing:-.03em!important;padding-left:4px!important;padding-right:4px!important}
+html[lang=en] #kN{font-size:17px!important;letter-spacing:-.03em;padding-right:74px}
+html[lang=en] #cWx button{font-size:11px!important;letter-spacing:-.04em;padding:0 2px!important}
+html[lang=en] #rank #rCourse button{display:block;overflow:hidden;text-overflow:ellipsis;font-size:11px!important}
+html[lang=en] #chStart{font-size:16px!important}
+html[lang=en] body.touch #countTip,html[lang=en] .touch #countTip{max-width:46vw;white-space:normal;font-size:13px}
+@media(max-width:800px){html[lang=en] #setup #cTabs button{padding:0 9px!important;font-size:13px!important}}
+html[lang=en] #cars dt{font-size:11.5px;letter-spacing:-.03em}
+html[lang=en] #cWx{display:flex!important}html[lang=en] #cWx button{flex:1 1 auto!important;width:auto!important;min-width:0}
+</style>
 </head>
 <body>
 <div id="boot" role="status" aria-label="불러오는 중"><div class="bIn"><strong>ALPINE RUSH</strong><i class="bBar"><i></i></i></div></div>
@@ -1049,6 +1080,7 @@ window.__boot=(()=>{const b=document.getElementById('boot');let t0=performance.n
     <button id="sndT" class="snd" type="button" aria-pressed="true" aria-label="소리"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.500h3.500L12 5.500v13l-4.500-4H4z"/><path class="wv" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
     <button id="loginBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7"/></svg><span id="loginTxt">이름 정하기</span></button>
     <button id="readyBtn" type="button">시작하기</button>
+    <button id="langBtn" type="button"></button>
     <span class="ver"></span>
   </section>
   <section id="hReady" aria-labelledby="rdyH">
@@ -1176,6 +1208,7 @@ window.__boot=(()=>{const b=document.getElementById('boot');let t0=performance.n
     <button class="sw" id="optCoach" data-t="a" role="switch"><span><b>코칭</b><small>주행 중 코너 안내와 게이지를 보여줍니다.</small></span><i></i></button>
     <button class="sw" id="optVibe" data-t="a" role="switch" hidden><span><b>진동</b><small>충돌, 드리프트 성공, 부스터를 쓸 때 짧게 울립니다.</small></span><i></i></button>
     <div class="seg" id="optGfx" data-t="b" role="radiogroup" aria-labelledby="gfxT"><b id="gfxT">화질</b><small id="gfxNote">자동은 달리다가 끊기면 화질을 한 단계씩 낮춥니다. 저사양은 그림자를 끄고 덜 세밀하게 그립니다. 주행과 기록은 그대로입니다.</small><div><button type="button" role="radio" data-q="auto">자동</button><button type="button" role="radio" data-q="low">저사양</button><button type="button" role="radio" data-q="mid">기본</button><button type="button" role="radio" data-q="high">고품질</button></div></div>
+<div class="seg" id="optLang" data-t="b" role="radiogroup" aria-labelledby="langT"><b id="langT">언어 (Language)</b><div><button type="button" role="radio" data-lang="ko">한국어</button><button type="button" role="radio" data-lang="en">English</button></div></div>
 <div class="seg" id="optFps" data-t="b" role="radiogroup" aria-labelledby="fpsT"><b id="fpsT">화면 속도</b><small>초당 30장은 배터리와 발열을 줄입니다.</small><div><button type="button" role="radio" data-fps="30">30</button><button type="button" role="radio" data-fps="60">60</button></div></div>
 <span id="sndHome" hidden></span><section id="optSound" data-t="c" aria-labelledby="sndH"><h3 id="sndH">사운드</h3>
   <button class="sw" id="optMute" type="button" role="switch" aria-checked="true"><span><b>전체 소리</b><small>끄면 음악·엔진·효과음이 모두 멈춥니다. 아래 크기는 그대로 기억합니다.</small></span><i></i></button>
@@ -5232,6 +5265,8 @@ ui('techBtn').onclick=()=>openPage('tech');ui('setBtn').onclick=()=>openPage('se
 ui('tbPause').onclick=()=>togglePause();ui('tbReplay').onclick=()=>techStart(TUT.kind,true);ui('tbView').onclick=()=>nextView();ui('tbExit').onclick=()=>techExit(true);
 ui('teTry').onclick=()=>TUT.kind==='train'?trNext():techStart(TUT.kind,false);ui('teWatch').onclick=()=>techStart(TUT.kind,true);ui('teList').onclick=()=>techExit(true);ui('rankBtn').onclick=()=>{RANK.course=COURSE_ID;RANK.car='';openPage('rank');};ui('tipsBtn').onclick=()=>openPage('tips');ui('applyBtn').onclick=applySetup;
 ui('optGas').onclick=()=>{S.autoGas=!S.autoGas;refreshMenu();};
+for(const b of document.querySelectorAll('#optLang [data-lang]')){b.setAttribute('aria-checked',b.dataset.lang===LANG.cur);b.onclick=()=>{if(b.dataset.lang!==LANG.cur)LANG.set(b.dataset.lang);};}
+{const b=ui('langBtn'),e=LANG.cur==='en';b.textContent=e?'한국어':'English';b.setAttribute('aria-label',e?'한국어':'English');b.onclick=()=>LANG.set(e?'ko':'en');}
 for(const b of document.querySelectorAll('#optGear [data-g]'))b.onclick=()=>{S.gear=b.dataset.g;refreshMenu();};
 ui('pGear').onclick=()=>gearMode();
 ui('optCoach').onclick=()=>{S.coach=!S.coach;refreshMenu();};
