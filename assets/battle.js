@@ -71,13 +71,13 @@ async function refresh(){
     if(!st.room||st.room.id!==id)return;
     if(v.ok)adopt(v);else if(v.why==='none')end('gone');})();
   try{await busyRef;}finally{busyRef=null;if(again){again=false;refresh();}}}
-async function create(nick,car,course,wx,open){return adopt(await call('battle_make',{p_nick:nick,p_car:car,p_course:course,p_wx:wx,p_open:!!open}));}
+async function create(nick,car,course,wx,open){return adopt(await call('battle_make2',{p_gen:7,p_nick:nick,p_car:car,p_course:course,p_wx:wx,p_open:!!open}));}
 // 방 목록에서 고른 방으로
-async function enter(id,nick,car){return adopt(await call('battle_enter',{p_id:id,p_nick:nick,p_car:car}));}
-async function joinRoom(code,nick,car){return adopt(await call('battle_join',{p_code:code,p_nick:nick,p_car:car}));}
+async function enter(id,nick,car){return adopt(await call('battle_enter2',{p_gen:7,p_id:id,p_nick:nick,p_car:car}));}
+async function joinRoom(code,nick,car){return adopt(await call('battle_join2',{p_gen:7,p_code:code,p_nick:nick,p_car:car}));}
 // 새로고침한 뒤 같은 방으로. 방이 없으면 {ok:false,why:'none'}
 async function resume(){let o=null;try{o=JSON.parse(ss(KEY)||'null');}catch(e){}if(!o||!o.id)return {ok:false,why:'none'};
-  const v=await call('battle_room',{p_id:o.id});if(v.ok&&!v.closed)return adopt(v);if(v.ok||v.why==='none'){ss(KEY,null);return {ok:false,why:'none'};}return v;}
+  const v=await call('battle_room',{p_id:o.id});if(v.ok&&!v.closed&&(v.gen||6)===7)return adopt(v);if(v.ok||v.why==='none'){ss(KEY,null);return {ok:false,why:'none'};}return v;}
 async function setCar(car){if(!st.room)return {ok:false,why:'none'};const v=await call('battle_car',{p_id:st.room.id,p_car:car});if(v.ok){adopt(v);say('room');}else if(v.why==='none')refresh();return v;}
 async function leave(){const r=st.room;if(!r)return;
   // 서버에서 먼저 나간 뒤 상대에게 알립니다. 인터넷이 끊겨 있어도 이 창에서는 바로 나갑니다
