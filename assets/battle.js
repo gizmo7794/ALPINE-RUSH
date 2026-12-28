@@ -116,7 +116,7 @@ function look(){
   const L=ch?(ch.presenceState()[other()]||[]):[];
   if(!L.length){peerGone();return;}
   clearTimeout(awayT);awayT=0;const p=L.reduce((a,b)=>b.at>a.at?b:a),was=st.peer;
-  st.peer=true;st.peerCol=/^[a-z]{3,6}$/.test(p.col||'')?p.col:'red';st.peerReady=!!p.ready&&p.race===(st.room?st.room.race:0);
+  st.peer=true;st.peerCol=/^[a-z]{3,10}$/.test(p.col||'')?p.col:'red';st.peerReady=!!p.ready&&p.race===(st.room?st.room.race:0);
   if(!was){refresh();if(st.role==='guest')pingBurst();}emit('peer');}
 function peerGone(){if(!st.peer&&!st.peerReady)return;
   if(st.peerReady){st.peerReady=false;emit('peer');}
