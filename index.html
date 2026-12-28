@@ -18,7 +18,7 @@
 <script>(()=>{const LS='alpinerush.lang';let q=null,s=null;try{q=(new URLSearchParams(location.search).get('lang')||'').slice(0,2);s=localStorage.getItem(LS);if(q==='en'||q==='ko'){if(s!==q)localStorage.setItem(LS,q);s=q;}}catch(e){}
 const nav=(navigator.languages&&navigator.languages[0]||navigator.language||'ko').toLowerCase(),lang=s==='en'||s==='ko'?s:nav.startsWith('ko')?'ko':'en';
 window.LANG={cur:lang,set(l){try{localStorage.setItem(LS,l);}catch(e){}const u=new URL(location.href);u.searchParams.delete('lang');if(u.href===location.href)location.reload();else location.replace(u.href);},t:x=>x};
-if(lang==='en'){document.documentElement.lang='en';document.write('<script src="assets/en.js?7.1"><\/script>');}})();
+if(lang==='en'){document.documentElement.lang='en';document.write('<script src="assets/en.js?7.2"><\/script>');}})();
 </script>
 <meta name="screen-orientation" content="landscape">
 <meta name="x5-orientation" content="landscape">
@@ -28,10 +28,10 @@ if(lang==='en'){document.documentElement.lang='en';document.write('<script src="
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#dfe7ed">
 <meta name="apple-mobile-web-app-title" content="ALPINE RUSH">
-<link rel="icon" type="image/png" sizes="48x48" href="assets/icon/icon-48.png?v=71">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/icon/icon-192.png?v=71">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/icon/icon-180.png?v=71">
-<script>if(/^http/.test(location.protocol)){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest?v=71';document.head.append(l);}</script>
+<link rel="icon" type="image/png" sizes="48x48" href="assets/icon/icon-48.png?v=72">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon/icon-192.png?v=72">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icon/icon-180.png?v=72">
+<script>if(/^http/.test(location.protocol)){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest?v=72';document.head.append(l);}</script>
 <title>ALPINE RUSH</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -182,7 +182,7 @@ body.touch #countTip{font-size:12px;top:56%}
 #menu,.page{position:fixed;top:0;left:0;width:100%;height:calc(var(--vh) * 100);height:calc(var(--dvh) * 100);display:none;background:var(--coal);color:var(--snow);overflow:hidden;word-break:keep-all}
 :where(#menu,.page) button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #menu :focus-visible,.page :focus-visible,.page input:focus-visible+*{outline:3px solid var(--snow);outline-offset:3px}
-:root{--ver:"v7.1"} /* 업데이트 번호: 새 버전마다 여기만 바꿈 (버전 보관 폴더, 업데이트 기록.md와 같은 번호) */
+:root{--ver:"v7.2"} /* 업데이트 번호: 새 버전마다 여기만 바꿈 (버전 보관 폴더, 업데이트 기록.md와 같은 번호) */
 .ver::after{content:var(--ver)}.ver{font-size:14px;font-weight:700;letter-spacing:.03em;color:#fff;opacity:.6;text-shadow:0 1px 3px rgba(0,0,0,.8);pointer-events:none}
 #pause .ver{margin-top:22px;text-align:center}
 #menu.on{display:grid;grid-template:"top" auto "car" minmax(0,1fr) "act" auto/minmax(0,1fr)}
@@ -404,6 +404,7 @@ html.rot{--vw:1vh;--vh:1vw;--dvh:1vw;--saL:env(safe-area-inset-top,0px);--saR:en
 @supports (height:1dvh){html.rot{--vw:1dvh}}
 html.rot body{position:fixed;top:0;left:0;width:100vh;height:100vw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}
 html.rot body{width:calc(var(--vw) * 100)}
+html.vfix{overflow:visible;width:calc(var(--vw) * 100);height:calc(var(--vh) * 100)}html.vfix.rot{width:calc(var(--vh) * 100);height:calc(var(--vw) * 100)}html.vfix body{position:fixed;top:0;left:0;width:calc(var(--vw) * 100);height:calc(var(--vh) * 100);transform-origin:0 0;transform:translateZ(0)}html.vfix.rot body{transform:translateX(calc(var(--vh) * 100)) rotate(90deg)}
 /* drift card on the right (v3.13) */
 #hud #dGauge{left:auto;right:24px;top:210px;bottom:auto!important;transform:none;width:176px;padding:8px 10px 6px;border-radius:8px;
   background:linear-gradient(90deg,rgba(8,14,24,.18),rgba(8,14,24,.5));text-shadow:0 1px 4px rgba(0,0,0,.8);font-size:12px}
@@ -1049,7 +1050,7 @@ html body.touch #hud #prog{width:120px!important}@media(max-width:620px){html:no
 #rank .two{grid-template-columns:276px minmax(0,1fr)}#rank #rCourse button{min-height:0!important;height:29px!important;padding:0 7px!important;font-size:12px!important;letter-spacing:-.05em;white-space:nowrap}#rank #rCourse .rCh{border:1px solid var(--ln);font-size:13px!important}
 #rank #rCourse h3{height:22px;margin:0}#rank.fit #rCourse{gap:2px 6px}#rank #rMore{white-space:nowrap;padding:0 12px}
 /* title with the two cars */
-#hTitle{background:linear-gradient(#6f9fd6,#b9d0e6 34%,#e6eef4 60%)}#hTitle::after{display:none}#hTitle .tArt{position:absolute;inset:0;background:url(assets/home_suv.webp) 40% 50%/cover no-repeat}#fxBack{z-index:0}
+#hTitle{background:linear-gradient(#6f9fd6,#b9d0e6 34%,#e6eef4 60%)}#hTitle::after{display:none}#hTitle .tArt{position:absolute;inset:0;background:url(assets/home_suv.webp?72) 40% 50%/cover no-repeat}#fxBack{z-index:0}
 #hTitle .tLogo{left:28%;top:calc(var(--pt) + var(--vh)*2.6);font-size:min(calc(var(--vw)*7.7),calc(var(--vh)*17),150px);line-height:1;white-space:nowrap;color:#fff;letter-spacing:-.055em;transform:skewX(-9deg);text-shadow:0 2px 18px rgba(14,44,92,.45)}
 #hTitle #readyBtn{left:calc(var(--pl) + var(--vw)*4);bottom:calc(var(--pb) + var(--vh)*7.5)}#hTitle .ver{color:#fff;text-shadow:0 1px 4px rgba(10,20,34,.85);bottom:calc(var(--pb) + 5px)}
 @media(max-aspect-ratio:8/5){html:not(.rot) #hTitle .tArt{top:17%;-webkit-mask-image:linear-gradient(transparent,#000 20%);mask-image:linear-gradient(transparent,#000 20%)}}
@@ -1061,15 +1062,25 @@ html body.touch #hud #prog{width:120px!important}@media(max-width:620px){html:no
 var touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0&&/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
 window.__rot=function(){return d.classList.contains('rot');};
 // an iPhone home-screen app reports a height that is short by the status bar, although the page is drawn on the whole screen
+// after a turn an iPhone can go on reporting the width of the way it was held before. side(): how it is held now
+var ios=/iPhone|iPod/.test(navigator.userAgent),SA=Math.min(screen.width,screen.height),SB=Math.max(screen.width,screen.height),vp=document.querySelector('meta[name=viewport]'),VP=vp.content,nT=0,nN=0;
+function side(){var o=window.orientation,t;if(typeof o==='number')return Math.abs(o)===90?'l':'p';t=screen.orientation&&screen.orientation.type;return t?/land/.test(t)?'l':'p':'';}
+function stale(){if(!ios||SB-SA<60)return false;var W=innerWidth,H=innerHeight,s=side();return s==='l'?Math.abs(W-SA)<=1&&H<=SA+1:s==='p'?Math.abs(W-SB)<=1&&H>SA+1:false;}
+function size(){if(stale()){var app=navigator.standalone===true;return side()==='l'?[SB,app?SA:innerHeight]:[SA,app?SB:innerHeight];}return [innerWidth,full()];}
+// ask the browser to lay the page out again; until it does, the page is drawn in the true size anyway
+function nudge(){if(!stale()){nN=0;return;}if(nN++>3)return;vp.content=VP.replace('width=device-width','width='+(nN%2?size()[0]:'device-width'));again(350);}
+function again(ms){clearTimeout(nT);nT=setTimeout(function(){fix();nudge();dispatchEvent(new Event('resize'));},ms);}
 function full(){var W=innerWidth,H=innerHeight;if(navigator.standalone!==true)return H;var a=Math.min(screen.width,screen.height),b=Math.max(screen.width,screen.height),up=H>W,F=up?b:a;return Math.abs(W-(up?a:b))<=1&&F>H&&F-H<=70?F:H;}
-window.__IW=function(){return d.classList.contains('rot')?full():innerWidth;};
-window.__IH=function(){return d.classList.contains('rot')?innerWidth:full();};
-function units(){var F=full(),s=d.style,r=d.classList.contains('rot'),u=F!==innerHeight?F/100+'px':'';for(var k of ['--vh','--dvh','--vw'])s.removeProperty(k);if(u)for(var k of r?['--vw']:['--vh','--dvh'])s.setProperty(k,u);}
+window.__IW=function(){return size()[d.classList.contains('rot')?1:0];};
+window.__IH=function(){return size()[d.classList.contains('rot')?0:1];};
+function units(){var bad=stale();d.classList.toggle('vfix',bad);if(bad){var z=size(),q=d.classList.contains('rot')?[z[1],z[0]]:z;d.style.setProperty('--vw',q[0]/100+'px');d.style.setProperty('--vh',q[1]/100+'px');d.style.setProperty('--dvh',q[1]/100+'px');return;}
+ var F=full(),s=d.style,r=d.classList.contains('rot'),u=F!==innerHeight?F/100+'px':'';for(var k of ['--vh','--dvh','--vw'])s.removeProperty(k);if(u)for(var k of r?['--vw']:['--vh','--dvh'])s.setProperty(k,u);}
 // an element's box in the turned (game) coordinates
-window.__lr=function(el){var r=el.getBoundingClientRect();if(!d.classList.contains('rot'))return r;var W=innerWidth;
+window.__lr=function(el){var r=el.getBoundingClientRect();if(!d.classList.contains('rot'))return r;var W=size()[0];
   return {left:r.top,top:W-r.right,right:r.bottom,bottom:W-r.left,width:r.height,height:r.width,x:r.top,y:W-r.right};};
-function fix(){var on=touch&&innerHeight>innerWidth;if(on!==d.classList.contains('rot'))d.classList.toggle('rot',on);units();}
-fix();addEventListener('resize',fix,true);addEventListener('orientationchange',function(){fix();setTimeout(function(){fix();dispatchEvent(new Event('resize'));},250);},true);
+function fix(){var z=size(),on=touch&&z[1]>z[0];if(on!==d.classList.contains('rot'))d.classList.toggle('rot',on);units();}
+fix();addEventListener('resize',fix,true);addEventListener('orientationchange',function(){if(ios){nN=0;if(vp.content!==VP)vp.content=VP;}fix();setTimeout(function(){fix();dispatchEvent(new Event('resize'));},250);if(ios)again(600);},true);
+if(ios){again(700);addEventListener('pageshow',function(){nN=0;again(300);});document.addEventListener('visibilitychange',function(){if(!document.hidden){nN=0;again(300);}});addEventListener('load',function(){again(300);});}
 // first tap while upright: full screen and real landscape where the browser allows it (Android); iPhone keeps the turned page
 var tried=false;addEventListener('pointerdown',function(){if(tried||!d.classList.contains('rot'))return;tried=true;
   try{var p=d.requestFullscreen?d.requestFullscreen({navigationUI:'hide'}):d.webkitRequestFullscreen?d.webkitRequestFullscreen():null;
@@ -1103,7 +1114,7 @@ html.rot .pBody,html.rot .fit .two>section,html.rot #finish,html.rot #btlList,ht
 <script>
 (()=>{const ON=1;try{const s=sessionStorage;if(!ON||s.getItem('alpinerush.intro')||['home','auto','trgo','trpage','gagain','battle.open'].some(k=>s.getItem('alpinerush.'+k))||matchMedia('(prefers-reduced-motion:reduce)').matches)return;s.setItem('alpinerush.intro','1');}catch(e){return;}
  const en=window.LANG&&LANG.cur==='en',d=document.createElement('div');d.id='intro';
- d.innerHTML='<video src="assets/intro.mp4" playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video><button type="button" id="inSnd" hidden>'+(en?'Sound on':'소리 켜기')+'</button><button type="button" id="inSkip">'+(en?'Skip':'건너뛰기')+'</button>';
+ d.innerHTML='<video src="assets/intro.mp4?72" playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video><button type="button" id="inSnd" hidden>'+(en?'Sound on':'소리 켜기')+'</button><button type="button" id="inSkip">'+(en?'Skip':'건너뛰기')+'</button>';
  document.body.append(d);const v=d.firstChild,snd=d.querySelector('#inSnd');let over=false,last=performance.now(),pt=-1,want=true;try{want=localStorage.getItem('alpinerush.sound')!=='0';}catch(e){}
  v.volume=.85;v.muted=!want;
  const fit=()=>{const r=d.classList,a=d.clientWidth/Math.max(1,d.clientHeight);r.toggle('fit',a<1.55);};fit();addEventListener('resize',fit);
@@ -1177,7 +1188,7 @@ window.__boot=(()=>{const b=document.getElementById('boot');let t0=performance.n
 /* 처음 온 사람은 기본 차량 다온으로 시작. 예전 저장값이 하나라도 있으면 건드리지 않음 */
 (function(){try{var any=false;for(var i=0;i<localStorage.length;i++)if(/^alpinerush\./.test(localStorage.key(i)))any=true;if(!any)localStorage.setItem('alpinerush.sel','{"carId":"daon","col":"white"}');}catch(e){}})();
 (function(){var N={daon:"다온",neoul:"너울",bau:"바우",haemu:"해무",solgae:"솔개",mir:"미르"},c='daon',q='white';try{var o=JSON.parse(localStorage.getItem('alpinerush.sel')||'{}'),k=o.carId;if(N.hasOwnProperty(k))c=k;if(c===k&&c==='daon'){q=Object.keys(LOOK.old).filter(k=>k!=='white').find(k=>LOOK.old[k]===o.col)||(/^(blue|red|black|yellow|green)$/.test(o.col)?o.col:q);}}catch(e){} // the car list itself comes further down
-  var i=document.getElementById('mImg');i.dataset.car=c;i.dataset.col=q;i.src='assets/ring/'+c+(c==='daon'?'_'+q:'')+'.webp';
+  var i=document.getElementById('mImg');i.dataset.car=c;i.dataset.col=q;i.src='assets/ring/'+c+(c==='daon'?'_'+q:'')+'.webp?72';
   document.getElementById('mName').dataset.car=c;document.getElementById('mName').textContent=N[c];
   setTimeout(function(){if(!window.__AR)document.getElementById('goTxt').textContent='인터넷 연결을 확인하고 새로고침하세요';},20000);})();
 </script>
@@ -1492,8 +1503,8 @@ window.TRIAL=false;
 <script src="assets/engine.js"></script>
 <script src="assets/road.js"></script>
 <script src="assets/three.r160.js"></script>
-<script src="assets/village.js?7.1"></script>
-<script src="assets/suv.js?7.1"></script>
+<script src="assets/village.js?7.2"></script>
+<script src="assets/suv.js?7.2"></script>
 <script type="module">
 addEventListener('keydown',e=>{if(window.__sndKey)window.__sndKey(e);},true);
 const THREE=window.THREE;
@@ -3973,7 +3984,7 @@ try{const p=JSON.parse(localStorage.getItem('alpinerush.sel')||'{}');if(['ta','r
 Object.defineProperty(S,'col',{configurable:true,get:()=>LOOK.of(S.carId),set:v=>LOOK.set(S.carId,v)});const PRAC={prev:'ta'};
 const heroOf=id=>ringPic(id,LOOK.of(id));
 // the ready pictures cover the cars as they come (and the first car's six colours); any other look is drawn here once, in the same light
-const PIC={m:new Map(),q:new Map(),t:0,R:null,wait:[],file:(id,s)=>s==='zaaaaaaaa'||id==='daon'&&Object.values(LOOK.old).includes(s)?'assets/ring/'+id+(id==='daon'?'_'+Object.keys(LOOK.old).find(k=>LOOK.old[k]===s):'')+'.webp':null,
+const PIC={m:new Map(),q:new Map(),t:0,R:null,wait:[],file:(id,s)=>s==='zaaaaaaaa'||id==='daon'&&Object.values(LOOK.old).includes(s)?'assets/ring/'+id+(id==='daon'?'_'+Object.keys(LOOK.old).find(k=>LOOK.old[k]===s):'')+'.webp?72':null,
   want(id,s){const k=id+s;if(this.q.has(k))return;this.q.set(k,[id,s]);if(!this.t)this.t=setTimeout(()=>this.run(),0);},
   async run(){while(this.q.size){const L=[...this.q],[k,[id,s]]=L.find(q=>q[1][0]===S.carId)||L[0];
       if(LOOK.of(id)===s||document.querySelector('img[data-lk="'+k+'"]'))try{const b=await this.make(id,s);if(b){const u=URL.createObjectURL(b);this.m.set(k,u);this.show(id,s,u);}}catch(e){console.warn('pic',e);}
@@ -6136,7 +6147,7 @@ window.__home={show:homeShow,get view(){return homeView;}};
    const g=await fetch(u,{cache:'reload'});if(!g.ok)return;await g.text();if(!idle())return;__boot.show(true);location.reload();}catch(e){}};
  addEventListener('load',()=>setTimeout(look,400));document.addEventListener('visibilitychange',()=>{if(!document.hidden)look();});window.__fresh={look,reset(){at=0;}};}
 // lift the loading screen when the first screen's pictures are in and the shaders have warmed up
-{const t0=performance.now(),im=[],want=homeView==='title'?['assets/home_suv.webp']:['assets/bg/c1.webp',heroOf(S.carId)];
+{const t0=performance.now(),im=[],want=homeView==='title'?['assets/home_suv.webp?72']:['assets/bg/c1.webp',heroOf(S.carId)];
  let left=want.length;for(const u of want){const i=new Image();i.onload=i.onerror=()=>left--;i.src=u;im.push(i);}
  if(PIC.q.size&&homeView!=='title'){left++;PIC.wait.push(()=>left--);}
  let auto=false;try{auto=sessionStorage.getItem('alpinerush.auto')==='1';sessionStorage.removeItem('alpinerush.auto');}catch(e){}
